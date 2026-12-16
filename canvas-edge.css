@@ -1,0 +1,145 @@
+/* Stack canvas: the preset, effects and processing pipeline are unchanged. */
+.studio3.edge-workspace {--edge-stack-width:clamp(210px,17vw,248px);--edge-bg:#151411;--edge-panel:#1e1d1b;--edge-line:#393530;--edge-key:#e9b282;--edge-ink:#edeae4;--edge-muted:#b1a99d}
+.studio3.edge-workspace [hidden]{display:none!important}
+.studio3.edge-workspace main.edge-layout{height:100vh;height:100dvh;min-height:0;gap:0;grid-template-columns:var(--edge-stack-width) minmax(0,1fr) 252px;grid-template-rows:minmax(0,1fr);overflow:hidden;background:var(--edge-bg)}
+.studio3.edge-workspace .workspace{position:relative;display:flex;flex-direction:column;grid-column:2;grid-row:1;min-width:0;min-height:0;height:100%;padding:0;gap:0;background:var(--edge-bg)}
+.studio3.edge-workspace .stage{flex:1 1 0%;min-height:0;height:auto;max-height:none;align-items:flex-start;justify-content:safe center;padding:0;border:0;border-radius:0;scrollbar-gutter:auto;background:radial-gradient(ellipse at 50% 45%,#21201d 0%,#151411 76%)}
+.studio3.edge-workspace .stage.dragging{outline:2px solid var(--edge-key);outline-offset:-2px}
+.studio3.edge-workspace #art{box-shadow:none}
+.studio3.edge-workspace :is(.left,.right){min-height:0;min-width:0;max-height:none;width:auto;height:100%;overflow:auto;background:var(--edge-panel);border-color:var(--edge-line);padding:12px;color:var(--edge-ink)}
+.studio3.edge-workspace .left{grid-column:1;grid-row:1}
+.studio3.edge-workspace .right{grid-column:3;grid-row:1}
+.studio3.edge-workspace #batchWorkspace{grid-column:2;grid-row:1;min-height:0;overflow:auto}
+.studio3.edge-workspace .edge-project{display:grid;grid-template-columns:minmax(0,1fr);row-gap:2px;align-items:center;margin-bottom:12px}
+.studio3.edge-workspace h1.edge-name{font-size:13px;font-weight:650;line-height:1.35;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;margin:0}
+.studio3.edge-workspace .edge-project .recovery-bar{min-height:0;margin:0;display:block;font-size:10px;color:var(--edge-muted)}
+.studio3.edge-workspace .edge-menu{display:grid;gap:2px}
+.studio3.edge-workspace .edge-menu button{padding:5px 6px;background:transparent;border-color:transparent;text-align:left;font-size:11px;color:var(--edge-ink)}
+.studio3.edge-workspace .edge-menu button:hover{background:#332c26}
+.studio3.edge-workspace .edge-menu .local{padding:4px 6px;color:var(--edge-muted);font-size:9px}
+.studio3.edge-workspace .workspace-modes{padding:2px;margin:6px 0;justify-content:space-between;border-color:var(--edge-line);gap:0}
+.studio3.edge-workspace .workspace-modes button{min-width:0;padding:5px 4px;font-size:10px}
+.studio3.edge-workspace .workflow-nav{padding-bottom:8px;margin-bottom:10px;justify-content:space-between;gap:2px}
+.studio3.edge-workspace .stack-row{padding:7px 7px;margin:2px 0}
+.studio3.edge-workspace .stack-row.selected{border-color:#6a513e;background:#342a23;box-shadow:inset 2px 0 var(--edge-key)}
+.studio3.edge-workspace .stack-row .stack-actions{opacity:.64}
+.studio3.edge-workspace .stack-row:hover .stack-actions,.studio3.edge-workspace .stack-row:focus-within .stack-actions{opacity:1}
+.studio3.edge-workspace input[type=range]{accent-color:var(--edge-key)}
+.studio3.edge-workspace :is(button,input,select,summary):focus-visible{outline:2px solid var(--edge-key);outline-offset:2px}
+.studio3.edge-workspace .canvas-bottom{position:relative;z-index:3;display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1.3fr);align-content:center;flex:none;min-height:40px;padding:3px 6px;margin:0;gap:5px;border-top:1px solid var(--edge-line);background:var(--edge-panel);color:var(--edge-muted)}
+.studio3.edge-workspace .canvas-bottom>div{display:flex;min-width:0;align-items:center;gap:4px}
+.studio3.edge-workspace .canvas-bottom .edge-tools{justify-content:flex-end}
+.studio3.edge-workspace .canvas-bottom .edge-dock{justify-content:flex-start}
+.studio3.edge-workspace .canvas-bottom :is(button,select,summary){white-space:nowrap;padding:4px 5px;color:var(--edge-ink);background:#262421;border:1px solid transparent;border-radius:4px;font-size:10px}
+.studio3.edge-workspace .canvas-bottom :is(button,select,summary):hover{background:#35312b}
+.studio3.edge-workspace .canvas-bottom .edge-export{color:#2c1e14;background:var(--edge-key);font-weight:700}
+.studio3.edge-workspace .canvas-bottom .edge-export:hover{background:#f4cba7}
+.studio3.edge-workspace .canvas-bottom .panel-switch{display:flex;gap:2px;margin:0}
+.studio3.edge-workspace .canvas-bottom .edge-dock button{min-width:22px;width:auto;height:24px}
+.studio3.edge-workspace .canvas-bottom .edge-focus-toggle[aria-pressed=true]{color:var(--edge-key)}
+.studio3.edge-workspace .canvas-bottom .view-switch{display:flex;align-items:center;gap:0;margin:0}
+.studio3.edge-workspace .canvas-bottom .view-switch button{padding:4px 5px;background:transparent}
+.studio3.edge-workspace .canvas-bottom .view-switch button.active{color:var(--edge-ink);background:#3a332a}
+.studio3.edge-workspace .edge-compare>div{display:flex;gap:2px;align-items:center}
+.studio3.edge-workspace .edge-compare>div:nth-child(2) label{display:none}
+.studio3.edge-workspace .edge-compare #compare{width:clamp(34px,4.7vw,65px);margin:0}
+.studio3.edge-workspace .edge-status{min-width:0;overflow:hidden}
+.studio3.edge-workspace .canvas-bottom #status{min-width:0;min-height:0;display:block;text-overflow:ellipsis;white-space:nowrap;overflow:hidden;color:var(--edge-muted)}
+.studio3.edge-workspace .canvas-bottom .edge-issue #status{color:#ffd7b8}
+.studio3.edge-workspace .edge-utility summary{cursor:pointer;list-style:none}
+.studio3.edge-workspace .edge-utility summary::-webkit-details-marker{display:none}
+.studio3.edge-workspace .edge-pop{position:absolute;z-index:4;right:9px;bottom:calc(100% + 7px);max-width:calc(100% - 18px);max-height:min(65dvh,500px);overflow:auto;padding:10px;margin:0;background:#24211e;border:1px solid #625143;border-radius:6px;box-shadow:0 12px 26px #0009}
+.studio3.edge-workspace .edge-utility-panel{display:grid;gap:5px;width:min(270px,100%)}
+.studio3.edge-workspace .edge-utility-panel #previewQuality{max-width:none;width:100%}
+.studio3.edge-workspace .edge-variants{width:min(360px,100%)}
+.studio3.edge-workspace .edge-variants .variant-heading{display:flex;align-items:center;margin:0 0 7px;gap:5px}
+.studio3.edge-workspace .edge-variants .variant-heading span{flex:1;min-width:0}
+.studio3.edge-workspace #variantGrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}
+.studio3.edge-workspace #variantGrid>div{min-width:0;padding:5px}
+.studio3.edge-workspace #variantGrid img{max-height:62px;width:100%;object-fit:contain}
+.studio3.edge-workspace #variantGrid input{width:100%;max-width:none}
+.studio3.edge-workspace .edge-mobile-menu{display:none}
+.studio3.edge-workspace .video-timeline{margin:0;padding:6px 9px;border-top:1px solid var(--edge-line)}
+.studio3.edge-workspace .video-timeline .row{margin-bottom:4px}
+.studio3.edge-workspace .video-timeline .hint{margin:4px 0 0;font-size:10px;line-height:1.35}
+.studio3.edge-workspace .edge-status-detail{white-space:normal;margin:0;color:var(--edge-muted)}
+@media(min-width:1001px){
+ .studio3.edge-workspace.stack-collapsed main.edge-layout{grid-template-columns:52px minmax(0,1fr) 252px}
+ .studio3.edge-workspace main.edge-layout:has(>.right[hidden]){grid-template-columns:var(--edge-stack-width) minmax(0,1fr)}
+ .studio3.edge-workspace.stack-collapsed main.edge-layout:has(>.right[hidden]){grid-template-columns:52px minmax(0,1fr)}
+}
+.studio3.edge-workspace.stack-collapsed .left :is(.edge-menu,.workspace-modes,.recovery-bar,.edge-name){display:none}
+.studio3.edge-workspace.edge-focus main.edge-layout{grid-template-columns:minmax(0,1fr)}
+.studio3.edge-workspace.edge-focus .workspace{grid-column:1}
+.studio3.edge-workspace.edge-focus :is(.left,.right){display:none}
+@media(max-width:1210px){
+ .studio3.edge-workspace .edge-dock .edge-status{position:absolute;width:1px;height:1px;clip-path:inset(50%);white-space:nowrap}
+ .studio3.edge-workspace .edge-dock .edge-status.edge-issue{width:auto;height:auto;clip-path:none;position:absolute;left:8px;bottom:calc(100% + 6px);max-width:calc(100% - 16px);background:#2c2018;padding:5px 8px;z-index:5;pointer-events:none}
+ .studio3.edge-workspace .canvas-bottom{grid-template-columns:minmax(66px,1fr) auto minmax(min-content,1fr)}
+}
+@media(max-width:1000px){
+ .studio3.edge-workspace main.edge-layout,.studio3.edge-workspace.stack-collapsed main.edge-layout{grid-template-columns:var(--edge-stack-width) minmax(0,1fr)}
+ .studio3.edge-workspace.stack-collapsed:not(.compact-inspector) main.edge-layout{grid-template-columns:52px minmax(0,1fr)}
+ .studio3.edge-workspace .right{grid-column:1;grid-row:1}
+}
+@media(max-width:780px){
+ .studio3.edge-workspace main.edge-layout,.studio3.edge-workspace.stack-collapsed main.edge-layout,.studio3.edge-workspace.stack-collapsed:not(.compact-inspector) main.edge-layout{display:grid;grid-template-columns:minmax(0,1fr)}
+ .studio3.edge-workspace .workspace,.studio3.edge-workspace #batchWorkspace{grid-column:1;grid-row:1}
+ .studio3.edge-workspace :is(.left,.right){display:none;position:fixed;inset:auto 0 77px;height:auto;max-height:48dvh;z-index:2;box-shadow:0 -8px 26px #000b;border-top:1px solid var(--edge-line)}
+ .studio3.edge-workspace:not(.edge-focus)[data-edge-panel=stack] .left,.studio3.edge-workspace:not(.edge-focus)[data-edge-panel=inspect] .right{display:block}
+ .studio3.edge-workspace[data-edge-panel=stack] .left :is(.edge-menu,.workspace-modes,.recovery-bar,.edge-name){display:revert}
+ .studio3.edge-workspace[data-edge-panel=stack] #studioStack{display:block}
+ .studio3.edge-workspace .edge-mobile-menu{display:inline-block}
+ .studio3.edge-workspace .canvas-bottom{min-height:77px;grid-template-columns:minmax(0,1fr) minmax(0,1fr);grid-template-rows:32px 32px;padding:4px 6px;gap:3px}
+ .studio3.edge-workspace .canvas-bottom .edge-compare{grid-column:1/-1;grid-row:1;justify-self:center}
+ .studio3.edge-workspace .canvas-bottom .edge-dock{grid-column:1;grid-row:2}
+ .studio3.edge-workspace .canvas-bottom .edge-tools{grid-column:2;grid-row:2}
+ .studio3.edge-workspace .canvas-bottom .panel-switch button:first-child{display:none}
+ .studio3.edge-workspace .canvas-bottom #finalPreview{font-size:0}
+ .studio3.edge-workspace .canvas-bottom #finalPreview::before{content:'1:1';font-size:10px}
+ .studio3.edge-workspace .canvas-bottom #zoom{max-width:52px}
+ .studio3.edge-workspace .canvas-bottom :is(button,select,summary){padding-inline:3px}
+ .studio3.edge-workspace .canvas-bottom #cancelExport:not([hidden]){position:absolute;bottom:calc(100% + 6px);right:6px}
+}
+@media(max-width:359px){
+ .studio3.edge-workspace .canvas-bottom{grid-template-columns:93px minmax(0,1fr)}
+}
+
+.studio3.edge-workspace.edge-focus main.edge-layout{grid-template-columns:minmax(0,1fr)!important}
+
+/* Compact Stack: only frequent actions take permanent vertical space. */
+.studio3.edge-workspace .left .edge-project{margin:0 0 6px}
+.studio3.edge-workspace .edge-project .recovery-bar{display:flex;align-items:center;gap:4px;min-width:0}
+.studio3.edge-workspace #saveState{display:block;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.studio3.edge-workspace .edge-recovery{margin-left:auto;flex:none}
+.studio3.edge-workspace .edge-recovery summary{color:var(--edge-key);font-size:9px}
+.studio3.edge-workspace .left .workflow-nav{display:flex;align-items:center;gap:1px;justify-content:space-between;margin:0;padding:0;border:0}
+.studio3.edge-workspace .left .workflow-nav button{flex:none;padding:3px;min-width:22px;width:auto;height:26px;font-size:12px}
+.studio3.edge-workspace .left .workflow-nav :is([aria-label="Assets"],[aria-label="Preset e progetti"]){font-size:10px;justify-content:center}
+.studio3.edge-workspace .left .workspace-modes{margin:4px 0 7px;min-height:26px}
+.studio3.edge-workspace .left .workspace-modes button{padding:3px 4px;flex:1}
+.studio3.edge-workspace #studioStack>.panel-heading{min-height:29px;display:grid;grid-template-columns:1fr auto auto;gap:4px;margin:0 0 5px;padding-top:4px;border-top:1px solid var(--edge-line)}
+.studio3.edge-workspace #studioStack .add-node{width:auto;margin:0;padding:4px 6px;font-size:11px;color:var(--edge-key);border-color:#5d4838;background:#2c2520}
+.studio3.edge-workspace .edge-stack-menu,.studio3.edge-workspace .edge-stack-row-menu,.studio3.edge-workspace .edge-recovery{position:relative}
+.studio3.edge-workspace .left :is(.edge-stack-menu,.edge-stack-row-menu,.edge-recovery)>summary{list-style:none;padding:3px 5px;border:1px solid var(--edge-line);border-radius:4px;cursor:pointer;text-align:center;min-width:22px;white-space:nowrap}
+.studio3.edge-workspace .left :is(.edge-stack-menu,.edge-stack-row-menu,.edge-recovery)>summary::-webkit-details-marker{display:none}
+.studio3.edge-workspace .left :is(.edge-stack-menu,.edge-stack-row-menu,.edge-recovery)[open]{z-index:5}
+.studio3.edge-workspace .left :is(.edge-stack-menu,.edge-stack-row-menu,.edge-recovery):not([open]) .edge-local-pop{display:none}
+.studio3.edge-workspace .left .edge-local-pop{position:absolute;top:calc(100% + 4px);right:0;width:max-content;max-width:min(164px,70vw);background:#292420;padding:5px;border:1px solid #635545;border-radius:4px;box-shadow:0 8px 18px #000a;display:grid;gap:3px;margin:0}
+.studio3.edge-workspace .left .edge-local-pop button{width:100%;height:auto;min-height:24px;padding:4px 6px;text-align:left;justify-content:flex-start;font-size:11px;white-space:normal}
+.studio3.edge-workspace .left .stack-actions.edge-local-pop{grid-template-columns:repeat(4,26px);gap:2px;opacity:1}
+.studio3.edge-workspace .left .stack-actions.edge-local-pop button{text-align:center;justify-content:center;padding:3px}
+.studio3.edge-workspace .left .stack-breadcrumb{margin:0 0 5px;gap:3px}
+.studio3.edge-workspace .left .stack-breadcrumb button{padding:3px 4px;font-size:9px}
+.studio3.edge-workspace .left .stack-breadcrumb small{display:none}
+.studio3.edge-workspace .left .stack-row{grid-template-columns:25px minmax(0,1fr) 24px;min-height:36px;margin:1px 0;padding:4px 5px;gap:2px 4px}
+.studio3.edge-workspace .left .stack-row>button{grid-column:2;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.studio3.edge-workspace .left .stack-row>small:not(.stack-inputs){display:none}
+.studio3.edge-workspace .left .stack-row .edge-stack-row-menu{grid-column:3;grid-row:1}
+.studio3.edge-workspace .left .stack-row .edge-stack-row-menu summary{font-size:11px;border-color:transparent}
+.studio3.edge-workspace .left .stack-row .edge-stack-row-menu[open] summary,.studio3.edge-workspace .left .stack-row .edge-stack-row-menu summary:hover{border-color:var(--edge-line)}
+.studio3.edge-workspace .left .stack-insert{height:8px;line-height:6px;opacity:.5}
+.studio3.edge-workspace .left .stack-insert:focus-visible,.studio3.edge-workspace .left .stack-insert:hover{opacity:1}
+.studio3.edge-workspace.stack-collapsed:not([data-edge-panel=stack]) .left .workflow-nav{flex-direction:column;align-items:center}
+.studio3.edge-workspace.stack-collapsed:not([data-edge-panel=stack]) .left .workflow-nav :is([aria-label="Assets"],[aria-label="Preset e progetti"]){font-size:8px;padding:1px}
+.studio3.edge-workspace .edge-project .recovery-bar{flex-wrap:nowrap}

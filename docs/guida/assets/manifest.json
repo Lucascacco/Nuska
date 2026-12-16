@@ -1,0 +1,4477 @@
+{
+  "source": {
+    "width": 240,
+    "height": 160,
+    "seed": 42
+  },
+  "effects": {
+    "analogError": {
+      "name": "Analog Error",
+      "group": "Analogico",
+      "effect": {
+        "type": "analogError",
+        "amount": 70,
+        "enabled": true,
+        "params": {
+          "distortion": 70,
+          "chroma": 75,
+          "bands": 60,
+          "noise": 35,
+          "speed": 35,
+          "seed": 42
+        },
+        "opacity": 100,
+        "blend": "normal",
+        "stage": "post",
+        "mask": "all"
+      },
+      "frames": 1
+    },
+    "damagedVHS": {
+      "name": "VHS rovinata",
+      "group": "Analogico",
+      "effect": {
+        "type": "damagedVHS",
+        "amount": 70,
+        "enabled": true,
+        "params": {
+          "profile": "Classico",
+          "tracking": 55,
+          "bleed": 65,
+          "dropout": 45,
+          "noise": 25,
+          "speed": 35,
+          "seed": 42
+        },
+        "opacity": 100,
+        "blend": "normal",
+        "stage": "post",
+        "mask": "all"
+      },
+      "frames": 1
+    },
+    "tvStatic": {
+      "name": "Statica TV",
+      "group": "Analogico",
+      "effect": {
+        "type": "tvStatic",
+        "amount": 70,
+        "enabled": true,
+        "params": {
+          "density": 85,
+          "size": 2,
+          "bands": 35,
+          "color": "Mono",
+          "speed": 35,
+          "seed": 42
+        },
+        "opacity": 100,
+        "blend": "normal",
+        "stage": "post",
+        "mask": "all"
+      },
+      "frames": 1
+    },
+    "jpegGlitch": {
+      "name": "JPEG glitch · byte corruption",
+      "group": "Digitale",
+      "effect": {
+        "type": "jpegGlitch",
+        "amount": 70,
+        "enabled": true,
+        "params": {
+          "quality": 70,
+          "damage": 12,
+          "seed": 42
+        },
+        "opacity": 100,
+        "blend": "normal",
+        "stage": "post",
+        "mask": "all"
+      },
+      "frames": 1
+    },
+    "composite": {
+      "name": "Segnale composito · NTSC / PAL",
+      "group": "Analogico",
+      "effect": {
+        "type": "composite",
+        "amount": 70,
+        "enabled": true,
+        "params": {
+          "profile": "Classico",
+          "standard": "NTSC",
+          "bandwidth": 60,
+          "delay": 0.6,
+          "crosstalk": 45,
+          "phase": 12,
+          "ringing": 25,
+          "speed": 25,
+          "seed": 42
+        },
+        "opacity": 100,
+        "blend": "normal",
+        "stage": "post",
+        "mask": "all"
+      },
+      "frames": 1
+    },
+    "fmSignal": {
+      "name": "FM · sintetizzatore video",
+      "group": "Analogico",
+      "effect": {
+        "type": "fmSignal",
+        "amount": 70,
+        "enabled": true,
+        "params": {
+          "frequency": 80,
+          "drive": 65,
+          "phase": 0,
+          "axis": "X",
+          "color": "source",
+          "speed": 25,
+          "seed": 42
+        },
+        "opacity": 100,
+        "blend": "normal",
+        "stage": "post",
+        "mask": "all"
+      },
+      "frames": 1
+    },
+    "trackingRoll": {
+      "name": "Tracking / vertical hold",
+      "group": "Analogico",
+      "effect": {
+        "type": "trackingRoll",
+        "amount": 70,
+        "enabled": true,
+        "params": {
+          "position": 75,
+          "width": 12,
+          "tear": 18,
+          "roll": 8,
+          "jitter": 20,
+          "speed": 25,
+          "seed": 42
+        },
+        "opacity": 100,
+        "blend": "normal",
+        "stage": "post",
+        "mask": "all"
+      },
+      "frames": 1
+    },
+    "filmTransport": {
+      "name": "Pellicola · polvere e trascinamento",
+      "group": "Analogico",
+      "effect": {
+        "type": "filmTransport",
+        "amount": 70,
+        "enabled": true,
+        "params": {
+          "weave": 20,
+          "flicker": 15,
+          "dust": 35,
+          "scratches": 30,
+          "speed": 25,
+          "seed": 42
+        },
+        "opacity": 100,
+        "blend": "normal",
+        "stage": "post",
+        "mask": "all"
+      },
+      "frames": 1
+    },
+    "filmColor": {
+      "name": "Pellicola · risposta colore",
+      "group": "Analogico",
+      "effect": {
+        "type": "filmColor",
+        "amount": 70,
+        "enabled": true,
+        "params": {
+          "profile": "Negativo caldo",
+          "contrast": 40,
+          "fade": 12,
+          "warmth": 25
+        },
+        "opacity": 100,
+        "blend": "normal",
+        "stage": "post",
+        "mask": "all"
+      },
+      "frames": 1
+    },
+    "barrelBlur": {
+      "name": "Lente · morbidezza periferica",
+      "group": "Luce",
+      "effect": {
+        "type": "barrelBlur",
+        "amount": 70,
+        "enabled": true,
+        "params": {
+          "radius": 4,
+          "clear": 35,
+          "fringe": 20,
+          "x": 50,
+          "y": 50
+        },
+        "opacity": 100,
+        "blend": "normal",
+        "stage": "post",
+        "mask": "all"
+      },
+      "frames": 1
+    },
+    "edgeWarp": {
+      "name": "Edge Warp · deformazione contorni",
+      "group": "Distorsione",
+      "effect": {
+        "type": "edgeWarp",
+        "amount": 70,
+        "enabled": true,
+        "params": {
+          "distance": 8,
+          "scale": 1,
+          "direction": "Normale",
+          "edge": "clamp"
+        },
+        "opacity": 100,
+        "blend": "normal",
+        "stage": "post",
+        "mask": "all"
+      },
+      "frames": 1
+    },
+    "thermalPrint": {
+      "name": "Stampa termica / fax",
+      "group": "Stampa",
+      "effect": {
+        "type": "thermalPrint",
+        "amount": 70,
+        "enabled": true,
+        "params": {
+          "profile": "Classico",
+          "threshold": 55,
+          "spread": 45,
+          "wear": 30,
+          "paper": 25,
+          "seed": 42
+        },
+        "opacity": 100,
+        "blend": "normal",
+        "stage": "post",
+        "mask": "all"
+      },
+      "frames": 1
+    },
+    "selectiveGlow": {
+      "name": "Glow selettivo · colore sorgente",
+      "group": "Luce",
+      "effect": {
+        "type": "selectiveGlow",
+        "amount": 70,
+        "enabled": true,
+        "params": {
+          "threshold": 45,
+          "radius": 5,
+          "gain": 5
+        },
+        "opacity": 100,
+        "blend": "normal",
+        "stage": "post",
+        "mask": "all"
+      },
+      "frames": 1
+    },
+    "jpegDamage": {
+      "name": "JPEG · compressione e blocchi",
+      "group": "Digitale",
+      "effect": {
+        "type": "jpegDamage",
+        "amount": 70,
+        "enabled": true,
+        "params": {
+          "quality": 25,
+          "damage": 15,
+          "chroma": 50
+        },
+        "opacity": 100,
+        "blend": "normal",
+        "stage": "post",
+        "mask": "all"
+      },
+      "frames": 1
+    },
+    "radialFringe": {
+      "name": "Aberrazione cromatica radiale",
+      "group": "Luce",
+      "effect": {
+        "type": "radialFringe",
+        "amount": 70,
+        "enabled": true,
+        "params": {
+          "distance": 3,
+          "x": 50,
+          "y": 50
+        },
+        "opacity": 100,
+        "blend": "normal",
+        "stage": "post",
+        "mask": "all"
+      },
+      "frames": 1
+    },
+    "gaussianSoft": {
+      "name": "Sfocatura gaussiana",
+      "group": "Luce",
+      "effect": {
+        "type": "gaussianSoft",
+        "amount": 70,
+        "enabled": true,
+        "params": {
+          "radius": 2
+        },
+        "opacity": 100,
+        "blend": "normal",
+        "stage": "post",
+        "mask": "all"
+      },
+      "frames": 1
+    },
+    "directionalSoft": {
+      "name": "Sfocatura direzionale",
+      "group": "Luce",
+      "effect": {
+        "type": "directionalSoft",
+        "amount": 70,
+        "enabled": true,
+        "params": {
+          "radius": 3,
+          "angle": 0
+        },
+        "opacity": 100,
+        "blend": "normal",
+        "stage": "post",
+        "mask": "all"
+      },
+      "frames": 1
+    },
+    "textureSoft": {
+      "name": "Sfocatura di superficie",
+      "group": "Luce",
+      "effect": {
+        "type": "textureSoft",
+        "amount": 70,
+        "enabled": true,
+        "params": {
+          "radius": 1.2,
+          "scale": 12,
+          "contrast": 60,
+          "seed": 42
+        },
+        "opacity": 100,
+        "blend": "normal",
+        "stage": "post",
+        "mask": "all"
+      },
+      "frames": 1
+    },
+    "vellum": {
+      "name": "Lucido · velatura",
+      "group": "Stampa",
+      "effect": {
+        "type": "vellum",
+        "amount": 70,
+        "enabled": true,
+        "params": {
+          "veil": 68,
+          "contact": 58,
+          "color": "#e7e4dd",
+          "radius": 0.62,
+          "fiber": 26,
+          "seed": 42
+        },
+        "opacity": 100,
+        "blend": "normal",
+        "stage": "post",
+        "mask": "all"
+      },
+      "frames": 1
+    },
+    "paperSurface": {
+      "name": "Carta · superficie e deformazione",
+      "group": "Stampa",
+      "effect": {
+        "type": "paperSurface",
+        "amount": 70,
+        "enabled": true,
+        "params": {
+          "scale": 12,
+          "relief": 40,
+          "warp": 0.2,
+          "grain": 35,
+          "warmth": 25,
+          "profile": "Ondulata",
+          "seed": 42
+        },
+        "opacity": 100,
+        "blend": "normal",
+        "stage": "post",
+        "mask": "all"
+      },
+      "frames": 1
+    },
+    "fadedToner": {
+      "name": "Toner sbiadito",
+      "group": "Stampa",
+      "effect": {
+        "type": "fadedToner",
+        "amount": 70,
+        "enabled": true,
+        "params": {
+          "paperColor": "#ede6d4",
+          "inkColor": "#323e41",
+          "loss": 58,
+          "grain": 56,
+          "scale": 26,
+          "seed": 42
+        },
+        "opacity": 100,
+        "blend": "normal",
+        "stage": "post",
+        "mask": "all"
+      },
+      "frames": 1
+    },
+    "scanSmear": {
+      "name": "Scansione · trascinamento",
+      "group": "Stampa",
+      "effect": {
+        "type": "scanSmear",
+        "amount": 70,
+        "enabled": true,
+        "params": {
+          "distance": 9,
+          "diffusion": 65,
+          "position": 35,
+          "width": 65,
+          "irregularity": 65,
+          "profile": "Morbido",
+          "angle": 0,
+          "seed": 42
+        },
+        "opacity": 100,
+        "blend": "normal",
+        "stage": "post",
+        "mask": "all"
+      },
+      "frames": 1
+    },
+    "risoPlates": {
+      "name": "Risograph · tre inchiostri",
+      "group": "Stampa",
+      "effect": {
+        "type": "risoPlates",
+        "amount": 70,
+        "enabled": true,
+        "params": {
+          "paperColor": "#f3ead4",
+          "plateView": "Composita",
+          "shadowsColor": "#253962",
+          "shadows": 94,
+          "warmColor": "#df543a",
+          "warm": 78,
+          "midColor": "#deb050",
+          "mid": 64,
+          "texture": "Regolare",
+          "grain": 62,
+          "screen": 0.95,
+          "registration": 0.38,
+          "seed": 42
+        },
+        "opacity": 100,
+        "blend": "normal",
+        "stage": "post",
+        "mask": "all"
+      },
+      "frames": 1
+    },
+    "gridSplit": {
+      "name": "Griglia sfasata / Grid Split",
+      "group": "Distorsione",
+      "effect": {
+        "type": "gridSplit",
+        "amount": 70,
+        "enabled": true,
+        "params": {
+          "columns": 6,
+          "rows": 5,
+          "offsetX": 25,
+          "offsetY": 12,
+          "order": "Per fasce",
+          "gap": 5,
+          "finish": "Colore",
+          "tint": "#171a20"
+        },
+        "opacity": 100,
+        "blend": "normal",
+        "stage": "post",
+        "mask": "all"
+      },
+      "frames": 1
+    },
+    "acidGradient": {
+      "name": "Gradiente acido / Acid Gradient",
+      "group": "Luce",
+      "effect": {
+        "type": "acidGradient",
+        "amount": 70,
+        "enabled": true,
+        "params": {
+          "dark": "#30106a",
+          "mid": "#adf52c",
+          "light": "#ff5e88",
+          "pivot": 48,
+          "contrast": 24,
+          "field": 35,
+          "angle": 32,
+          "detail": 62
+        },
+        "opacity": 100,
+        "blend": "normal",
+        "stage": "post",
+        "mask": "all"
+      },
+      "frames": 1
+    },
+    "neonSplit": {
+      "name": "Neon Split",
+      "group": "Luce",
+      "effect": {
+        "type": "neonSplit",
+        "amount": 70,
+        "enabled": true,
+        "params": {
+          "mode": "Direzionale",
+          "cyan": "#16eaff",
+          "pink": "#ff2a92",
+          "angle": 30,
+          "separation": 1.2,
+          "width": 0.35,
+          "threshold": 18,
+          "glow": 55,
+          "radius": 1.4,
+          "darken": 63
+        },
+        "opacity": 100,
+        "blend": "normal",
+        "stage": "post",
+        "mask": "all"
+      },
+      "frames": 1
+    },
+    "reededGlass": {
+      "name": "Vetro rigato",
+      "group": "Distorsione",
+      "effect": {
+        "type": "reededGlass",
+        "amount": 70,
+        "enabled": true,
+        "params": {
+          "center": 51,
+          "band": 48,
+          "angle": 0,
+          "pitch": 3.6,
+          "bend": 37,
+          "chroma": 9,
+          "haze": 14,
+          "seam": 9,
+          "depth": 0,
+          "reflection": 0,
+          "variation": 0
+        },
+        "opacity": 100,
+        "blend": "normal",
+        "stage": "post",
+        "mask": "all"
+      },
+      "frames": 1
+    },
+    "scaleXY": {
+      "name": "Scala X / Y",
+      "group": "Distorsione",
+      "effect": {
+        "type": "scaleXY",
+        "amount": 70,
+        "enabled": true,
+        "params": {
+          "x": 50,
+          "y": 50,
+          "horizontal": 125,
+          "vertical": 85,
+          "edge": "clamp",
+          "sampling": "linear"
+        },
+        "opacity": 100,
+        "blend": "normal",
+        "stage": "post",
+        "mask": "all"
+      },
+      "frames": 1
+    },
+    "skew": {
+      "name": "Inclinazione / Shear",
+      "group": "Distorsione",
+      "effect": {
+        "type": "skew",
+        "amount": 70,
+        "enabled": true,
+        "params": {
+          "x": 50,
+          "y": 50,
+          "angle": 20,
+          "axis": "X",
+          "edge": "clamp",
+          "sampling": "linear"
+        },
+        "opacity": 100,
+        "blend": "normal",
+        "stage": "post",
+        "mask": "all"
+      },
+      "frames": 1
+    },
+    "lensWarp": {
+      "name": "Lente / Bulge e Pinch",
+      "group": "Distorsione",
+      "effect": {
+        "type": "lensWarp",
+        "amount": 70,
+        "enabled": true,
+        "params": {
+          "x": 50,
+          "y": 50,
+          "radius": 50,
+          "strength": 65,
+          "edge": "clamp",
+          "sampling": "linear"
+        },
+        "opacity": 100,
+        "blend": "normal",
+        "stage": "post",
+        "mask": "all"
+      },
+      "frames": 1
+    },
+    "waveWarp": {
+      "name": "Wave Warp",
+      "group": "Distorsione",
+      "effect": {
+        "type": "waveWarp",
+        "amount": 70,
+        "enabled": true,
+        "params": {
+          "amplitude": 8,
+          "cycles": 3,
+          "phase": 0,
+          "axis": "X",
+          "edge": "clamp",
+          "sampling": "linear"
+        },
+        "opacity": 100,
+        "blend": "normal",
+        "stage": "post",
+        "mask": "all"
+      },
+      "frames": 1
+    },
+    "lumamesh": {
+      "name": "Luma Mesh / Rutt-Etra",
+      "group": "Superfici",
+      "effect": {
+        "type": "lumamesh",
+        "amount": 70,
+        "enabled": true,
+        "params": {
+          "mode": "lines",
+          "density": 45,
+          "height": 25,
+          "tilt": 35,
+          "color": "source"
+        },
+        "opacity": 100,
+        "blend": "normal",
+        "stage": "post",
+        "mask": "all"
+      },
+      "frames": 1
+    },
+    "relief": {
+      "name": "Bassorilievo / luce",
+      "group": "Superfici",
+      "effect": {
+        "type": "relief",
+        "amount": 70,
+        "enabled": true,
+        "params": {
+          "depth": 5,
+          "angle": -45,
+          "softness": 2,
+          "finish": "source"
+        },
+        "opacity": 100,
+        "blend": "normal",
+        "stage": "post",
+        "mask": "all"
+      },
+      "frames": 1
+    },
+    "reaction": {
+      "name": "Reaction diffusion",
+      "group": "Organico",
+      "effect": {
+        "type": "reaction",
+        "amount": 70,
+        "enabled": true,
+        "params": {
+          "iterations": 250,
+          "scale": 100,
+          "feed": 0.036,
+          "kill": 0.058,
+          "color": "source"
+        },
+        "opacity": 100,
+        "blend": "normal",
+        "stage": "post",
+        "mask": "all"
+      },
+      "frames": 1
+    },
+    "automata": {
+      "name": "Automi cellulari",
+      "group": "Organico",
+      "effect": {
+        "type": "automata",
+        "amount": 70,
+        "enabled": true,
+        "params": {
+          "cells": 70,
+          "steps": 3,
+          "threshold": 50,
+          "rule": "life",
+          "color": "source"
+        },
+        "opacity": 100,
+        "blend": "normal",
+        "stage": "post",
+        "mask": "all"
+      },
+      "frames": 1
+    },
+    "stretch": {
+      "name": "Pixel stretch",
+      "group": "Distorsione",
+      "effect": {
+        "type": "stretch",
+        "amount": 70,
+        "enabled": true,
+        "params": {
+          "angle": 0,
+          "position": 50,
+          "width": 1,
+          "reach": 100,
+          "edge": "clamp",
+          "sampling": "linear"
+        },
+        "opacity": 100,
+        "blend": "normal",
+        "stage": "post",
+        "mask": "all"
+      },
+      "frames": 1
+    },
+    "displace": {
+      "name": "Displacement map",
+      "group": "Distorsione",
+      "effect": {
+        "type": "displace",
+        "amount": 70,
+        "enabled": true,
+        "params": {
+          "x": 8,
+          "y": 8,
+          "scale": 1,
+          "edge": "clamp",
+          "maskData": null,
+          "sampling": "linear"
+        },
+        "opacity": 100,
+        "blend": "normal",
+        "stage": "post",
+        "mask": "all"
+      },
+      "frames": 1
+    },
+    "kaleido": {
+      "name": "Kaleidoscope",
+      "group": "Composizione",
+      "effect": {
+        "type": "kaleido",
+        "amount": 70,
+        "enabled": true,
+        "params": {
+          "sectors": 6,
+          "angle": 0,
+          "zoom": 1,
+          "x": 50,
+          "y": 50,
+          "edge": "clamp",
+          "sampling": "linear"
+        },
+        "opacity": 100,
+        "blend": "normal",
+        "stage": "post",
+        "mask": "all"
+      },
+      "frames": 1
+    },
+    "stained": {
+      "name": "Vetrata / mosaico irregolare",
+      "group": "Superfici",
+      "effect": {
+        "type": "stained",
+        "amount": 70,
+        "enabled": true,
+        "params": {
+          "density": 18,
+          "jitter": 80,
+          "border": 10
+        },
+        "opacity": 100,
+        "blend": "normal",
+        "stage": "post",
+        "mask": "all"
+      },
+      "frames": 1
+    },
+    "stitch": {
+      "name": "Ricamo / cross-stitch",
+      "group": "Segno",
+      "effect": {
+        "type": "stitch",
+        "amount": 70,
+        "enabled": true,
+        "params": {
+          "density": 40,
+          "width": 18,
+          "levels": 6
+        },
+        "opacity": 100,
+        "blend": "normal",
+        "stage": "post",
+        "mask": "all"
+      },
+      "frames": 1
+    },
+    "halation": {
+      "name": "Halation",
+      "group": "Luce",
+      "effect": {
+        "type": "halation",
+        "amount": 70,
+        "enabled": true,
+        "params": {
+          "profile": "Classico",
+          "threshold": 70,
+          "radius": 2,
+          "warmth": 85
+        },
+        "opacity": 100,
+        "blend": "normal",
+        "stage": "post",
+        "mask": "all"
+      },
+      "frames": 1
+    },
+    "streak": {
+      "name": "Anamorphic streaks",
+      "group": "Luce",
+      "effect": {
+        "type": "streak",
+        "amount": 70,
+        "enabled": true,
+        "params": {
+          "threshold": 75,
+          "length": 15,
+          "angle": 0
+        },
+        "opacity": 100,
+        "blend": "normal",
+        "stage": "post",
+        "mask": "all"
+      },
+      "frames": 1
+    },
+    "crt": {
+      "name": "CRT / fosfori",
+      "group": "Digitale",
+      "effect": {
+        "type": "crt",
+        "amount": 70,
+        "enabled": true,
+        "params": {
+          "profile": "Classico",
+          "screen": "Originale",
+          "phosphor": 45,
+          "peripheral": 0,
+          "density": 90,
+          "curve": 20,
+          "bloom": 25
+        },
+        "opacity": 100,
+        "blend": "normal",
+        "stage": "post",
+        "mask": "all"
+      },
+      "frames": 1
+    },
+    "slitscan": {
+      "name": "Slit-scan temporale",
+      "group": "Video / tempo",
+      "effect": {
+        "type": "slitscan",
+        "amount": 70,
+        "enabled": true,
+        "params": {
+          "frames": 12,
+          "angle": 90
+        },
+        "opacity": 100,
+        "blend": "normal",
+        "stage": "post",
+        "mask": "all"
+      },
+      "frames": 16
+    },
+    "echo": {
+      "name": "Time echo / scie",
+      "group": "Video / tempo",
+      "effect": {
+        "type": "echo",
+        "amount": 70,
+        "enabled": true,
+        "params": {
+          "frames": 16,
+          "decay": 95
+        },
+        "opacity": 100,
+        "blend": "normal",
+        "stage": "post",
+        "mask": "all"
+      },
+      "frames": 16
+    },
+    "feedback": {
+      "name": "Feedback / tunnel",
+      "group": "Video / tempo",
+      "effect": {
+        "type": "feedback",
+        "amount": 70,
+        "enabled": true,
+        "params": {
+          "decay": 80,
+          "zoom": 102,
+          "angle": 1
+        },
+        "opacity": 100,
+        "blend": "normal",
+        "stage": "post",
+        "mask": "all"
+      },
+      "frames": 16
+    },
+    "motion": {
+      "name": "Motion extraction",
+      "group": "Video / tempo",
+      "effect": {
+        "type": "motion",
+        "amount": 70,
+        "enabled": true,
+        "params": {
+          "threshold": 1,
+          "gain": 12
+        },
+        "opacity": 100,
+        "blend": "normal",
+        "stage": "post",
+        "mask": "all"
+      },
+      "frames": 16
+    },
+    "flow": {
+      "name": "Optical-flow melting · blocchi",
+      "group": "Video / tempo",
+      "effect": {
+        "type": "flow",
+        "amount": 70,
+        "enabled": true,
+        "params": {
+          "block": 30,
+          "distance": 8,
+          "decay": 90
+        },
+        "opacity": 100,
+        "blend": "normal",
+        "stage": "post",
+        "mask": "all"
+      },
+      "frames": 16
+    },
+    "edges": {
+      "name": "Edge detection / extraction",
+      "group": "Segno",
+      "effect": {
+        "type": "edges",
+        "amount": 70,
+        "enabled": true,
+        "params": {
+          "operator": "sobel",
+          "output": "detect",
+          "threshold": 15,
+          "softness": 10,
+          "width": 1,
+          "color": "#ffffff",
+          "background": "#000000"
+        },
+        "opacity": 100,
+        "blend": "normal",
+        "stage": "post",
+        "mask": "all"
+      },
+      "frames": 1
+    },
+    "gradientmap": {
+      "name": "Gradient map",
+      "group": "Colore",
+      "effect": {
+        "type": "gradientmap",
+        "amount": 70,
+        "enabled": true,
+        "params": {
+          "stops": [
+            {
+              "position": 0,
+              "color": "#171b38"
+            },
+            {
+              "position": 50,
+              "color": "#b44b80"
+            },
+            {
+              "position": 100,
+              "color": "#ffe6b5"
+            }
+          ],
+          "reverse": false
+        },
+        "opacity": 100,
+        "blend": "normal",
+        "stage": "post",
+        "mask": "all"
+      },
+      "frames": 1
+    },
+    "repeater": {
+      "name": "Repeater",
+      "group": "Composizione",
+      "effect": {
+        "type": "repeater",
+        "amount": 70,
+        "enabled": true,
+        "params": {
+          "mode": "grid",
+          "columns": 3,
+          "rows": 3,
+          "count": 8,
+          "scale": 80,
+          "angle": 20,
+          "gap": 5,
+          "centerX": 50,
+          "centerY": 50,
+          "radius": 25,
+          "background": "#101112",
+          "transparent": false
+        },
+        "opacity": 100,
+        "blend": "normal",
+        "stage": "post",
+        "mask": "all"
+      },
+      "frames": 1
+    },
+    "fieldblur": {
+      "name": "Field blur · punti",
+      "group": "Luce",
+      "effect": {
+        "type": "fieldblur",
+        "amount": 70,
+        "enabled": true,
+        "params": {
+          "points": [
+            {
+              "x": 50,
+              "y": 50,
+              "radius": 40,
+              "strength": 100
+            }
+          ]
+        },
+        "opacity": 100,
+        "blend": "normal",
+        "stage": "post",
+        "mask": "all"
+      },
+      "frames": 1
+    },
+    "fresnel": {
+      "name": "Fresnel · rifrazione",
+      "group": "Distorsione",
+      "effect": {
+        "type": "fresnel",
+        "amount": 70,
+        "enabled": true,
+        "params": {
+          "mode": "circular",
+          "frequency": 12,
+          "angle": 0,
+          "maskData": null
+        },
+        "opacity": 100,
+        "blend": "normal",
+        "stage": "post",
+        "mask": "all"
+      },
+      "frames": 1
+    },
+    "liquid": {
+      "name": "Liquido / melting",
+      "group": "Distorsione",
+      "effect": {
+        "type": "liquid",
+        "amount": 70,
+        "enabled": true,
+        "params": {
+          "mode": "melt",
+          "frequency": 8,
+          "angle": 90
+        },
+        "opacity": 100,
+        "blend": "normal",
+        "stage": "post",
+        "mask": "all"
+      },
+      "frames": 1
+    },
+    "sorting": {
+      "name": "Pixel sorting",
+      "group": "Digitale",
+      "effect": {
+        "type": "sorting",
+        "amount": 70,
+        "enabled": true,
+        "params": {
+          "axis": "horizontal",
+          "low": 20,
+          "high": 85,
+          "reverse": false
+        },
+        "opacity": 100,
+        "blend": "normal",
+        "stage": "post",
+        "mask": "all"
+      },
+      "frames": 1
+    },
+    "rotting": {
+      "name": "Image rotting",
+      "group": "Digitale",
+      "effect": {
+        "type": "rotting",
+        "amount": 70,
+        "enabled": true,
+        "params": {
+          "block": 12,
+          "decay": 50
+        },
+        "opacity": 100,
+        "blend": "normal",
+        "stage": "post",
+        "mask": "all"
+      },
+      "frames": 1
+    },
+    "lut": {
+      "name": "LUT .cube",
+      "group": "Colore",
+      "effect": {
+        "type": "lut",
+        "amount": 70,
+        "enabled": true,
+        "params": {
+          "cube": {
+            "size": 2,
+            "min": [
+              0,
+              0,
+              0
+            ],
+            "max": [
+              1,
+              1,
+              1
+            ],
+            "data": [
+              0.15,
+              0.05,
+              0.2,
+              1,
+              0.05,
+              0.2,
+              0.15,
+              0.75,
+              0.2,
+              1,
+              0.75,
+              0.2,
+              0.15,
+              0.05,
+              0.8999999999999999,
+              1,
+              0.05,
+              0.8999999999999999,
+              0.15,
+              0.75,
+              0.8999999999999999,
+              1,
+              0.75,
+              0.8999999999999999
+            ]
+          }
+        },
+        "opacity": 100,
+        "blend": "normal",
+        "stage": "post",
+        "mask": "all"
+      },
+      "frames": 1
+    },
+    "rgb": {
+      "name": "Separazione RGB",
+      "group": "Digitale",
+      "effect": {
+        "type": "rgb",
+        "amount": 70,
+        "enabled": true,
+        "opacity": 100,
+        "blend": "normal",
+        "stage": "post",
+        "mask": "all"
+      },
+      "frames": 1
+    },
+    "glitch": {
+      "name": "Spostamento bande",
+      "group": "Digitale",
+      "effect": {
+        "type": "glitch",
+        "amount": 70,
+        "enabled": true,
+        "opacity": 100,
+        "blend": "normal",
+        "stage": "post",
+        "mask": "all"
+      },
+      "frames": 1
+    },
+    "scanlines": {
+      "name": "Scanlines",
+      "group": "Digitale",
+      "effect": {
+        "type": "scanlines",
+        "amount": 70,
+        "enabled": true,
+        "opacity": 100,
+        "blend": "normal",
+        "stage": "post",
+        "mask": "all"
+      },
+      "frames": 1
+    },
+    "noiseFx": {
+      "name": "Rumore procedurale",
+      "group": "Digitale",
+      "effect": {
+        "type": "noiseFx",
+        "amount": 70,
+        "enabled": true,
+        "params": {
+          "type": "Uniforme",
+          "channels": "Mono",
+          "scale": 8,
+          "octaves": 3,
+          "seed": 42
+        },
+        "opacity": 100,
+        "blend": "normal",
+        "stage": "post",
+        "mask": "all"
+      },
+      "frames": 1
+    },
+    "grain": {
+      "name": "Grana",
+      "group": "Digitale",
+      "effect": {
+        "type": "grain",
+        "amount": 70,
+        "enabled": true,
+        "params": {
+          "profile": "Colore 400",
+          "motion": "Fissa",
+          "size": 1.4,
+          "soft": 28,
+          "rough": 32,
+          "chroma": 16,
+          "shadows": 90,
+          "mids": 100,
+          "highs": 55
+        },
+        "opacity": 100,
+        "blend": "normal",
+        "stage": "post",
+        "mask": "all"
+      },
+      "frames": 1
+    },
+    "glow": {
+      "name": "Glow",
+      "group": "Luce",
+      "effect": {
+        "type": "glow",
+        "amount": 70,
+        "enabled": true,
+        "opacity": 100,
+        "blend": "normal",
+        "stage": "post",
+        "mask": "all"
+      },
+      "frames": 1
+    },
+    "invert": {
+      "name": "Inversione",
+      "group": "Colore",
+      "effect": {
+        "type": "invert",
+        "amount": 70,
+        "enabled": true,
+        "opacity": 100,
+        "blend": "normal",
+        "stage": "post",
+        "mask": "all"
+      },
+      "frames": 1
+    },
+    "paper": {
+      "name": "Carta e fibre",
+      "group": "Stampa",
+      "effect": {
+        "type": "paper",
+        "amount": 70,
+        "enabled": true,
+        "opacity": 100,
+        "blend": "normal",
+        "stage": "post",
+        "mask": "all"
+      },
+      "frames": 1
+    },
+    "ink": {
+      "name": "Espansione inchiostro",
+      "group": "Stampa",
+      "effect": {
+        "type": "ink",
+        "amount": 70,
+        "enabled": true,
+        "opacity": 100,
+        "blend": "normal",
+        "stage": "post",
+        "mask": "all"
+      },
+      "frames": 1
+    },
+    "toner": {
+      "name": "Toner / Xerox",
+      "group": "Stampa",
+      "effect": {
+        "type": "toner",
+        "amount": 70,
+        "enabled": true,
+        "opacity": 100,
+        "blend": "normal",
+        "stage": "post",
+        "mask": "all"
+      },
+      "frames": 1
+    },
+    "riso": {
+      "name": "Risograph · fuori registro",
+      "group": "Stampa",
+      "effect": {
+        "type": "riso",
+        "amount": 70,
+        "enabled": true,
+        "opacity": 100,
+        "blend": "normal",
+        "stage": "post",
+        "mask": "all"
+      },
+      "frames": 1
+    },
+    "offset": {
+      "name": "Retino offset RGB",
+      "group": "Stampa",
+      "effect": {
+        "type": "offset",
+        "amount": 70,
+        "enabled": true,
+        "opacity": 100,
+        "blend": "normal",
+        "stage": "post",
+        "mask": "all"
+      },
+      "frames": 1
+    },
+    "woodcut": {
+      "name": "Incisione su legno",
+      "group": "Stampa",
+      "effect": {
+        "type": "woodcut",
+        "amount": 70,
+        "enabled": true,
+        "opacity": 100,
+        "blend": "normal",
+        "stage": "post",
+        "mask": "all"
+      },
+      "frames": 1
+    },
+    "cyanotype": {
+      "name": "Cianotipia",
+      "group": "Stampa",
+      "effect": {
+        "type": "cyanotype",
+        "amount": 70,
+        "enabled": true,
+        "opacity": 100,
+        "blend": "normal",
+        "stage": "post",
+        "mask": "all"
+      },
+      "frames": 1
+    },
+    "litho": {
+      "name": "Grana litografica",
+      "group": "Stampa",
+      "effect": {
+        "type": "litho",
+        "amount": 70,
+        "enabled": true,
+        "opacity": 100,
+        "blend": "normal",
+        "stage": "post",
+        "mask": "all"
+      },
+      "frames": 1
+    },
+    "glass": {
+      "name": "Vetro scanalato",
+      "group": "Distorsione",
+      "effect": {
+        "type": "glass",
+        "amount": 70,
+        "enabled": true,
+        "opacity": 100,
+        "blend": "normal",
+        "stage": "post",
+        "mask": "all"
+      },
+      "frames": 1
+    },
+    "ripple": {
+      "name": "Rifrazione a onde",
+      "group": "Distorsione",
+      "effect": {
+        "type": "ripple",
+        "amount": 70,
+        "enabled": true,
+        "opacity": 100,
+        "blend": "normal",
+        "stage": "post",
+        "mask": "all"
+      },
+      "frames": 1
+    },
+    "swirl": {
+      "name": "Vortice",
+      "group": "Distorsione",
+      "effect": {
+        "type": "swirl",
+        "amount": 70,
+        "enabled": true,
+        "opacity": 100,
+        "blend": "normal",
+        "stage": "post",
+        "mask": "all"
+      },
+      "frames": 1
+    },
+    "pixelate": {
+      "name": "Mosaico",
+      "group": "Distorsione",
+      "effect": {
+        "type": "pixelate",
+        "amount": 70,
+        "enabled": true,
+        "opacity": 100,
+        "blend": "normal",
+        "stage": "post",
+        "mask": "all"
+      },
+      "frames": 1
+    },
+    "sobel": {
+      "name": "Contorni Sobel",
+      "group": "Segno",
+      "effect": {
+        "type": "sobel",
+        "amount": 70,
+        "enabled": true,
+        "opacity": 100,
+        "blend": "normal",
+        "stage": "post",
+        "mask": "all"
+      },
+      "frames": 1
+    },
+    "emboss": {
+      "name": "Rilievo",
+      "group": "Segno",
+      "effect": {
+        "type": "emboss",
+        "amount": 70,
+        "enabled": true,
+        "opacity": 100,
+        "blend": "normal",
+        "stage": "post",
+        "mask": "all"
+      },
+      "frames": 1
+    },
+    "blur": {
+      "name": "Sfocatura",
+      "group": "Luce",
+      "effect": {
+        "type": "blur",
+        "amount": 70,
+        "enabled": true,
+        "opacity": 100,
+        "blend": "normal",
+        "stage": "post",
+        "mask": "all"
+      },
+      "frames": 1
+    },
+    "duotone": {
+      "name": "Mappa bicromatica",
+      "group": "Colore",
+      "effect": {
+        "type": "duotone",
+        "amount": 70,
+        "enabled": true,
+        "opacity": 100,
+        "blend": "normal",
+        "stage": "post",
+        "mask": "all"
+      },
+      "frames": 1
+    },
+    "posterize": {
+      "name": "Posterizzazione",
+      "group": "Colore",
+      "effect": {
+        "type": "posterize",
+        "amount": 70,
+        "enabled": true,
+        "opacity": 100,
+        "blend": "normal",
+        "stage": "post",
+        "mask": "all"
+      },
+      "frames": 1
+    },
+    "vignette": {
+      "name": "Vignettatura",
+      "group": "Luce",
+      "effect": {
+        "type": "vignette",
+        "amount": 70,
+        "enabled": true,
+        "opacity": 100,
+        "blend": "normal",
+        "stage": "post",
+        "mask": "all"
+      },
+      "frames": 1
+    }
+  },
+  "patterns": {
+    "ascii": {
+      "name": "ASCII / simboli",
+      "settings": {
+        "printSoftness": 0,
+        "paperColor": "#ffffff",
+        "inkColors": [
+          "#00ffff",
+          "#ff00ff",
+          "#ffff00",
+          "#000000"
+        ],
+        "motionX": 0,
+        "motionY": 0,
+        "revealSpeed": 0,
+        "levels": 4,
+        "algorithm": "ascii",
+        "dot": 1,
+        "scale": 100,
+        "contrast": 0,
+        "brightness": 0,
+        "gamma": 1,
+        "intensity": 100,
+        "mode": "duotone",
+        "palette": [
+          "#17191b",
+          "#e2e4d8"
+        ],
+        "seed": 42,
+        "angle": 0,
+        "cell": 6,
+        "shapeSize": 100,
+        "spacing": 100,
+        "wave": 3,
+        "bands": [
+          "circle",
+          "diamond",
+          "cross",
+          "square"
+        ],
+        "effects": [],
+        "masks": [],
+        "retinoMaskRef": null,
+        "overlays": [],
+        "ascii": {
+          "jitter": 0,
+          "angleJitter": 0,
+          "reveal": 0,
+          "columns": 42,
+          "aspect": 1.7,
+          "size": 90,
+          "rotation": 0,
+          "invert": true,
+          "autoSort": false,
+          "colorMode": "source",
+          "foreground": "#e3ead9",
+          "background": "#101112",
+          "transparent": false,
+          "font": "monospace",
+          "bold": false,
+          "gap": 5,
+          "entries": [
+            {
+              "kind": "char",
+              "value": " "
+            },
+            {
+              "kind": "char",
+              "value": "."
+            },
+            {
+              "kind": "char",
+              "value": ":"
+            },
+            {
+              "kind": "char",
+              "value": "-"
+            },
+            {
+              "kind": "char",
+              "value": "="
+            },
+            {
+              "kind": "char",
+              "value": "+"
+            },
+            {
+              "kind": "char",
+              "value": "*"
+            },
+            {
+              "kind": "char",
+              "value": "#"
+            },
+            {
+              "kind": "char",
+              "value": "%"
+            },
+            {
+              "kind": "char",
+              "value": "@"
+            }
+          ]
+        }
+      }
+    },
+    "none": {
+      "name": "Immagine continua",
+      "settings": {
+        "printSoftness": 0,
+        "paperColor": "#ffffff",
+        "inkColors": [
+          "#00ffff",
+          "#ff00ff",
+          "#ffff00",
+          "#000000"
+        ],
+        "motionX": 0,
+        "motionY": 0,
+        "revealSpeed": 0,
+        "levels": 4,
+        "algorithm": "none",
+        "dot": 1,
+        "scale": 100,
+        "contrast": 0,
+        "brightness": 0,
+        "gamma": 1,
+        "intensity": 100,
+        "mode": "duotone",
+        "palette": [
+          "#17191b",
+          "#e2e4d8"
+        ],
+        "seed": 42,
+        "angle": 0,
+        "cell": 6,
+        "shapeSize": 100,
+        "spacing": 100,
+        "wave": 3,
+        "bands": [
+          "circle",
+          "diamond",
+          "cross",
+          "square"
+        ],
+        "effects": [],
+        "masks": [],
+        "retinoMaskRef": null,
+        "overlays": [],
+        "ascii": {
+          "jitter": 0,
+          "angleJitter": 0,
+          "reveal": 0,
+          "columns": 42,
+          "aspect": 1.7,
+          "size": 90,
+          "rotation": 0,
+          "invert": true,
+          "autoSort": false,
+          "colorMode": "source",
+          "foreground": "#e3ead9",
+          "background": "#101112",
+          "transparent": false,
+          "font": "monospace",
+          "bold": false,
+          "gap": 5,
+          "entries": [
+            {
+              "kind": "char",
+              "value": " "
+            },
+            {
+              "kind": "char",
+              "value": "."
+            },
+            {
+              "kind": "char",
+              "value": ":"
+            },
+            {
+              "kind": "char",
+              "value": "-"
+            },
+            {
+              "kind": "char",
+              "value": "="
+            },
+            {
+              "kind": "char",
+              "value": "+"
+            },
+            {
+              "kind": "char",
+              "value": "*"
+            },
+            {
+              "kind": "char",
+              "value": "#"
+            },
+            {
+              "kind": "char",
+              "value": "%"
+            },
+            {
+              "kind": "char",
+              "value": "@"
+            }
+          ]
+        }
+      }
+    },
+    "bayer": {
+      "name": "Bayer 8×8",
+      "settings": {
+        "printSoftness": 0,
+        "paperColor": "#ffffff",
+        "inkColors": [
+          "#00ffff",
+          "#ff00ff",
+          "#ffff00",
+          "#000000"
+        ],
+        "motionX": 0,
+        "motionY": 0,
+        "revealSpeed": 0,
+        "levels": 4,
+        "algorithm": "bayer",
+        "dot": 1,
+        "scale": 100,
+        "contrast": 0,
+        "brightness": 0,
+        "gamma": 1,
+        "intensity": 100,
+        "mode": "duotone",
+        "palette": [
+          "#17191b",
+          "#e2e4d8"
+        ],
+        "seed": 42,
+        "angle": 0,
+        "cell": 6,
+        "shapeSize": 100,
+        "spacing": 100,
+        "wave": 3,
+        "bands": [
+          "circle",
+          "diamond",
+          "cross",
+          "square"
+        ],
+        "effects": [],
+        "masks": [],
+        "retinoMaskRef": null,
+        "overlays": [],
+        "ascii": {
+          "jitter": 0,
+          "angleJitter": 0,
+          "reveal": 0,
+          "columns": 42,
+          "aspect": 1.7,
+          "size": 90,
+          "rotation": 0,
+          "invert": true,
+          "autoSort": false,
+          "colorMode": "source",
+          "foreground": "#e3ead9",
+          "background": "#101112",
+          "transparent": false,
+          "font": "monospace",
+          "bold": false,
+          "gap": 5,
+          "entries": [
+            {
+              "kind": "char",
+              "value": " "
+            },
+            {
+              "kind": "char",
+              "value": "."
+            },
+            {
+              "kind": "char",
+              "value": ":"
+            },
+            {
+              "kind": "char",
+              "value": "-"
+            },
+            {
+              "kind": "char",
+              "value": "="
+            },
+            {
+              "kind": "char",
+              "value": "+"
+            },
+            {
+              "kind": "char",
+              "value": "*"
+            },
+            {
+              "kind": "char",
+              "value": "#"
+            },
+            {
+              "kind": "char",
+              "value": "%"
+            },
+            {
+              "kind": "char",
+              "value": "@"
+            }
+          ]
+        }
+      }
+    },
+    "floyd": {
+      "name": "Floyd–Steinberg",
+      "settings": {
+        "printSoftness": 0,
+        "paperColor": "#ffffff",
+        "inkColors": [
+          "#00ffff",
+          "#ff00ff",
+          "#ffff00",
+          "#000000"
+        ],
+        "motionX": 0,
+        "motionY": 0,
+        "revealSpeed": 0,
+        "levels": 4,
+        "algorithm": "floyd",
+        "dot": 1,
+        "scale": 100,
+        "contrast": 0,
+        "brightness": 0,
+        "gamma": 1,
+        "intensity": 100,
+        "mode": "duotone",
+        "palette": [
+          "#17191b",
+          "#e2e4d8"
+        ],
+        "seed": 42,
+        "angle": 0,
+        "cell": 6,
+        "shapeSize": 100,
+        "spacing": 100,
+        "wave": 3,
+        "bands": [
+          "circle",
+          "diamond",
+          "cross",
+          "square"
+        ],
+        "effects": [],
+        "masks": [],
+        "retinoMaskRef": null,
+        "overlays": [],
+        "ascii": {
+          "jitter": 0,
+          "angleJitter": 0,
+          "reveal": 0,
+          "columns": 42,
+          "aspect": 1.7,
+          "size": 90,
+          "rotation": 0,
+          "invert": true,
+          "autoSort": false,
+          "colorMode": "source",
+          "foreground": "#e3ead9",
+          "background": "#101112",
+          "transparent": false,
+          "font": "monospace",
+          "bold": false,
+          "gap": 5,
+          "entries": [
+            {
+              "kind": "char",
+              "value": " "
+            },
+            {
+              "kind": "char",
+              "value": "."
+            },
+            {
+              "kind": "char",
+              "value": ":"
+            },
+            {
+              "kind": "char",
+              "value": "-"
+            },
+            {
+              "kind": "char",
+              "value": "="
+            },
+            {
+              "kind": "char",
+              "value": "+"
+            },
+            {
+              "kind": "char",
+              "value": "*"
+            },
+            {
+              "kind": "char",
+              "value": "#"
+            },
+            {
+              "kind": "char",
+              "value": "%"
+            },
+            {
+              "kind": "char",
+              "value": "@"
+            }
+          ]
+        }
+      }
+    },
+    "atkinson": {
+      "name": "Atkinson",
+      "settings": {
+        "printSoftness": 0,
+        "paperColor": "#ffffff",
+        "inkColors": [
+          "#00ffff",
+          "#ff00ff",
+          "#ffff00",
+          "#000000"
+        ],
+        "motionX": 0,
+        "motionY": 0,
+        "revealSpeed": 0,
+        "levels": 4,
+        "algorithm": "atkinson",
+        "dot": 1,
+        "scale": 100,
+        "contrast": 0,
+        "brightness": 0,
+        "gamma": 1,
+        "intensity": 100,
+        "mode": "duotone",
+        "palette": [
+          "#17191b",
+          "#e2e4d8"
+        ],
+        "seed": 42,
+        "angle": 0,
+        "cell": 6,
+        "shapeSize": 100,
+        "spacing": 100,
+        "wave": 3,
+        "bands": [
+          "circle",
+          "diamond",
+          "cross",
+          "square"
+        ],
+        "effects": [],
+        "masks": [],
+        "retinoMaskRef": null,
+        "overlays": [],
+        "ascii": {
+          "jitter": 0,
+          "angleJitter": 0,
+          "reveal": 0,
+          "columns": 42,
+          "aspect": 1.7,
+          "size": 90,
+          "rotation": 0,
+          "invert": true,
+          "autoSort": false,
+          "colorMode": "source",
+          "foreground": "#e3ead9",
+          "background": "#101112",
+          "transparent": false,
+          "font": "monospace",
+          "bold": false,
+          "gap": 5,
+          "entries": [
+            {
+              "kind": "char",
+              "value": " "
+            },
+            {
+              "kind": "char",
+              "value": "."
+            },
+            {
+              "kind": "char",
+              "value": ":"
+            },
+            {
+              "kind": "char",
+              "value": "-"
+            },
+            {
+              "kind": "char",
+              "value": "="
+            },
+            {
+              "kind": "char",
+              "value": "+"
+            },
+            {
+              "kind": "char",
+              "value": "*"
+            },
+            {
+              "kind": "char",
+              "value": "#"
+            },
+            {
+              "kind": "char",
+              "value": "%"
+            },
+            {
+              "kind": "char",
+              "value": "@"
+            }
+          ]
+        }
+      }
+    },
+    "ordered": {
+      "name": "Ordered Dither",
+      "settings": {
+        "printSoftness": 0,
+        "paperColor": "#ffffff",
+        "inkColors": [
+          "#00ffff",
+          "#ff00ff",
+          "#ffff00",
+          "#000000"
+        ],
+        "motionX": 0,
+        "motionY": 0,
+        "revealSpeed": 0,
+        "levels": 4,
+        "algorithm": "ordered",
+        "dot": 1,
+        "scale": 100,
+        "contrast": 0,
+        "brightness": 0,
+        "gamma": 1,
+        "intensity": 100,
+        "mode": "duotone",
+        "palette": [
+          "#17191b",
+          "#e2e4d8"
+        ],
+        "seed": 42,
+        "angle": 0,
+        "cell": 6,
+        "shapeSize": 100,
+        "spacing": 100,
+        "wave": 3,
+        "bands": [
+          "circle",
+          "diamond",
+          "cross",
+          "square"
+        ],
+        "effects": [],
+        "masks": [],
+        "retinoMaskRef": null,
+        "overlays": [],
+        "ascii": {
+          "jitter": 0,
+          "angleJitter": 0,
+          "reveal": 0,
+          "columns": 42,
+          "aspect": 1.7,
+          "size": 90,
+          "rotation": 0,
+          "invert": true,
+          "autoSort": false,
+          "colorMode": "source",
+          "foreground": "#e3ead9",
+          "background": "#101112",
+          "transparent": false,
+          "font": "monospace",
+          "bold": false,
+          "gap": 5,
+          "entries": [
+            {
+              "kind": "char",
+              "value": " "
+            },
+            {
+              "kind": "char",
+              "value": "."
+            },
+            {
+              "kind": "char",
+              "value": ":"
+            },
+            {
+              "kind": "char",
+              "value": "-"
+            },
+            {
+              "kind": "char",
+              "value": "="
+            },
+            {
+              "kind": "char",
+              "value": "+"
+            },
+            {
+              "kind": "char",
+              "value": "*"
+            },
+            {
+              "kind": "char",
+              "value": "#"
+            },
+            {
+              "kind": "char",
+              "value": "%"
+            },
+            {
+              "kind": "char",
+              "value": "@"
+            }
+          ]
+        }
+      }
+    },
+    "random": {
+      "name": "Random",
+      "settings": {
+        "printSoftness": 0,
+        "paperColor": "#ffffff",
+        "inkColors": [
+          "#00ffff",
+          "#ff00ff",
+          "#ffff00",
+          "#000000"
+        ],
+        "motionX": 0,
+        "motionY": 0,
+        "revealSpeed": 0,
+        "levels": 4,
+        "algorithm": "random",
+        "dot": 1,
+        "scale": 100,
+        "contrast": 0,
+        "brightness": 0,
+        "gamma": 1,
+        "intensity": 100,
+        "mode": "duotone",
+        "palette": [
+          "#17191b",
+          "#e2e4d8"
+        ],
+        "seed": 42,
+        "angle": 0,
+        "cell": 6,
+        "shapeSize": 100,
+        "spacing": 100,
+        "wave": 3,
+        "bands": [
+          "circle",
+          "diamond",
+          "cross",
+          "square"
+        ],
+        "effects": [],
+        "masks": [],
+        "retinoMaskRef": null,
+        "overlays": [],
+        "ascii": {
+          "jitter": 0,
+          "angleJitter": 0,
+          "reveal": 0,
+          "columns": 42,
+          "aspect": 1.7,
+          "size": 90,
+          "rotation": 0,
+          "invert": true,
+          "autoSort": false,
+          "colorMode": "source",
+          "foreground": "#e3ead9",
+          "background": "#101112",
+          "transparent": false,
+          "font": "monospace",
+          "bold": false,
+          "gap": 5,
+          "entries": [
+            {
+              "kind": "char",
+              "value": " "
+            },
+            {
+              "kind": "char",
+              "value": "."
+            },
+            {
+              "kind": "char",
+              "value": ":"
+            },
+            {
+              "kind": "char",
+              "value": "-"
+            },
+            {
+              "kind": "char",
+              "value": "="
+            },
+            {
+              "kind": "char",
+              "value": "+"
+            },
+            {
+              "kind": "char",
+              "value": "*"
+            },
+            {
+              "kind": "char",
+              "value": "#"
+            },
+            {
+              "kind": "char",
+              "value": "%"
+            },
+            {
+              "kind": "char",
+              "value": "@"
+            }
+          ]
+        }
+      }
+    },
+    "halftone": {
+      "name": "Halftone",
+      "settings": {
+        "printSoftness": 0,
+        "paperColor": "#ffffff",
+        "inkColors": [
+          "#00ffff",
+          "#ff00ff",
+          "#ffff00",
+          "#000000"
+        ],
+        "motionX": 0,
+        "motionY": 0,
+        "revealSpeed": 0,
+        "levels": 4,
+        "algorithm": "halftone",
+        "dot": 1,
+        "scale": 100,
+        "contrast": 0,
+        "brightness": 0,
+        "gamma": 1,
+        "intensity": 100,
+        "mode": "duotone",
+        "palette": [
+          "#17191b",
+          "#e2e4d8"
+        ],
+        "seed": 42,
+        "angle": 0,
+        "cell": 6,
+        "shapeSize": 100,
+        "spacing": 100,
+        "wave": 3,
+        "bands": [
+          "circle",
+          "diamond",
+          "cross",
+          "square"
+        ],
+        "effects": [],
+        "masks": [],
+        "retinoMaskRef": null,
+        "overlays": [],
+        "ascii": {
+          "jitter": 0,
+          "angleJitter": 0,
+          "reveal": 0,
+          "columns": 42,
+          "aspect": 1.7,
+          "size": 90,
+          "rotation": 0,
+          "invert": true,
+          "autoSort": false,
+          "colorMode": "source",
+          "foreground": "#e3ead9",
+          "background": "#101112",
+          "transparent": false,
+          "font": "monospace",
+          "bold": false,
+          "gap": 5,
+          "entries": [
+            {
+              "kind": "char",
+              "value": " "
+            },
+            {
+              "kind": "char",
+              "value": "."
+            },
+            {
+              "kind": "char",
+              "value": ":"
+            },
+            {
+              "kind": "char",
+              "value": "-"
+            },
+            {
+              "kind": "char",
+              "value": "="
+            },
+            {
+              "kind": "char",
+              "value": "+"
+            },
+            {
+              "kind": "char",
+              "value": "*"
+            },
+            {
+              "kind": "char",
+              "value": "#"
+            },
+            {
+              "kind": "char",
+              "value": "%"
+            },
+            {
+              "kind": "char",
+              "value": "@"
+            }
+          ]
+        }
+      }
+    },
+    "lines": {
+      "name": "Linee",
+      "settings": {
+        "printSoftness": 0,
+        "paperColor": "#ffffff",
+        "inkColors": [
+          "#00ffff",
+          "#ff00ff",
+          "#ffff00",
+          "#000000"
+        ],
+        "motionX": 0,
+        "motionY": 0,
+        "revealSpeed": 0,
+        "levels": 4,
+        "algorithm": "lines",
+        "dot": 1,
+        "scale": 100,
+        "contrast": 0,
+        "brightness": 0,
+        "gamma": 1,
+        "intensity": 100,
+        "mode": "duotone",
+        "palette": [
+          "#17191b",
+          "#e2e4d8"
+        ],
+        "seed": 42,
+        "angle": 0,
+        "cell": 6,
+        "shapeSize": 100,
+        "spacing": 100,
+        "wave": 3,
+        "bands": [
+          "circle",
+          "diamond",
+          "cross",
+          "square"
+        ],
+        "effects": [],
+        "masks": [],
+        "retinoMaskRef": null,
+        "overlays": [],
+        "ascii": {
+          "jitter": 0,
+          "angleJitter": 0,
+          "reveal": 0,
+          "columns": 42,
+          "aspect": 1.7,
+          "size": 90,
+          "rotation": 0,
+          "invert": true,
+          "autoSort": false,
+          "colorMode": "source",
+          "foreground": "#e3ead9",
+          "background": "#101112",
+          "transparent": false,
+          "font": "monospace",
+          "bold": false,
+          "gap": 5,
+          "entries": [
+            {
+              "kind": "char",
+              "value": " "
+            },
+            {
+              "kind": "char",
+              "value": "."
+            },
+            {
+              "kind": "char",
+              "value": ":"
+            },
+            {
+              "kind": "char",
+              "value": "-"
+            },
+            {
+              "kind": "char",
+              "value": "="
+            },
+            {
+              "kind": "char",
+              "value": "+"
+            },
+            {
+              "kind": "char",
+              "value": "*"
+            },
+            {
+              "kind": "char",
+              "value": "#"
+            },
+            {
+              "kind": "char",
+              "value": "%"
+            },
+            {
+              "kind": "char",
+              "value": "@"
+            }
+          ]
+        }
+      }
+    },
+    "crosshatch": {
+      "name": "Tratteggio",
+      "settings": {
+        "printSoftness": 0,
+        "paperColor": "#ffffff",
+        "inkColors": [
+          "#00ffff",
+          "#ff00ff",
+          "#ffff00",
+          "#000000"
+        ],
+        "motionX": 0,
+        "motionY": 0,
+        "revealSpeed": 0,
+        "levels": 4,
+        "algorithm": "crosshatch",
+        "dot": 1,
+        "scale": 100,
+        "contrast": 0,
+        "brightness": 0,
+        "gamma": 1,
+        "intensity": 100,
+        "mode": "duotone",
+        "palette": [
+          "#17191b",
+          "#e2e4d8"
+        ],
+        "seed": 42,
+        "angle": 0,
+        "cell": 6,
+        "shapeSize": 100,
+        "spacing": 100,
+        "wave": 3,
+        "bands": [
+          "circle",
+          "diamond",
+          "cross",
+          "square"
+        ],
+        "effects": [],
+        "masks": [],
+        "retinoMaskRef": null,
+        "overlays": [],
+        "ascii": {
+          "jitter": 0,
+          "angleJitter": 0,
+          "reveal": 0,
+          "columns": 42,
+          "aspect": 1.7,
+          "size": 90,
+          "rotation": 0,
+          "invert": true,
+          "autoSort": false,
+          "colorMode": "source",
+          "foreground": "#e3ead9",
+          "background": "#101112",
+          "transparent": false,
+          "font": "monospace",
+          "bold": false,
+          "gap": 5,
+          "entries": [
+            {
+              "kind": "char",
+              "value": " "
+            },
+            {
+              "kind": "char",
+              "value": "."
+            },
+            {
+              "kind": "char",
+              "value": ":"
+            },
+            {
+              "kind": "char",
+              "value": "-"
+            },
+            {
+              "kind": "char",
+              "value": "="
+            },
+            {
+              "kind": "char",
+              "value": "+"
+            },
+            {
+              "kind": "char",
+              "value": "*"
+            },
+            {
+              "kind": "char",
+              "value": "#"
+            },
+            {
+              "kind": "char",
+              "value": "%"
+            },
+            {
+              "kind": "char",
+              "value": "@"
+            }
+          ]
+        }
+      }
+    },
+    "diamond": {
+      "name": "Rombi",
+      "settings": {
+        "printSoftness": 0,
+        "paperColor": "#ffffff",
+        "inkColors": [
+          "#00ffff",
+          "#ff00ff",
+          "#ffff00",
+          "#000000"
+        ],
+        "motionX": 0,
+        "motionY": 0,
+        "revealSpeed": 0,
+        "levels": 4,
+        "algorithm": "diamond",
+        "dot": 1,
+        "scale": 100,
+        "contrast": 0,
+        "brightness": 0,
+        "gamma": 1,
+        "intensity": 100,
+        "mode": "duotone",
+        "palette": [
+          "#17191b",
+          "#e2e4d8"
+        ],
+        "seed": 42,
+        "angle": 0,
+        "cell": 6,
+        "shapeSize": 100,
+        "spacing": 100,
+        "wave": 3,
+        "bands": [
+          "circle",
+          "diamond",
+          "cross",
+          "square"
+        ],
+        "effects": [],
+        "masks": [],
+        "retinoMaskRef": null,
+        "overlays": [],
+        "ascii": {
+          "jitter": 0,
+          "angleJitter": 0,
+          "reveal": 0,
+          "columns": 42,
+          "aspect": 1.7,
+          "size": 90,
+          "rotation": 0,
+          "invert": true,
+          "autoSort": false,
+          "colorMode": "source",
+          "foreground": "#e3ead9",
+          "background": "#101112",
+          "transparent": false,
+          "font": "monospace",
+          "bold": false,
+          "gap": 5,
+          "entries": [
+            {
+              "kind": "char",
+              "value": " "
+            },
+            {
+              "kind": "char",
+              "value": "."
+            },
+            {
+              "kind": "char",
+              "value": ":"
+            },
+            {
+              "kind": "char",
+              "value": "-"
+            },
+            {
+              "kind": "char",
+              "value": "="
+            },
+            {
+              "kind": "char",
+              "value": "+"
+            },
+            {
+              "kind": "char",
+              "value": "*"
+            },
+            {
+              "kind": "char",
+              "value": "#"
+            },
+            {
+              "kind": "char",
+              "value": "%"
+            },
+            {
+              "kind": "char",
+              "value": "@"
+            }
+          ]
+        }
+      }
+    },
+    "rings": {
+      "name": "Anelli",
+      "settings": {
+        "printSoftness": 0,
+        "paperColor": "#ffffff",
+        "inkColors": [
+          "#00ffff",
+          "#ff00ff",
+          "#ffff00",
+          "#000000"
+        ],
+        "motionX": 0,
+        "motionY": 0,
+        "revealSpeed": 0,
+        "levels": 4,
+        "algorithm": "rings",
+        "dot": 1,
+        "scale": 100,
+        "contrast": 0,
+        "brightness": 0,
+        "gamma": 1,
+        "intensity": 100,
+        "mode": "duotone",
+        "palette": [
+          "#17191b",
+          "#e2e4d8"
+        ],
+        "seed": 42,
+        "angle": 0,
+        "cell": 6,
+        "shapeSize": 100,
+        "spacing": 100,
+        "wave": 3,
+        "bands": [
+          "circle",
+          "diamond",
+          "cross",
+          "square"
+        ],
+        "effects": [],
+        "masks": [],
+        "retinoMaskRef": null,
+        "overlays": [],
+        "ascii": {
+          "jitter": 0,
+          "angleJitter": 0,
+          "reveal": 0,
+          "columns": 42,
+          "aspect": 1.7,
+          "size": 90,
+          "rotation": 0,
+          "invert": true,
+          "autoSort": false,
+          "colorMode": "source",
+          "foreground": "#e3ead9",
+          "background": "#101112",
+          "transparent": false,
+          "font": "monospace",
+          "bold": false,
+          "gap": 5,
+          "entries": [
+            {
+              "kind": "char",
+              "value": " "
+            },
+            {
+              "kind": "char",
+              "value": "."
+            },
+            {
+              "kind": "char",
+              "value": ":"
+            },
+            {
+              "kind": "char",
+              "value": "-"
+            },
+            {
+              "kind": "char",
+              "value": "="
+            },
+            {
+              "kind": "char",
+              "value": "+"
+            },
+            {
+              "kind": "char",
+              "value": "*"
+            },
+            {
+              "kind": "char",
+              "value": "#"
+            },
+            {
+              "kind": "char",
+              "value": "%"
+            },
+            {
+              "kind": "char",
+              "value": "@"
+            }
+          ]
+        }
+      }
+    },
+    "wave": {
+      "name": "Onde",
+      "settings": {
+        "printSoftness": 0,
+        "paperColor": "#ffffff",
+        "inkColors": [
+          "#00ffff",
+          "#ff00ff",
+          "#ffff00",
+          "#000000"
+        ],
+        "motionX": 0,
+        "motionY": 0,
+        "revealSpeed": 0,
+        "levels": 4,
+        "algorithm": "wave",
+        "dot": 1,
+        "scale": 100,
+        "contrast": 0,
+        "brightness": 0,
+        "gamma": 1,
+        "intensity": 100,
+        "mode": "duotone",
+        "palette": [
+          "#17191b",
+          "#e2e4d8"
+        ],
+        "seed": 42,
+        "angle": 0,
+        "cell": 6,
+        "shapeSize": 100,
+        "spacing": 100,
+        "wave": 3,
+        "bands": [
+          "circle",
+          "diamond",
+          "cross",
+          "square"
+        ],
+        "effects": [],
+        "masks": [],
+        "retinoMaskRef": null,
+        "overlays": [],
+        "ascii": {
+          "jitter": 0,
+          "angleJitter": 0,
+          "reveal": 0,
+          "columns": 42,
+          "aspect": 1.7,
+          "size": 90,
+          "rotation": 0,
+          "invert": true,
+          "autoSort": false,
+          "colorMode": "source",
+          "foreground": "#e3ead9",
+          "background": "#101112",
+          "transparent": false,
+          "font": "monospace",
+          "bold": false,
+          "gap": 5,
+          "entries": [
+            {
+              "kind": "char",
+              "value": " "
+            },
+            {
+              "kind": "char",
+              "value": "."
+            },
+            {
+              "kind": "char",
+              "value": ":"
+            },
+            {
+              "kind": "char",
+              "value": "-"
+            },
+            {
+              "kind": "char",
+              "value": "="
+            },
+            {
+              "kind": "char",
+              "value": "+"
+            },
+            {
+              "kind": "char",
+              "value": "*"
+            },
+            {
+              "kind": "char",
+              "value": "#"
+            },
+            {
+              "kind": "char",
+              "value": "%"
+            },
+            {
+              "kind": "char",
+              "value": "@"
+            }
+          ]
+        }
+      }
+    },
+    "shapes": {
+      "name": "Forme per luminosità",
+      "settings": {
+        "printSoftness": 0,
+        "paperColor": "#ffffff",
+        "inkColors": [
+          "#00ffff",
+          "#ff00ff",
+          "#ffff00",
+          "#000000"
+        ],
+        "motionX": 0,
+        "motionY": 0,
+        "revealSpeed": 0,
+        "levels": 4,
+        "algorithm": "shapes",
+        "dot": 1,
+        "scale": 100,
+        "contrast": 0,
+        "brightness": 0,
+        "gamma": 1,
+        "intensity": 100,
+        "mode": "duotone",
+        "palette": [
+          "#17191b",
+          "#e2e4d8"
+        ],
+        "seed": 42,
+        "angle": 0,
+        "cell": 6,
+        "shapeSize": 100,
+        "spacing": 100,
+        "wave": 3,
+        "bands": [
+          "circle",
+          "diamond",
+          "cross",
+          "square"
+        ],
+        "effects": [],
+        "masks": [],
+        "retinoMaskRef": null,
+        "overlays": [],
+        "ascii": {
+          "jitter": 0,
+          "angleJitter": 0,
+          "reveal": 0,
+          "columns": 42,
+          "aspect": 1.7,
+          "size": 90,
+          "rotation": 0,
+          "invert": true,
+          "autoSort": false,
+          "colorMode": "source",
+          "foreground": "#e3ead9",
+          "background": "#101112",
+          "transparent": false,
+          "font": "monospace",
+          "bold": false,
+          "gap": 5,
+          "entries": [
+            {
+              "kind": "char",
+              "value": " "
+            },
+            {
+              "kind": "char",
+              "value": "."
+            },
+            {
+              "kind": "char",
+              "value": ":"
+            },
+            {
+              "kind": "char",
+              "value": "-"
+            },
+            {
+              "kind": "char",
+              "value": "="
+            },
+            {
+              "kind": "char",
+              "value": "+"
+            },
+            {
+              "kind": "char",
+              "value": "*"
+            },
+            {
+              "kind": "char",
+              "value": "#"
+            },
+            {
+              "kind": "char",
+              "value": "%"
+            },
+            {
+              "kind": "char",
+              "value": "@"
+            }
+          ]
+        }
+      }
+    },
+    "jarvis": {
+      "name": "Jarvis",
+      "settings": {
+        "printSoftness": 0,
+        "paperColor": "#ffffff",
+        "inkColors": [
+          "#00ffff",
+          "#ff00ff",
+          "#ffff00",
+          "#000000"
+        ],
+        "motionX": 0,
+        "motionY": 0,
+        "revealSpeed": 0,
+        "levels": 4,
+        "algorithm": "jarvis",
+        "dot": 1,
+        "scale": 100,
+        "contrast": 0,
+        "brightness": 0,
+        "gamma": 1,
+        "intensity": 100,
+        "mode": "duotone",
+        "palette": [
+          "#17191b",
+          "#e2e4d8"
+        ],
+        "seed": 42,
+        "angle": 0,
+        "cell": 6,
+        "shapeSize": 100,
+        "spacing": 100,
+        "wave": 3,
+        "bands": [
+          "circle",
+          "diamond",
+          "cross",
+          "square"
+        ],
+        "effects": [],
+        "masks": [],
+        "retinoMaskRef": null,
+        "overlays": [],
+        "ascii": {
+          "jitter": 0,
+          "angleJitter": 0,
+          "reveal": 0,
+          "columns": 42,
+          "aspect": 1.7,
+          "size": 90,
+          "rotation": 0,
+          "invert": true,
+          "autoSort": false,
+          "colorMode": "source",
+          "foreground": "#e3ead9",
+          "background": "#101112",
+          "transparent": false,
+          "font": "monospace",
+          "bold": false,
+          "gap": 5,
+          "entries": [
+            {
+              "kind": "char",
+              "value": " "
+            },
+            {
+              "kind": "char",
+              "value": "."
+            },
+            {
+              "kind": "char",
+              "value": ":"
+            },
+            {
+              "kind": "char",
+              "value": "-"
+            },
+            {
+              "kind": "char",
+              "value": "="
+            },
+            {
+              "kind": "char",
+              "value": "+"
+            },
+            {
+              "kind": "char",
+              "value": "*"
+            },
+            {
+              "kind": "char",
+              "value": "#"
+            },
+            {
+              "kind": "char",
+              "value": "%"
+            },
+            {
+              "kind": "char",
+              "value": "@"
+            }
+          ]
+        }
+      }
+    },
+    "stucki": {
+      "name": "Stucki",
+      "settings": {
+        "printSoftness": 0,
+        "paperColor": "#ffffff",
+        "inkColors": [
+          "#00ffff",
+          "#ff00ff",
+          "#ffff00",
+          "#000000"
+        ],
+        "motionX": 0,
+        "motionY": 0,
+        "revealSpeed": 0,
+        "levels": 4,
+        "algorithm": "stucki",
+        "dot": 1,
+        "scale": 100,
+        "contrast": 0,
+        "brightness": 0,
+        "gamma": 1,
+        "intensity": 100,
+        "mode": "duotone",
+        "palette": [
+          "#17191b",
+          "#e2e4d8"
+        ],
+        "seed": 42,
+        "angle": 0,
+        "cell": 6,
+        "shapeSize": 100,
+        "spacing": 100,
+        "wave": 3,
+        "bands": [
+          "circle",
+          "diamond",
+          "cross",
+          "square"
+        ],
+        "effects": [],
+        "masks": [],
+        "retinoMaskRef": null,
+        "overlays": [],
+        "ascii": {
+          "jitter": 0,
+          "angleJitter": 0,
+          "reveal": 0,
+          "columns": 42,
+          "aspect": 1.7,
+          "size": 90,
+          "rotation": 0,
+          "invert": true,
+          "autoSort": false,
+          "colorMode": "source",
+          "foreground": "#e3ead9",
+          "background": "#101112",
+          "transparent": false,
+          "font": "monospace",
+          "bold": false,
+          "gap": 5,
+          "entries": [
+            {
+              "kind": "char",
+              "value": " "
+            },
+            {
+              "kind": "char",
+              "value": "."
+            },
+            {
+              "kind": "char",
+              "value": ":"
+            },
+            {
+              "kind": "char",
+              "value": "-"
+            },
+            {
+              "kind": "char",
+              "value": "="
+            },
+            {
+              "kind": "char",
+              "value": "+"
+            },
+            {
+              "kind": "char",
+              "value": "*"
+            },
+            {
+              "kind": "char",
+              "value": "#"
+            },
+            {
+              "kind": "char",
+              "value": "%"
+            },
+            {
+              "kind": "char",
+              "value": "@"
+            }
+          ]
+        }
+      }
+    },
+    "burkes": {
+      "name": "Burkes",
+      "settings": {
+        "printSoftness": 0,
+        "paperColor": "#ffffff",
+        "inkColors": [
+          "#00ffff",
+          "#ff00ff",
+          "#ffff00",
+          "#000000"
+        ],
+        "motionX": 0,
+        "motionY": 0,
+        "revealSpeed": 0,
+        "levels": 4,
+        "algorithm": "burkes",
+        "dot": 1,
+        "scale": 100,
+        "contrast": 0,
+        "brightness": 0,
+        "gamma": 1,
+        "intensity": 100,
+        "mode": "duotone",
+        "palette": [
+          "#17191b",
+          "#e2e4d8"
+        ],
+        "seed": 42,
+        "angle": 0,
+        "cell": 6,
+        "shapeSize": 100,
+        "spacing": 100,
+        "wave": 3,
+        "bands": [
+          "circle",
+          "diamond",
+          "cross",
+          "square"
+        ],
+        "effects": [],
+        "masks": [],
+        "retinoMaskRef": null,
+        "overlays": [],
+        "ascii": {
+          "jitter": 0,
+          "angleJitter": 0,
+          "reveal": 0,
+          "columns": 42,
+          "aspect": 1.7,
+          "size": 90,
+          "rotation": 0,
+          "invert": true,
+          "autoSort": false,
+          "colorMode": "source",
+          "foreground": "#e3ead9",
+          "background": "#101112",
+          "transparent": false,
+          "font": "monospace",
+          "bold": false,
+          "gap": 5,
+          "entries": [
+            {
+              "kind": "char",
+              "value": " "
+            },
+            {
+              "kind": "char",
+              "value": "."
+            },
+            {
+              "kind": "char",
+              "value": ":"
+            },
+            {
+              "kind": "char",
+              "value": "-"
+            },
+            {
+              "kind": "char",
+              "value": "="
+            },
+            {
+              "kind": "char",
+              "value": "+"
+            },
+            {
+              "kind": "char",
+              "value": "*"
+            },
+            {
+              "kind": "char",
+              "value": "#"
+            },
+            {
+              "kind": "char",
+              "value": "%"
+            },
+            {
+              "kind": "char",
+              "value": "@"
+            }
+          ]
+        }
+      }
+    },
+    "sierra": {
+      "name": "Sierra",
+      "settings": {
+        "printSoftness": 0,
+        "paperColor": "#ffffff",
+        "inkColors": [
+          "#00ffff",
+          "#ff00ff",
+          "#ffff00",
+          "#000000"
+        ],
+        "motionX": 0,
+        "motionY": 0,
+        "revealSpeed": 0,
+        "levels": 4,
+        "algorithm": "sierra",
+        "dot": 1,
+        "scale": 100,
+        "contrast": 0,
+        "brightness": 0,
+        "gamma": 1,
+        "intensity": 100,
+        "mode": "duotone",
+        "palette": [
+          "#17191b",
+          "#e2e4d8"
+        ],
+        "seed": 42,
+        "angle": 0,
+        "cell": 6,
+        "shapeSize": 100,
+        "spacing": 100,
+        "wave": 3,
+        "bands": [
+          "circle",
+          "diamond",
+          "cross",
+          "square"
+        ],
+        "effects": [],
+        "masks": [],
+        "retinoMaskRef": null,
+        "overlays": [],
+        "ascii": {
+          "jitter": 0,
+          "angleJitter": 0,
+          "reveal": 0,
+          "columns": 42,
+          "aspect": 1.7,
+          "size": 90,
+          "rotation": 0,
+          "invert": true,
+          "autoSort": false,
+          "colorMode": "source",
+          "foreground": "#e3ead9",
+          "background": "#101112",
+          "transparent": false,
+          "font": "monospace",
+          "bold": false,
+          "gap": 5,
+          "entries": [
+            {
+              "kind": "char",
+              "value": " "
+            },
+            {
+              "kind": "char",
+              "value": "."
+            },
+            {
+              "kind": "char",
+              "value": ":"
+            },
+            {
+              "kind": "char",
+              "value": "-"
+            },
+            {
+              "kind": "char",
+              "value": "="
+            },
+            {
+              "kind": "char",
+              "value": "+"
+            },
+            {
+              "kind": "char",
+              "value": "*"
+            },
+            {
+              "kind": "char",
+              "value": "#"
+            },
+            {
+              "kind": "char",
+              "value": "%"
+            },
+            {
+              "kind": "char",
+              "value": "@"
+            }
+          ]
+        }
+      }
+    },
+    "sierra-lite": {
+      "name": "Sierra Lite",
+      "settings": {
+        "printSoftness": 0,
+        "paperColor": "#ffffff",
+        "inkColors": [
+          "#00ffff",
+          "#ff00ff",
+          "#ffff00",
+          "#000000"
+        ],
+        "motionX": 0,
+        "motionY": 0,
+        "revealSpeed": 0,
+        "levels": 4,
+        "algorithm": "sierra-lite",
+        "dot": 1,
+        "scale": 100,
+        "contrast": 0,
+        "brightness": 0,
+        "gamma": 1,
+        "intensity": 100,
+        "mode": "duotone",
+        "palette": [
+          "#17191b",
+          "#e2e4d8"
+        ],
+        "seed": 42,
+        "angle": 0,
+        "cell": 6,
+        "shapeSize": 100,
+        "spacing": 100,
+        "wave": 3,
+        "bands": [
+          "circle",
+          "diamond",
+          "cross",
+          "square"
+        ],
+        "effects": [],
+        "masks": [],
+        "retinoMaskRef": null,
+        "overlays": [],
+        "ascii": {
+          "jitter": 0,
+          "angleJitter": 0,
+          "reveal": 0,
+          "columns": 42,
+          "aspect": 1.7,
+          "size": 90,
+          "rotation": 0,
+          "invert": true,
+          "autoSort": false,
+          "colorMode": "source",
+          "foreground": "#e3ead9",
+          "background": "#101112",
+          "transparent": false,
+          "font": "monospace",
+          "bold": false,
+          "gap": 5,
+          "entries": [
+            {
+              "kind": "char",
+              "value": " "
+            },
+            {
+              "kind": "char",
+              "value": "."
+            },
+            {
+              "kind": "char",
+              "value": ":"
+            },
+            {
+              "kind": "char",
+              "value": "-"
+            },
+            {
+              "kind": "char",
+              "value": "="
+            },
+            {
+              "kind": "char",
+              "value": "+"
+            },
+            {
+              "kind": "char",
+              "value": "*"
+            },
+            {
+              "kind": "char",
+              "value": "#"
+            },
+            {
+              "kind": "char",
+              "value": "%"
+            },
+            {
+              "kind": "char",
+              "value": "@"
+            }
+          ]
+        }
+      }
+    },
+    "bayer2": {
+      "name": "Bayer 2×2",
+      "settings": {
+        "printSoftness": 0,
+        "paperColor": "#ffffff",
+        "inkColors": [
+          "#00ffff",
+          "#ff00ff",
+          "#ffff00",
+          "#000000"
+        ],
+        "motionX": 0,
+        "motionY": 0,
+        "revealSpeed": 0,
+        "levels": 4,
+        "algorithm": "bayer2",
+        "dot": 1,
+        "scale": 100,
+        "contrast": 0,
+        "brightness": 0,
+        "gamma": 1,
+        "intensity": 100,
+        "mode": "duotone",
+        "palette": [
+          "#17191b",
+          "#e2e4d8"
+        ],
+        "seed": 42,
+        "angle": 0,
+        "cell": 6,
+        "shapeSize": 100,
+        "spacing": 100,
+        "wave": 3,
+        "bands": [
+          "circle",
+          "diamond",
+          "cross",
+          "square"
+        ],
+        "effects": [],
+        "masks": [],
+        "retinoMaskRef": null,
+        "overlays": [],
+        "ascii": {
+          "jitter": 0,
+          "angleJitter": 0,
+          "reveal": 0,
+          "columns": 42,
+          "aspect": 1.7,
+          "size": 90,
+          "rotation": 0,
+          "invert": true,
+          "autoSort": false,
+          "colorMode": "source",
+          "foreground": "#e3ead9",
+          "background": "#101112",
+          "transparent": false,
+          "font": "monospace",
+          "bold": false,
+          "gap": 5,
+          "entries": [
+            {
+              "kind": "char",
+              "value": " "
+            },
+            {
+              "kind": "char",
+              "value": "."
+            },
+            {
+              "kind": "char",
+              "value": ":"
+            },
+            {
+              "kind": "char",
+              "value": "-"
+            },
+            {
+              "kind": "char",
+              "value": "="
+            },
+            {
+              "kind": "char",
+              "value": "+"
+            },
+            {
+              "kind": "char",
+              "value": "*"
+            },
+            {
+              "kind": "char",
+              "value": "#"
+            },
+            {
+              "kind": "char",
+              "value": "%"
+            },
+            {
+              "kind": "char",
+              "value": "@"
+            }
+          ]
+        }
+      }
+    },
+    "bayer4": {
+      "name": "Bayer 4×4",
+      "settings": {
+        "printSoftness": 0,
+        "paperColor": "#ffffff",
+        "inkColors": [
+          "#00ffff",
+          "#ff00ff",
+          "#ffff00",
+          "#000000"
+        ],
+        "motionX": 0,
+        "motionY": 0,
+        "revealSpeed": 0,
+        "levels": 4,
+        "algorithm": "bayer4",
+        "dot": 1,
+        "scale": 100,
+        "contrast": 0,
+        "brightness": 0,
+        "gamma": 1,
+        "intensity": 100,
+        "mode": "duotone",
+        "palette": [
+          "#17191b",
+          "#e2e4d8"
+        ],
+        "seed": 42,
+        "angle": 0,
+        "cell": 6,
+        "shapeSize": 100,
+        "spacing": 100,
+        "wave": 3,
+        "bands": [
+          "circle",
+          "diamond",
+          "cross",
+          "square"
+        ],
+        "effects": [],
+        "masks": [],
+        "retinoMaskRef": null,
+        "overlays": [],
+        "ascii": {
+          "jitter": 0,
+          "angleJitter": 0,
+          "reveal": 0,
+          "columns": 42,
+          "aspect": 1.7,
+          "size": 90,
+          "rotation": 0,
+          "invert": true,
+          "autoSort": false,
+          "colorMode": "source",
+          "foreground": "#e3ead9",
+          "background": "#101112",
+          "transparent": false,
+          "font": "monospace",
+          "bold": false,
+          "gap": 5,
+          "entries": [
+            {
+              "kind": "char",
+              "value": " "
+            },
+            {
+              "kind": "char",
+              "value": "."
+            },
+            {
+              "kind": "char",
+              "value": ":"
+            },
+            {
+              "kind": "char",
+              "value": "-"
+            },
+            {
+              "kind": "char",
+              "value": "="
+            },
+            {
+              "kind": "char",
+              "value": "+"
+            },
+            {
+              "kind": "char",
+              "value": "*"
+            },
+            {
+              "kind": "char",
+              "value": "#"
+            },
+            {
+              "kind": "char",
+              "value": "%"
+            },
+            {
+              "kind": "char",
+              "value": "@"
+            }
+          ]
+        }
+      }
+    },
+    "bayer16": {
+      "name": "Bayer 16×16",
+      "settings": {
+        "printSoftness": 0,
+        "paperColor": "#ffffff",
+        "inkColors": [
+          "#00ffff",
+          "#ff00ff",
+          "#ffff00",
+          "#000000"
+        ],
+        "motionX": 0,
+        "motionY": 0,
+        "revealSpeed": 0,
+        "levels": 4,
+        "algorithm": "bayer16",
+        "dot": 1,
+        "scale": 100,
+        "contrast": 0,
+        "brightness": 0,
+        "gamma": 1,
+        "intensity": 100,
+        "mode": "duotone",
+        "palette": [
+          "#17191b",
+          "#e2e4d8"
+        ],
+        "seed": 42,
+        "angle": 0,
+        "cell": 6,
+        "shapeSize": 100,
+        "spacing": 100,
+        "wave": 3,
+        "bands": [
+          "circle",
+          "diamond",
+          "cross",
+          "square"
+        ],
+        "effects": [],
+        "masks": [],
+        "retinoMaskRef": null,
+        "overlays": [],
+        "ascii": {
+          "jitter": 0,
+          "angleJitter": 0,
+          "reveal": 0,
+          "columns": 42,
+          "aspect": 1.7,
+          "size": 90,
+          "rotation": 0,
+          "invert": true,
+          "autoSort": false,
+          "colorMode": "source",
+          "foreground": "#e3ead9",
+          "background": "#101112",
+          "transparent": false,
+          "font": "monospace",
+          "bold": false,
+          "gap": 5,
+          "entries": [
+            {
+              "kind": "char",
+              "value": " "
+            },
+            {
+              "kind": "char",
+              "value": "."
+            },
+            {
+              "kind": "char",
+              "value": ":"
+            },
+            {
+              "kind": "char",
+              "value": "-"
+            },
+            {
+              "kind": "char",
+              "value": "="
+            },
+            {
+              "kind": "char",
+              "value": "+"
+            },
+            {
+              "kind": "char",
+              "value": "*"
+            },
+            {
+              "kind": "char",
+              "value": "#"
+            },
+            {
+              "kind": "char",
+              "value": "%"
+            },
+            {
+              "kind": "char",
+              "value": "@"
+            }
+          ]
+        }
+      }
+    },
+    "threshold": {
+      "name": "Soglia netta",
+      "settings": {
+        "printSoftness": 0,
+        "paperColor": "#ffffff",
+        "inkColors": [
+          "#00ffff",
+          "#ff00ff",
+          "#ffff00",
+          "#000000"
+        ],
+        "motionX": 0,
+        "motionY": 0,
+        "revealSpeed": 0,
+        "levels": 4,
+        "algorithm": "threshold",
+        "dot": 1,
+        "scale": 100,
+        "contrast": 0,
+        "brightness": 0,
+        "gamma": 1,
+        "intensity": 100,
+        "mode": "duotone",
+        "palette": [
+          "#17191b",
+          "#e2e4d8"
+        ],
+        "seed": 42,
+        "angle": 0,
+        "cell": 6,
+        "shapeSize": 100,
+        "spacing": 100,
+        "wave": 3,
+        "bands": [
+          "circle",
+          "diamond",
+          "cross",
+          "square"
+        ],
+        "effects": [],
+        "masks": [],
+        "retinoMaskRef": null,
+        "overlays": [],
+        "ascii": {
+          "jitter": 0,
+          "angleJitter": 0,
+          "reveal": 0,
+          "columns": 42,
+          "aspect": 1.7,
+          "size": 90,
+          "rotation": 0,
+          "invert": true,
+          "autoSort": false,
+          "colorMode": "source",
+          "foreground": "#e3ead9",
+          "background": "#101112",
+          "transparent": false,
+          "font": "monospace",
+          "bold": false,
+          "gap": 5,
+          "entries": [
+            {
+              "kind": "char",
+              "value": " "
+            },
+            {
+              "kind": "char",
+              "value": "."
+            },
+            {
+              "kind": "char",
+              "value": ":"
+            },
+            {
+              "kind": "char",
+              "value": "-"
+            },
+            {
+              "kind": "char",
+              "value": "="
+            },
+            {
+              "kind": "char",
+              "value": "+"
+            },
+            {
+              "kind": "char",
+              "value": "*"
+            },
+            {
+              "kind": "char",
+              "value": "#"
+            },
+            {
+              "kind": "char",
+              "value": "%"
+            },
+            {
+              "kind": "char",
+              "value": "@"
+            }
+          ]
+        }
+      }
+    },
+    "hex": {
+      "name": "Celle esagonali",
+      "settings": {
+        "printSoftness": 0,
+        "paperColor": "#ffffff",
+        "inkColors": [
+          "#00ffff",
+          "#ff00ff",
+          "#ffff00",
+          "#000000"
+        ],
+        "motionX": 0,
+        "motionY": 0,
+        "revealSpeed": 0,
+        "levels": 4,
+        "algorithm": "hex",
+        "dot": 1,
+        "scale": 100,
+        "contrast": 0,
+        "brightness": 0,
+        "gamma": 1,
+        "intensity": 100,
+        "mode": "duotone",
+        "palette": [
+          "#17191b",
+          "#e2e4d8"
+        ],
+        "seed": 42,
+        "angle": 0,
+        "cell": 6,
+        "shapeSize": 100,
+        "spacing": 100,
+        "wave": 3,
+        "bands": [
+          "circle",
+          "diamond",
+          "cross",
+          "square"
+        ],
+        "effects": [],
+        "masks": [],
+        "retinoMaskRef": null,
+        "overlays": [],
+        "ascii": {
+          "jitter": 0,
+          "angleJitter": 0,
+          "reveal": 0,
+          "columns": 42,
+          "aspect": 1.7,
+          "size": 90,
+          "rotation": 0,
+          "invert": true,
+          "autoSort": false,
+          "colorMode": "source",
+          "foreground": "#e3ead9",
+          "background": "#101112",
+          "transparent": false,
+          "font": "monospace",
+          "bold": false,
+          "gap": 5,
+          "entries": [
+            {
+              "kind": "char",
+              "value": " "
+            },
+            {
+              "kind": "char",
+              "value": "."
+            },
+            {
+              "kind": "char",
+              "value": ":"
+            },
+            {
+              "kind": "char",
+              "value": "-"
+            },
+            {
+              "kind": "char",
+              "value": "="
+            },
+            {
+              "kind": "char",
+              "value": "+"
+            },
+            {
+              "kind": "char",
+              "value": "*"
+            },
+            {
+              "kind": "char",
+              "value": "#"
+            },
+            {
+              "kind": "char",
+              "value": "%"
+            },
+            {
+              "kind": "char",
+              "value": "@"
+            }
+          ]
+        }
+      }
+    },
+    "modulationX": {
+      "name": "Modulazione X",
+      "settings": {
+        "printSoftness": 0,
+        "paperColor": "#ffffff",
+        "inkColors": [
+          "#00ffff",
+          "#ff00ff",
+          "#ffff00",
+          "#000000"
+        ],
+        "motionX": 0,
+        "motionY": 0,
+        "revealSpeed": 0,
+        "levels": 4,
+        "algorithm": "modulationX",
+        "dot": 1,
+        "scale": 100,
+        "contrast": 0,
+        "brightness": 0,
+        "gamma": 1,
+        "intensity": 100,
+        "mode": "duotone",
+        "palette": [
+          "#17191b",
+          "#e2e4d8"
+        ],
+        "seed": 42,
+        "angle": 0,
+        "cell": 6,
+        "shapeSize": 100,
+        "spacing": 100,
+        "wave": 3,
+        "bands": [
+          "circle",
+          "diamond",
+          "cross",
+          "square"
+        ],
+        "effects": [],
+        "masks": [],
+        "retinoMaskRef": null,
+        "overlays": [],
+        "ascii": {
+          "jitter": 0,
+          "angleJitter": 0,
+          "reveal": 0,
+          "columns": 42,
+          "aspect": 1.7,
+          "size": 90,
+          "rotation": 0,
+          "invert": true,
+          "autoSort": false,
+          "colorMode": "source",
+          "foreground": "#e3ead9",
+          "background": "#101112",
+          "transparent": false,
+          "font": "monospace",
+          "bold": false,
+          "gap": 5,
+          "entries": [
+            {
+              "kind": "char",
+              "value": " "
+            },
+            {
+              "kind": "char",
+              "value": "."
+            },
+            {
+              "kind": "char",
+              "value": ":"
+            },
+            {
+              "kind": "char",
+              "value": "-"
+            },
+            {
+              "kind": "char",
+              "value": "="
+            },
+            {
+              "kind": "char",
+              "value": "+"
+            },
+            {
+              "kind": "char",
+              "value": "*"
+            },
+            {
+              "kind": "char",
+              "value": "#"
+            },
+            {
+              "kind": "char",
+              "value": "%"
+            },
+            {
+              "kind": "char",
+              "value": "@"
+            }
+          ]
+        }
+      }
+    },
+    "modulationY": {
+      "name": "Modulazione Y",
+      "settings": {
+        "printSoftness": 0,
+        "paperColor": "#ffffff",
+        "inkColors": [
+          "#00ffff",
+          "#ff00ff",
+          "#ffff00",
+          "#000000"
+        ],
+        "motionX": 0,
+        "motionY": 0,
+        "revealSpeed": 0,
+        "levels": 4,
+        "algorithm": "modulationY",
+        "dot": 1,
+        "scale": 100,
+        "contrast": 0,
+        "brightness": 0,
+        "gamma": 1,
+        "intensity": 100,
+        "mode": "duotone",
+        "palette": [
+          "#17191b",
+          "#e2e4d8"
+        ],
+        "seed": 42,
+        "angle": 0,
+        "cell": 6,
+        "shapeSize": 100,
+        "spacing": 100,
+        "wave": 3,
+        "bands": [
+          "circle",
+          "diamond",
+          "cross",
+          "square"
+        ],
+        "effects": [],
+        "masks": [],
+        "retinoMaskRef": null,
+        "overlays": [],
+        "ascii": {
+          "jitter": 0,
+          "angleJitter": 0,
+          "reveal": 0,
+          "columns": 42,
+          "aspect": 1.7,
+          "size": 90,
+          "rotation": 0,
+          "invert": true,
+          "autoSort": false,
+          "colorMode": "source",
+          "foreground": "#e3ead9",
+          "background": "#101112",
+          "transparent": false,
+          "font": "monospace",
+          "bold": false,
+          "gap": 5,
+          "entries": [
+            {
+              "kind": "char",
+              "value": " "
+            },
+            {
+              "kind": "char",
+              "value": "."
+            },
+            {
+              "kind": "char",
+              "value": ":"
+            },
+            {
+              "kind": "char",
+              "value": "-"
+            },
+            {
+              "kind": "char",
+              "value": "="
+            },
+            {
+              "kind": "char",
+              "value": "+"
+            },
+            {
+              "kind": "char",
+              "value": "*"
+            },
+            {
+              "kind": "char",
+              "value": "#"
+            },
+            {
+              "kind": "char",
+              "value": "%"
+            },
+            {
+              "kind": "char",
+              "value": "@"
+            }
+          ]
+        }
+      }
+    },
+    "cmyk": {
+      "name": "Retino CMYK",
+      "settings": {
+        "printSoftness": 0,
+        "paperColor": "#ffffff",
+        "inkColors": [
+          "#00ffff",
+          "#ff00ff",
+          "#ffff00",
+          "#000000"
+        ],
+        "motionX": 0,
+        "motionY": 0,
+        "revealSpeed": 0,
+        "levels": 4,
+        "algorithm": "cmyk",
+        "dot": 1,
+        "scale": 100,
+        "contrast": 0,
+        "brightness": 0,
+        "gamma": 1,
+        "intensity": 100,
+        "mode": "duotone",
+        "palette": [
+          "#17191b",
+          "#e2e4d8"
+        ],
+        "seed": 42,
+        "angle": 0,
+        "cell": 6,
+        "shapeSize": 100,
+        "spacing": 100,
+        "wave": 3,
+        "bands": [
+          "circle",
+          "diamond",
+          "cross",
+          "square"
+        ],
+        "effects": [],
+        "masks": [],
+        "retinoMaskRef": null,
+        "overlays": [],
+        "ascii": {
+          "jitter": 0,
+          "angleJitter": 0,
+          "reveal": 0,
+          "columns": 42,
+          "aspect": 1.7,
+          "size": 90,
+          "rotation": 0,
+          "invert": true,
+          "autoSort": false,
+          "colorMode": "source",
+          "foreground": "#e3ead9",
+          "background": "#101112",
+          "transparent": false,
+          "font": "monospace",
+          "bold": false,
+          "gap": 5,
+          "entries": [
+            {
+              "kind": "char",
+              "value": " "
+            },
+            {
+              "kind": "char",
+              "value": "."
+            },
+            {
+              "kind": "char",
+              "value": ":"
+            },
+            {
+              "kind": "char",
+              "value": "-"
+            },
+            {
+              "kind": "char",
+              "value": "="
+            },
+            {
+              "kind": "char",
+              "value": "+"
+            },
+            {
+              "kind": "char",
+              "value": "*"
+            },
+            {
+              "kind": "char",
+              "value": "#"
+            },
+            {
+              "kind": "char",
+              "value": "%"
+            },
+            {
+              "kind": "char",
+              "value": "@"
+            }
+          ]
+        }
+      }
+    }
+  }
+}

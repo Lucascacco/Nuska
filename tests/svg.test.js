@@ -1,0 +1,3 @@
+import {test} from 'node:test';import assert from 'node:assert/strict';import {frameToSVG} from '../src/svg.js';
+test('SVG merges equal horizontal pixels and omits alpha zero',()=>{const data=new Uint8ClampedArray([10,20,30,255,10,20,30,255,50,60,70,0]);const s=frameToSVG(data,3,1);assert.equal((s.match(/<rect/g)||[]).length,1);assert.ok(s.includes('width="2"'));assert.ok(!s.includes('<image'));});
+test('SVG preserves partial alpha and bounds complexity',()=>{const data=new Uint8ClampedArray([10,20,30,128,50,60,70,255]);assert.ok(frameToSVG(data,2,1).includes('fill-opacity="0.5020"'));assert.throws(()=>frameToSVG(data,2,1,1));assert.throws(()=>frameToSVG(data,3,1));});

@@ -1,0 +1,1004 @@
+{
+  "version": 1,
+  "presets": [
+    {
+      "name": "Rilievo su carta",
+      "settings": {
+        "algorithm": "none",
+        "dot": 3,
+        "scale": 100,
+        "contrast": 0,
+        "brightness": 0,
+        "gamma": 1,
+        "intensity": 100,
+        "mode": "duotone",
+        "palette": [
+          "#17191b",
+          "#e2e4d8"
+        ],
+        "seed": 42,
+        "angle": 0,
+        "cell": 8,
+        "shapeSize": 100,
+        "spacing": 100,
+        "wave": 3,
+        "bands": [
+          "circle",
+          "diamond",
+          "cross",
+          "square"
+        ],
+        "effects": [
+          {
+            "amount": 100,
+            "enabled": true,
+            "type": "relief",
+            "params": {
+              "depth": 6,
+              "angle": -45,
+              "softness": 2,
+              "finish": "paper"
+            },
+            "opacity": 100,
+            "blend": "normal",
+            "stage": "post",
+            "mask": "all"
+          },
+          {
+            "amount": 25,
+            "enabled": true,
+            "type": "paper",
+            "opacity": 100,
+            "blend": "normal",
+            "stage": "post",
+            "mask": "all"
+          }
+        ],
+        "masks": [],
+        "retinoMaskRef": null,
+        "overlays": [],
+        "ascii": {
+          "columns": 100,
+          "aspect": 1.7,
+          "size": 90,
+          "rotation": 0,
+          "invert": true,
+          "autoSort": false,
+          "colorMode": "source",
+          "foreground": "#e3ead9",
+          "background": "#101112",
+          "transparent": false,
+          "font": "monospace",
+          "bold": false,
+          "gap": 5,
+          "entries": [
+            {
+              "kind": "char",
+              "value": " "
+            },
+            {
+              "kind": "char",
+              "value": "."
+            },
+            {
+              "kind": "char",
+              "value": ":"
+            },
+            {
+              "kind": "char",
+              "value": "-"
+            },
+            {
+              "kind": "char",
+              "value": "="
+            },
+            {
+              "kind": "char",
+              "value": "+"
+            },
+            {
+              "kind": "char",
+              "value": "*"
+            },
+            {
+              "kind": "char",
+              "value": "#"
+            },
+            {
+              "kind": "char",
+              "value": "%"
+            },
+            {
+              "kind": "char",
+              "value": "@"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "name": "Foto → mosaico",
+      "settings": {
+        "algorithm": "none",
+        "dot": 3,
+        "scale": 100,
+        "contrast": 0,
+        "brightness": 0,
+        "gamma": 1,
+        "intensity": 100,
+        "mode": "duotone",
+        "palette": [
+          "#17191b",
+          "#e2e4d8"
+        ],
+        "seed": 42,
+        "angle": 0,
+        "cell": 8,
+        "shapeSize": 100,
+        "spacing": 100,
+        "wave": 3,
+        "bands": [
+          "circle",
+          "diamond",
+          "cross",
+          "square"
+        ],
+        "effects": [
+          {
+            "amount": 100,
+            "enabled": true,
+            "type": "stained",
+            "maskRef": "gradiente",
+            "opacity": 100,
+            "blend": "normal",
+            "stage": "post",
+            "mask": "all",
+            "params": {
+              "density": 35,
+              "jitter": 80,
+              "border": 10
+            }
+          }
+        ],
+        "masks": [
+          {
+            "id": "gradiente",
+            "name": "Gradiente foto / materia",
+            "layers": [
+              {
+                "type": "linear",
+                "operation": "add",
+                "x": 50,
+                "y": 50,
+                "width": 80,
+                "height": 80,
+                "angle": 0,
+                "scale": 8,
+                "seed": 42,
+                "low": 20,
+                "high": 85,
+                "color": "#ffffff",
+                "tolerance": 25,
+                "invert": false,
+                "maskData": null
+              }
+            ],
+            "invert": false,
+            "opacity": 100,
+            "feather": 2,
+            "expand": 0
+          }
+        ],
+        "retinoMaskRef": null,
+        "overlays": [],
+        "ascii": {
+          "columns": 100,
+          "aspect": 1.7,
+          "size": 90,
+          "rotation": 0,
+          "invert": true,
+          "autoSort": false,
+          "colorMode": "source",
+          "foreground": "#e3ead9",
+          "background": "#101112",
+          "transparent": false,
+          "font": "monospace",
+          "bold": false,
+          "gap": 5,
+          "entries": [
+            {
+              "kind": "char",
+              "value": " "
+            },
+            {
+              "kind": "char",
+              "value": "."
+            },
+            {
+              "kind": "char",
+              "value": ":"
+            },
+            {
+              "kind": "char",
+              "value": "-"
+            },
+            {
+              "kind": "char",
+              "value": "="
+            },
+            {
+              "kind": "char",
+              "value": "+"
+            },
+            {
+              "kind": "char",
+              "value": "*"
+            },
+            {
+              "kind": "char",
+              "value": "#"
+            },
+            {
+              "kind": "char",
+              "value": "%"
+            },
+            {
+              "kind": "char",
+              "value": "@"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "name": "Rutt-Etra",
+      "settings": {
+        "algorithm": "none",
+        "dot": 3,
+        "scale": 100,
+        "contrast": 0,
+        "brightness": 0,
+        "gamma": 1,
+        "intensity": 100,
+        "mode": "duotone",
+        "palette": [
+          "#17191b",
+          "#e2e4d8"
+        ],
+        "seed": 42,
+        "angle": 0,
+        "cell": 8,
+        "shapeSize": 100,
+        "spacing": 100,
+        "wave": 3,
+        "bands": [
+          "circle",
+          "diamond",
+          "cross",
+          "square"
+        ],
+        "effects": [
+          {
+            "amount": 100,
+            "enabled": true,
+            "type": "lumamesh",
+            "opacity": 100,
+            "blend": "normal",
+            "stage": "post",
+            "mask": "all",
+            "params": {
+              "mode": "lines",
+              "density": 70,
+              "height": 25,
+              "tilt": 35,
+              "color": "source"
+            }
+          }
+        ],
+        "masks": [],
+        "retinoMaskRef": null,
+        "overlays": [],
+        "ascii": {
+          "columns": 100,
+          "aspect": 1.7,
+          "size": 90,
+          "rotation": 0,
+          "invert": true,
+          "autoSort": false,
+          "colorMode": "source",
+          "foreground": "#e3ead9",
+          "background": "#101112",
+          "transparent": false,
+          "font": "monospace",
+          "bold": false,
+          "gap": 5,
+          "entries": [
+            {
+              "kind": "char",
+              "value": " "
+            },
+            {
+              "kind": "char",
+              "value": "."
+            },
+            {
+              "kind": "char",
+              "value": ":"
+            },
+            {
+              "kind": "char",
+              "value": "-"
+            },
+            {
+              "kind": "char",
+              "value": "="
+            },
+            {
+              "kind": "char",
+              "value": "+"
+            },
+            {
+              "kind": "char",
+              "value": "*"
+            },
+            {
+              "kind": "char",
+              "value": "#"
+            },
+            {
+              "kind": "char",
+              "value": "%"
+            },
+            {
+              "kind": "char",
+              "value": "@"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "name": "Colonie organiche",
+      "settings": {
+        "algorithm": "none",
+        "dot": 3,
+        "scale": 100,
+        "contrast": 0,
+        "brightness": 0,
+        "gamma": 1,
+        "intensity": 100,
+        "mode": "duotone",
+        "palette": [
+          "#17191b",
+          "#e2e4d8"
+        ],
+        "seed": 42,
+        "angle": 0,
+        "cell": 8,
+        "shapeSize": 100,
+        "spacing": 100,
+        "wave": 3,
+        "bands": [
+          "circle",
+          "diamond",
+          "cross",
+          "square"
+        ],
+        "effects": [
+          {
+            "amount": 100,
+            "enabled": true,
+            "type": "reaction",
+            "opacity": 100,
+            "blend": "normal",
+            "stage": "post",
+            "mask": "all",
+            "params": {
+              "iterations": 500,
+              "scale": 180,
+              "feed": 0.036,
+              "kill": 0.058
+            }
+          }
+        ],
+        "masks": [],
+        "retinoMaskRef": null,
+        "overlays": [],
+        "ascii": {
+          "columns": 100,
+          "aspect": 1.7,
+          "size": 90,
+          "rotation": 0,
+          "invert": true,
+          "autoSort": false,
+          "colorMode": "source",
+          "foreground": "#e3ead9",
+          "background": "#101112",
+          "transparent": false,
+          "font": "monospace",
+          "bold": false,
+          "gap": 5,
+          "entries": [
+            {
+              "kind": "char",
+              "value": " "
+            },
+            {
+              "kind": "char",
+              "value": "."
+            },
+            {
+              "kind": "char",
+              "value": ":"
+            },
+            {
+              "kind": "char",
+              "value": "-"
+            },
+            {
+              "kind": "char",
+              "value": "="
+            },
+            {
+              "kind": "char",
+              "value": "+"
+            },
+            {
+              "kind": "char",
+              "value": "*"
+            },
+            {
+              "kind": "char",
+              "value": "#"
+            },
+            {
+              "kind": "char",
+              "value": "%"
+            },
+            {
+              "kind": "char",
+              "value": "@"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "name": "Ricamo",
+      "settings": {
+        "algorithm": "none",
+        "dot": 3,
+        "scale": 100,
+        "contrast": 0,
+        "brightness": 0,
+        "gamma": 1,
+        "intensity": 100,
+        "mode": "duotone",
+        "palette": [
+          "#17191b",
+          "#e2e4d8"
+        ],
+        "seed": 42,
+        "angle": 0,
+        "cell": 8,
+        "shapeSize": 100,
+        "spacing": 100,
+        "wave": 3,
+        "bands": [
+          "circle",
+          "diamond",
+          "cross",
+          "square"
+        ],
+        "effects": [
+          {
+            "amount": 100,
+            "enabled": true,
+            "type": "stitch",
+            "opacity": 100,
+            "blend": "normal",
+            "stage": "post",
+            "mask": "all",
+            "params": {
+              "density": 80,
+              "width": 18,
+              "levels": 6
+            }
+          }
+        ],
+        "masks": [],
+        "retinoMaskRef": null,
+        "overlays": [],
+        "ascii": {
+          "columns": 100,
+          "aspect": 1.7,
+          "size": 90,
+          "rotation": 0,
+          "invert": true,
+          "autoSort": false,
+          "colorMode": "source",
+          "foreground": "#e3ead9",
+          "background": "#101112",
+          "transparent": false,
+          "font": "monospace",
+          "bold": false,
+          "gap": 5,
+          "entries": [
+            {
+              "kind": "char",
+              "value": " "
+            },
+            {
+              "kind": "char",
+              "value": "."
+            },
+            {
+              "kind": "char",
+              "value": ":"
+            },
+            {
+              "kind": "char",
+              "value": "-"
+            },
+            {
+              "kind": "char",
+              "value": "="
+            },
+            {
+              "kind": "char",
+              "value": "+"
+            },
+            {
+              "kind": "char",
+              "value": "*"
+            },
+            {
+              "kind": "char",
+              "value": "#"
+            },
+            {
+              "kind": "char",
+              "value": "%"
+            },
+            {
+              "kind": "char",
+              "value": "@"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "name": "Fosfori e luce",
+      "settings": {
+        "algorithm": "none",
+        "dot": 3,
+        "scale": 100,
+        "contrast": 0,
+        "brightness": 0,
+        "gamma": 1,
+        "intensity": 100,
+        "mode": "duotone",
+        "palette": [
+          "#17191b",
+          "#e2e4d8"
+        ],
+        "seed": 42,
+        "angle": 0,
+        "cell": 8,
+        "shapeSize": 100,
+        "spacing": 100,
+        "wave": 3,
+        "bands": [
+          "circle",
+          "diamond",
+          "cross",
+          "square"
+        ],
+        "effects": [
+          {
+            "amount": 100,
+            "enabled": true,
+            "type": "crt",
+            "opacity": 100,
+            "blend": "normal",
+            "stage": "post",
+            "mask": "all",
+            "params": {
+              "density": 280,
+              "curve": 20,
+              "bloom": 25
+            }
+          },
+          {
+            "amount": 40,
+            "enabled": true,
+            "type": "halation",
+            "opacity": 100,
+            "blend": "normal",
+            "stage": "post",
+            "mask": "all",
+            "params": {
+              "threshold": 70,
+              "radius": 2,
+              "warmth": 85
+            }
+          }
+        ],
+        "masks": [],
+        "retinoMaskRef": null,
+        "overlays": [],
+        "ascii": {
+          "columns": 100,
+          "aspect": 1.7,
+          "size": 90,
+          "rotation": 0,
+          "invert": true,
+          "autoSort": false,
+          "colorMode": "source",
+          "foreground": "#e3ead9",
+          "background": "#101112",
+          "transparent": false,
+          "font": "monospace",
+          "bold": false,
+          "gap": 5,
+          "entries": [
+            {
+              "kind": "char",
+              "value": " "
+            },
+            {
+              "kind": "char",
+              "value": "."
+            },
+            {
+              "kind": "char",
+              "value": ":"
+            },
+            {
+              "kind": "char",
+              "value": "-"
+            },
+            {
+              "kind": "char",
+              "value": "="
+            },
+            {
+              "kind": "char",
+              "value": "+"
+            },
+            {
+              "kind": "char",
+              "value": "*"
+            },
+            {
+              "kind": "char",
+              "value": "#"
+            },
+            {
+              "kind": "char",
+              "value": "%"
+            },
+            {
+              "kind": "char",
+              "value": "@"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "name": "Scie video",
+      "settings": {
+        "algorithm": "none",
+        "dot": 3,
+        "scale": 100,
+        "contrast": 0,
+        "brightness": 0,
+        "gamma": 1,
+        "intensity": 100,
+        "mode": "duotone",
+        "palette": [
+          "#17191b",
+          "#e2e4d8"
+        ],
+        "seed": 42,
+        "angle": 0,
+        "cell": 8,
+        "shapeSize": 100,
+        "spacing": 100,
+        "wave": 3,
+        "bands": [
+          "circle",
+          "diamond",
+          "cross",
+          "square"
+        ],
+        "effects": [
+          {
+            "amount": 100,
+            "enabled": true,
+            "type": "echo",
+            "params": {
+              "frames": 12,
+              "decay": 85
+            },
+            "opacity": 100,
+            "blend": "normal",
+            "stage": "post",
+            "mask": "all"
+          }
+        ],
+        "masks": [],
+        "retinoMaskRef": null,
+        "overlays": [],
+        "ascii": {
+          "columns": 100,
+          "aspect": 1.7,
+          "size": 90,
+          "rotation": 0,
+          "invert": true,
+          "autoSort": false,
+          "colorMode": "source",
+          "foreground": "#e3ead9",
+          "background": "#101112",
+          "transparent": false,
+          "font": "monospace",
+          "bold": false,
+          "gap": 5,
+          "entries": [
+            {
+              "kind": "char",
+              "value": " "
+            },
+            {
+              "kind": "char",
+              "value": "."
+            },
+            {
+              "kind": "char",
+              "value": ":"
+            },
+            {
+              "kind": "char",
+              "value": "-"
+            },
+            {
+              "kind": "char",
+              "value": "="
+            },
+            {
+              "kind": "char",
+              "value": "+"
+            },
+            {
+              "kind": "char",
+              "value": "*"
+            },
+            {
+              "kind": "char",
+              "value": "#"
+            },
+            {
+              "kind": "char",
+              "value": "%"
+            },
+            {
+              "kind": "char",
+              "value": "@"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "name": "Spirale temporale",
+      "settings": {
+        "algorithm": "none",
+        "dot": 3,
+        "scale": 100,
+        "contrast": 0,
+        "brightness": 0,
+        "gamma": 1,
+        "intensity": 100,
+        "mode": "duotone",
+        "palette": [
+          "#17191b",
+          "#e2e4d8"
+        ],
+        "seed": 42,
+        "angle": 0,
+        "cell": 8,
+        "shapeSize": 100,
+        "spacing": 100,
+        "wave": 3,
+        "bands": [
+          "circle",
+          "diamond",
+          "cross",
+          "square"
+        ],
+        "effects": [
+          {
+            "amount": 100,
+            "enabled": true,
+            "type": "feedback",
+            "params": {
+              "decay": 88,
+              "zoom": 102,
+              "angle": 1.5
+            },
+            "opacity": 100,
+            "blend": "normal",
+            "stage": "post",
+            "mask": "all"
+          }
+        ],
+        "masks": [],
+        "retinoMaskRef": null,
+        "overlays": [],
+        "ascii": {
+          "columns": 100,
+          "aspect": 1.7,
+          "size": 90,
+          "rotation": 0,
+          "invert": true,
+          "autoSort": false,
+          "colorMode": "source",
+          "foreground": "#e3ead9",
+          "background": "#101112",
+          "transparent": false,
+          "font": "monospace",
+          "bold": false,
+          "gap": 5,
+          "entries": [
+            {
+              "kind": "char",
+              "value": " "
+            },
+            {
+              "kind": "char",
+              "value": "."
+            },
+            {
+              "kind": "char",
+              "value": ":"
+            },
+            {
+              "kind": "char",
+              "value": "-"
+            },
+            {
+              "kind": "char",
+              "value": "="
+            },
+            {
+              "kind": "char",
+              "value": "+"
+            },
+            {
+              "kind": "char",
+              "value": "*"
+            },
+            {
+              "kind": "char",
+              "value": "#"
+            },
+            {
+              "kind": "char",
+              "value": "%"
+            },
+            {
+              "kind": "char",
+              "value": "@"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "name": "Scansione del tempo",
+      "settings": {
+        "algorithm": "none",
+        "dot": 3,
+        "scale": 100,
+        "contrast": 0,
+        "brightness": 0,
+        "gamma": 1,
+        "intensity": 100,
+        "mode": "duotone",
+        "palette": [
+          "#17191b",
+          "#e2e4d8"
+        ],
+        "seed": 42,
+        "angle": 0,
+        "cell": 8,
+        "shapeSize": 100,
+        "spacing": 100,
+        "wave": 3,
+        "bands": [
+          "circle",
+          "diamond",
+          "cross",
+          "square"
+        ],
+        "effects": [
+          {
+            "amount": 100,
+            "enabled": true,
+            "type": "slitscan",
+            "params": {
+              "frames": 20,
+              "angle": 90
+            },
+            "opacity": 100,
+            "blend": "normal",
+            "stage": "post",
+            "mask": "all"
+          }
+        ],
+        "masks": [],
+        "retinoMaskRef": null,
+        "overlays": [],
+        "ascii": {
+          "columns": 100,
+          "aspect": 1.7,
+          "size": 90,
+          "rotation": 0,
+          "invert": true,
+          "autoSort": false,
+          "colorMode": "source",
+          "foreground": "#e3ead9",
+          "background": "#101112",
+          "transparent": false,
+          "font": "monospace",
+          "bold": false,
+          "gap": 5,
+          "entries": [
+            {
+              "kind": "char",
+              "value": " "
+            },
+            {
+              "kind": "char",
+              "value": "."
+            },
+            {
+              "kind": "char",
+              "value": ":"
+            },
+            {
+              "kind": "char",
+              "value": "-"
+            },
+            {
+              "kind": "char",
+              "value": "="
+            },
+            {
+              "kind": "char",
+              "value": "+"
+            },
+            {
+              "kind": "char",
+              "value": "*"
+            },
+            {
+              "kind": "char",
+              "value": "#"
+            },
+            {
+              "kind": "char",
+              "value": "%"
+            },
+            {
+              "kind": "char",
+              "value": "@"
+            }
+          ]
+        }
+      }
+    }
+  ]
+}

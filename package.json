@@ -1,0 +1,12 @@
+{
+  "name": "nuska",
+  "version": "4.2.0-beta.1",
+  "type": "module",
+  "private": true,
+  "scripts": {
+    "start": "python3 -m http.server 8080 --bind 127.0.0.1",
+    "test": "node --test tests/*.test.js",
+    "test:ui": "node tests/stack-only.browser.cjs && node tests/print-tools.browser.cjs && node tests/signal-effects.browser.cjs && node tests/canvas-edge.browser.cjs"
+  },
+  "license": "MIT"
+}
