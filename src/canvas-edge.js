@@ -8,11 +8,18 @@ export function initCanvasEdge({api,modes,switches,openPanel,stackToggle,inspect
  const main=$('main'),nav=left.querySelector('.workflow-nav'),headerActions=$('.header-actions'),state=$('#status');
  const project=create('div','edge-project'),name=create('h1','edge-name','NUSKA demo');name.tabIndex=-1;
  const meta=$('.recovery-bar');project.append(name,meta);left.prepend(project);
- api.onSource?.(()=>{const n=api.getSourceName?.()||'NUSKA demo';name.textContent=n;name.title=n;});
+ api.onSource?.(()=>{const n=api.getSourceName?.()||'NUSKA demo';name.textContent=n==='NUSKA demo'?'Demo image':n;name.title=n;});
  const [media,projects]=nav.children;
  projects.textContent='Project';media.textContent='Media';
- const importer=$('#open');importer.title='Import image / video';importer.setAttribute('aria-label',importer.title);importer.textContent='↗';
- nav.prepend(projects,media,importer);left.insertBefore(modes,$('#studioStack'));
+ const logo=create('img','opening-logo');logo.src='./docs/assets/nuska.svg';logo.alt='NUSKA';project.prepend(logo);
+ const importer=$('#open');
+ const updateImport=({demo=false}={})=>{
+  const label=demo?'Open image or video':'Replace image or video';
+  importer.title=label;importer.setAttribute('aria-label',label);
+  importer.textContent=demo?'＋ Open file':'↻ Replace';
+ };
+ updateImport({demo:true});api.onSource(updateImport);
+ nav.prepend(importer,projects,media);left.insertBefore(modes,$('#studioStack'));
  const recovery=create('details','edge-recovery'),recoveryLabel=create('summary','','Recovery'),recoveryActions=create('div','edge-local-pop');
  recoveryLabel.title='Take or discard a local session';recovery.append(recoveryLabel,recoveryActions);
  recovery.hidden=true;meta.append(recovery);
@@ -49,6 +56,11 @@ export function initCanvasEdge({api,modes,switches,openPanel,stackToggle,inspect
  const dock=create('div','edge-dock');dock.append(switches,focus,topStatus);
  lower.replaceChildren(dock,compareControls,tools,variants);
  const mobileModes=makeButton('Menu','Menu and stack',()=>stackToggle.click(),'edge-mobile-menu');dock.prepend(mobileModes);
+ const mobileOpen=makeButton('Open','Open image or video',()=>importer.click(),'opening-mobile');
+ const mobileBar=create('div','opening-bar');
+ mobileOpen.textContent='＋ Open image or video';
+ mobileBar.append(logo.cloneNode(),mobileOpen);workspace.prepend(mobileBar);
+ api.onSource(({demo=false}={})=>{mobileOpen.textContent=demo?'＋ Open image or video':'↻ Replace image or video';mobileOpen.setAttribute('aria-label',importer.title);mobileOpen.title=importer.title;});
  const batchBack=$('#batchWorkspace').firstElementChild;
  main.classList.add('edge-layout');body.classList.add('edge-workspace');
  toolbar.remove();header.hidden=true;

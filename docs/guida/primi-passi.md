@@ -10,8 +10,8 @@
 
 ## Make your first image
 
-1. Use the built-in demo or choose **Import image / video**. For a first test, choose a JPG, PNG or WebP with strong shadows and some smooth gradients.
-2. Select **Bayer** in the stack. Increase **Dot size** to 3. Larger cells preserve less detail and make the pattern easier to see.
+1. Drag the divider across the lily demo to compare the original and the Atkinson pattern. Choose **Open file** or drop a file on the canvas to see your own image in the processed view. Use **Replace** to change it again. For a first test, choose a JPG, PNG or WebP with strong shadows and some smooth gradients.
+2. Select **Atkinson** in the stack. Increase **Dot size** to 3. Larger cells preserve less detail and make the pattern easier to see.
 3. Choose **Two colors** and use a dark foreground and light background. Change **Contrast** to recover a missing edge or open up a shadow.
 4. Use **Add effect** and search for **Paper and fibers**. Move it below the pattern. Try intensity 20 and compare with the effect disabled.
 5. Compare the original with the processed image. Use **Fit** for composition and **100%** for individual marks. Press **F** to hide the panels and **Esc** to return.

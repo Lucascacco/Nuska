@@ -2,7 +2,7 @@ const fs=require('node:fs'),http=require('node:http'),path=require('node:path'),
 const {chromium}=require(process.env.DITHER_PLAYWRIGHT_MODULE||'playwright');
 (async()=>{
  const root=path.resolve(__dirname,'..'),server=http.createServer((q,r)=>{
-  try{const p=path.join(root,q.url.split('?')[0]==='/'?'index.html':q.url.split('?')[0]);r.setHeader('content-type',p.endsWith('.js')?'text/javascript':p.endsWith('.css')?'text/css':p.endsWith('.html')?'text/html':'application/octet-stream');r.end(fs.readFileSync(p));}catch{r.statusCode=404;r.end();}
+  try{const p=path.join(root,q.url.split('?')[0]==='/'?'index.html':q.url.split('?')[0]);r.setHeader('content-type',p.endsWith('.js')?'text/javascript':p.endsWith('.css')?'text/css':p.endsWith('.html')?'text/html':p.endsWith('.svg')?'image/svg+xml':p.endsWith('.jpg')?'image/jpeg':'application/octet-stream');r.end(fs.readFileSync(p));}catch{r.statusCode=404;r.end();}
  });
  await new Promise(r=>server.listen(0,'127.0.0.1',r));
  const browser=await chromium.launch({headless:true,executablePath:process.env.DITHER_BROWSER_PATH,args:['--no-sandbox','--disable-dev-shm-usage']});
@@ -12,9 +12,15 @@ const {chromium}=require(process.env.DITHER_PLAYWRIGHT_MODULE||'playwright');
  const size=async()=>{const r=await page.locator('#art').boundingBox();return {w:Math.round(r.width),h:Math.round(r.height),y:Math.round(r.y)}};
  try{
   await page.goto('http://127.0.0.1:'+server.address().port);await wait();
+  assert.equal(await page.locator('#previewQuality').inputValue(),'900');
+  assert.equal(await page.locator('#zoom').inputValue(),'fit');
+  assert.equal(await page.locator('#compare').inputValue(),'50');
+  assert.equal(await page.locator('#divider').isVisible(),true);
+  assert.equal(await page.locator('.left .opening-logo').evaluate(img=>img.naturalWidth>0),true);
+  assert.equal(await page.locator('#open').isVisible(),true);
   if(process.env.DITHER_EDGE_SOURCE){
    await page.locator('#file').setInputFiles(process.env.DITHER_EDGE_SOURCE);await wait();
-   await page.getByRole('switch',{name:'Enable Bayer',exact:true}).uncheck();
+   await page.getByRole('switch',{name:'Enable Atkinson',exact:true}).uncheck();
    await page.getByRole('button',{name:'Add effect',exact:true}).click();
    await page.locator('.library-tabs').getByRole('button',{name:'Ready-made looks',exact:true}).click();
    await page.locator('.quick-add').getByRole('textbox',{name:'Search for effects'}).fill('Reeded glass · natural');
@@ -59,8 +65,13 @@ const {chromium}=require(process.env.DITHER_PLAYWRIGHT_MODULE||'playwright');
     ctx.fillStyle='rgba(204,102,51,0.5)';ctx.fillRect(500,0,500,480);
     return c.toDataURL('image/png').split(',')[1];
    });
-   await page.locator('#file').setInputFiles({name:'trasparenza.png',mimeType:'image/png',buffer:Buffer.from(fixture,'base64')});await wait();
-   await page.getByRole('switch',{name:'Enable Bayer',exact:true}).uncheck();await wait();
+   await page.locator('[data-view=split]').click();
+   const [picker]=await Promise.all([page.waitForEvent('filechooser'),page.locator('#open').click()]);
+   await picker.setFiles({name:'trasparenza.png',mimeType:'image/png',buffer:Buffer.from(fixture,'base64')});
+   await page.waitForFunction(()=>document.querySelector('#open').textContent.includes('Replace'));await wait();
+   assert.equal(await page.locator('#divider').isVisible(),false);
+   assert.equal(await page.locator('.opening-shortcuts').isVisible(),false);
+   await page.getByRole('switch',{name:'Enable Atkinson',exact:true}).uncheck();await wait();
    await page.getByRole('button',{name:'Export',exact:true}).click();
    const preview=page.getByRole('group',{name:'Export preview'});
    const blocked=await page.evaluate(()=>{
@@ -144,6 +155,7 @@ const {chromium}=require(process.env.DITHER_PLAYWRIGHT_MODULE||'playwright');
   assert.equal(await page.locator('.edge-focus-toggle:focus').count(),1);
   for(const w of [1024,780,390,320]){
    await page.setViewportSize({width:w,height:844});await page.waitForTimeout(100);
+   assert.equal(await page.locator('.opening-mobile').isVisible(),w<=780);
    const fit=await page.evaluate(()=>[document.documentElement.scrollWidth,document.documentElement.scrollHeight]);
    assert.deepEqual(fit,[w,844]);
    const b=await page.locator('.edge-export').boundingBox();assert.ok(b.x>=0&&b.x+b.width<=w);

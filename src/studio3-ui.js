@@ -1,4 +1,4 @@
-import {initCanvasEdge} from './canvas-edge.js?v=4.2.0';
+import {initCanvasEdge} from './canvas-edge.js?v=4.2-opening';
 import {validateSettings} from './engine.js?v=4.1.1';
 import {paletteControls} from './palette-tools.js?v=4.1.1';
 import {initRandomizer} from './randomizer.js?v=4.1.1';
@@ -104,7 +104,7 @@ export function initStudio3(api){
  const breadcrumb=el('div','stack-breadcrumb');stackHead.after(breadcrumb);
  groupTools.append(btn('Insert at start',()=>openLibrary({after:'source'})),btn('+ Group',()=>{const s=state(),n=makeGroup();insertNode(s,n,selected||s.graph.output);selected=n.id;change(true);}),btn('Group selection',()=>{const s=state(),a=s.nodes.findIndex(n=>n.id===(rangeAnchor||selected)),b=s.nodes.findIndex(n=>n.id===selected);if(a<0||b<0)return;selected=groupRange(s,a,b).id;rangeAnchor=null;change(true);}),btn('Import group',()=>groupFile.click()));
  const groupFile=el('input');groupFile.type='file';groupFile.accept='.json';groupFile.hidden=true;stack.append(groupFile);groupFile.onchange=async()=>{try{const f=groupFile.files[0];if(!f)return;if(f.size>24000000)throw Error('Preset over 24 MB');const s=state(),n=importGroup(await f.text(),api.getSettings());insertNode(s,n,selected||s.graph.output);selected=n.id;change(true);}catch(e){$('#status').textContent=e.message;}finally{groupFile.value='';}};
- const initial=api.getSettings();if(!initial.nodes){initial.nodes=[makePattern(initial.algorithm)];initial.flowVersion=3;initial.effects=[];initial.retinoMaskRef=null;}
+ const initial=api.getSettings();if(!initial.nodes){initial.nodes=[makePattern(initial.algorithm)];initial.nodes[0].settings.dot=1;initial.flowVersion=3;initial.effects=[];initial.retinoMaskRef=null;}
  const state=()=>{const root=migrateFlow(api.getSettings());ensureGraph(root);let s=root;for(let i=0;i<groupPath.length;i++){const n=s.nodes.find(n=>n.id===groupPath[i]&&n.kind==='group');if(!n){groupPath=groupPath.slice(0,i);break;}s=n.settings;s.masks=root.masks;ensureGraph(s);}return s;};selected=state().nodes[0]?.id??null;let checkpoint=structuredClone(api.getSettings());
  const randomize=icon('⚄',initRandomizer({renderSettings:draft=>{if(!groupPath.length)return draft;const root=structuredClone(api.getSettings());let scope=root;for(const id of groupPath.slice(0,-1))scope=scope.nodes.find(n=>n.id===id).settings;scope.nodes.find(n=>n.id===groupPath.at(-1)).settings=draft;return root;},state,source:api.getSource,anchor:()=>selected,commit:(draft,id)=>{
   const current=state();current.nodes=draft.nodes;current.graph=draft.graph;selected=id;change(true);
@@ -291,6 +291,15 @@ export function initStudio3(api){
   }if(studioSpecs[entry.id]?.description)add.append(el('small','effect-description',studioSpecs[entry.id].description));if(entry.category==='looks'){const recipe=entry.create().settings.nodes.map(n=>n.kind==='effect'?effectCatalog[n.effect.type]?.name:n.kind==='composition'?specs[n.type]?.name:patternNames[n.settings?.algorithm]).filter(Boolean).join(' → ');add.append(el('small','effect-description',recipe));}row.append(add,star);results.append(row);}notice.textContent=results.children.length+' results';}
  let libraryContext=null;
  function openLibrary(context=null){libraryContext=context instanceof Event?null:context;if(document.querySelector('dialog[open]'))return;search.value='';startGallery();list();library.showModal();search.focus();}
+ const starters=el('div','opening-shortcuts');
+ starters.append(el('small','','Try a starting point'));
+ for(const [key,label] of [['pattern','Dithering'],['analog','Analog'],['print','Print'],['digital','Glitch']]){
+  starters.append(btn(label,()=>{category=key;openLibrary();if(key==='digital'){search.value='glitch';list();}}));
+ }
+ stackList.after(starters);
+ const refreshStarters=()=>{starters.hidden=api.getSettings().nodes?.length!==1||groupPath.length>0;};
+ new MutationObserver(refreshStarters).observe(stackList,{childList:true});
+ refreshStarters();
  search.oninput=list;search.onkeydown=e=>{if(e.key==='Enter'){e.preventDefault();results.querySelector('button')?.click();}if(e.key==='ArrowDown'){e.preventDefault();results.querySelector('button')?.focus();}};
  document.addEventListener('keydown',e=>{if(e.code==='Space'&&!document.body.classList.contains('nodes-view')&&!e.repeat&&!e.ctrlKey&&!e.altKey&&!e.metaKey&&!e.target.closest('input,textarea,select,button,summary,[contenteditable],dialog')){e.preventDefault();openLibrary();}});
  $('#browseFx').onclick=()=>{category='effect';openLibrary();};

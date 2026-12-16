@@ -1,4 +1,4 @@
-# NUSKA
+# <img src="docs/assets/nuska.svg" alt="NUSKA" width="216">
 
 **An open-source image and video editor for dithering, print textures and motion.**
 
@@ -52,12 +52,12 @@ Open [localhost:8080](http://localhost:8080). If you already have Node.js and Py
 
 ## Make your first print
 
-Try a two-color print with the built-in demo.
+The editor opens in Fit view with a 900 px preview limit. Drag the divider to compare the original lilies on the left with Atkinson dithering on the right. Choose **Processed** to see the full print. Use **Open file** or drop an image or video onto the canvas to replace the demo.
 
-1. Start with the built-in demo. Select **Bayer** in the stack and set **Dot size** to **3**.
+1. Start with the built-in demo. Select **Atkinson** in the stack and set **Dot size** to **3**.
 2. Choose **Two colors** and pick a dark ink and a light paper color.
-3. Click **Add effect**. Place **Paper and fibers** below Bayer and set its intensity to **20**.
-4. Toggle the paper effect off and on. Then move it above Bayer to see how the texture changes the placement of the dots.
+3. Click **Add effect**. Place **Paper and fibers** below Atkinson and set its intensity to **20**.
+4. Toggle the paper effect off and on. Then move it above Atkinson to see how the texture changes the placement of the dots.
 5. Choose **Export → Preview PNG** to keep the pattern you see. For a larger print, check the final pixel dimensions and inspect the pattern at 100% before exporting.
 
 **Save your work.** Choose **Project → Save full project** to download a `.dstudio` file. Keep the original video separately. A video project saves the selected frame only.
@@ -107,9 +107,9 @@ Luca Scacchetti developed NUSKA with AI assistance for programming and testing.
 
 **[CC0 1.0 Universal](https://creativecommons.org/publicdomain/zero/1.0/)** applies only to the demo materials listed below. To the extent of his rights, Luca Scacchetti dedicates these materials to the public domain.
 
-- The 15 PNG images in [the guide assets](docs/guida/assets/) and the synthetic image shown at startup.
+- The 15 PNG images in [the guide assets](docs/guida/assets/) and the [AI-generated lily demo](examples/lilies.jpg) and the original procedural fallback image.
 - [The demo video and its audio](examples/video-demo.webm).
 - The 12 example presets in [Mask Studio](examples/Mask-Studio-presets.json) and [Stack Studio](examples/Stack-Studio-3-presets.json).
 - The [Identity](examples/Identity.cube) and [Invert](examples/Invert.cube) example LUTs.
 
-The [guide generator](docs/tools/build-guide.mjs) and [video generator](docs/tools/demo.sh) remain under MIT. Neither license grants rights to the NUSKA name or trademark.
+The [guide generator](docs/tools/build-guide.mjs) and [video generator](docs/tools/demo.sh) remain under MIT. The NUSKA name, [logo](docs/assets/nuska.svg) and trademarks are excluded from these licenses.

@@ -14,7 +14,7 @@ export function initRecovery(api){
   if(token!==serial||generation!==sourceGeneration)return;
   label.textContent=(dirty?'● Unsaved changes · ':'')+'Updated local recovery';
  }catch(e){if(token===serial)label.textContent='Unavailable Recovery: '+e.message;}}
- const changed=()=>{if(!ready)return;serial++;dirty=signature()!==saved||sourceGeneration!==savedSourceGeneration;label.textContent=dirty?'● Unsaved changes':'Project downloaded';clearTimeout(timer);timer=setTimeout(save,1200);};
+ const changed=()=>{if(!ready)return;serial++;dirty=signature()!==saved||sourceGeneration!==savedSourceGeneration;label.textContent=dirty?'● Unsaved changes':'No unsaved changes';clearTimeout(timer);timer=setTimeout(save,1200);};
  api.onEdit(changed);document.addEventListener('studio-variants-changed',changed);document.addEventListener('studio-project-saved',markSaved);
  api.onSource(()=>{sourceGeneration++;serial++;sourceBlob=null;if(ready){dirty=true;clearTimeout(timer);timer=setTimeout(save,1600);}});
  window.addEventListener('beforeunload',e=>{if(dirty){e.preventDefault();e.returnValue='';}});

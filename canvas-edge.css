@@ -143,3 +143,24 @@
 .studio3.edge-workspace.stack-collapsed:not([data-edge-panel=stack]) .left .workflow-nav{flex-direction:column;align-items:center}
 .studio3.edge-workspace.stack-collapsed:not([data-edge-panel=stack]) .left .workflow-nav :is([aria-label="Assets"],[aria-label="Preset e progetti"]){font-size:8px;padding:1px}
 .studio3.edge-workspace .edge-project .recovery-bar{flex-wrap:nowrap}
+
+.studio3.edge-workspace .left .edge-project{grid-template-columns:74px minmax(0,1fr);column-gap:9px}
+.opening-logo{width:74px;display:block;filter:brightness(0) invert(1)}
+.studio3.edge-workspace .edge-project .recovery-bar{grid-column:1/-1}
+.studio3.edge-workspace .left .workflow-nav #open,.studio3.edge-workspace .opening-mobile{background:var(--edge-key);color:#171410;border-radius:4px;padding:3px 6px;font-weight:650;font-size:11px}
+.studio3.edge-workspace .opening-mobile,.opening-shortcuts{display:none}
+.opening-demo .opening-shortcuts:not([hidden]){display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:5px;margin:12px 0}
+.opening-shortcuts small{grid-column:1/-1;color:var(--edge-muted);margin-bottom:3px}
+.opening-shortcuts button{font-size:11px;padding:6px 2px}
+.stack-collapsed:not([data-edge-panel=stack]) .left :is(.opening-logo,.opening-shortcuts){display:none}
+.studio3.edge-workspace.stack-collapsed:not([data-edge-panel=stack]) .left #open{font-size:0;padding:2px}
+.studio3.edge-workspace.stack-collapsed:not([data-edge-panel=stack]) .left #open:after{content:'＋';font-size:14px}
+.studio3.edge-workspace #divider{pointer-events:auto;touch-action:none;cursor:ew-resize;z-index:3}
+.studio3.edge-workspace #divider:before{content:'';position:absolute;inset:0 -12px}
+.studio3.edge-workspace .stage.dragging:after{content:'Drop image or video';position:absolute;inset:0;display:grid;place-items:center;pointer-events:none;background:#151411c9;color:white;font-size:18px;z-index:5}
+.opening-bar{display:none}
+@media(max-width:780px){
+ .studio3.edge-workspace:not(.edge-focus) .opening-bar{display:flex;align-items:center;justify-content:space-between;padding:8px 10px;background:var(--edge-panel)}
+ .studio3.edge-workspace .opening-mobile{display:block;min-height:34px;padding:4px 12px;font-size:12px}
+ .studio3.edge-workspace .stage{align-items:safe center}
+}

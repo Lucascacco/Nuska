@@ -2,7 +2,7 @@
 
 **4.2 Stack · Beta** · [Download and installation](../../README.md#quick-start) · [What's changed](stack-4.md)
 
-Start with the built-in image. Change the dot size, add a paper texture, then drag it above the pattern to see how order changes the print. Everything runs locally in your browser.
+Start with the lily demo. Drag the divider to compare the original with Atkinson dithering, or choose **Open file** to load your own image or video. Change the dot size, add a paper texture, then drag it above the pattern to see how order changes the print. Everything runs locally in your browser.
 
 ## Learn the editor
 
