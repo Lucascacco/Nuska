@@ -4,13 +4,13 @@ const color=(label,value)=>({label,value,color:true});
 const rgb=hex=>[1,3,5].map(i=>parseInt(hex.slice(i,i+2),16));
 const n=(label,value,min=0,max=100,step=1)=>({label,value,min,max,step});
 export const surfaceSpecs={
- gaussianSoft:{name:'Sfocatura gaussiana',group:'Luce',description:'Diffusione uniforme pesata, con gestione dei bordi trasparenti.',params:{radius:n('Raggio %',2,0,5,.05)}},
- directionalSoft:{name:'Sfocatura direzionale',group:'Luce',description:'Trascina tutti i dettagli lungo una direzione, mantenendo separata l’opacità.',params:{radius:n('Lunghezza %',3,0,20,.1),angle:n('Angolo °',0,-180,180)}},
- textureSoft:{name:'Sfocatura di superficie',group:'Luce',description:'La struttura procedurale della carta determina il raggio locale di sfocatura.',params:{radius:n('Raggio massimo %',1.2,0,5,.05),scale:n('Scala superficie %',12,1,60),contrast:n('Contrasto mappa',60),seed:n('Seed',42,0,65535)}},
- vellum:{name:'Lucido · velatura',group:'Stampa',description:'Un velo traslucido attenua il contrasto senza cancellare il segno. Il contatto varia lungo il foglio.',params:{veil:n('Velatura',68),contact:n('Contatto con la stampa',58),color:color('Tinta del foglio','#e7e4dd'),radius:n('Diffusione %',.62,0,2,.02),fiber:n('Fibra del foglio',26),seed:n('Seed',42,0,65535)}},
- paperSurface:{name:'Carta · superficie e deformazione',group:'Stampa',description:'Fibre, ondulazioni, ombreggiatura e deformazione condividono la stessa superficie.',params:{scale:n('Scala superficie %',12,1,60),relief:n('Rilievo carta',40),warp:n('Deformazione %',.2,0,2,.05),grain:n('Fibre e grana',35),warmth:n('Calore carta',25,-100,100),profile:{label:'Profilo carta',value:'Ondulata',options:['Ondulata','Carta fine']},seed:n('Seed',42,0,65535)}},
- fadedToner:{name:'Toner sbiadito',group:'Stampa',description:'Densità irregolare del toner: i mezzitoni si consumano prima delle ombre.',params:{paperColor:color('Colore carta','#ede6d4'),inkColor:color('Colore toner','#323e41'),loss:n('Toner consumato',58),grain:n('Grana del toner',56),scale:n('Scala delle chiazze %',26,5,80),seed:n('Seed',42,0,65535)}},
- scanSmear:{name:'Scansione · trascinamento',group:'Stampa',description:'Scansione irregolare con diffusione localizzata. Interpretazione originale del riferimento Smudged Scan.',params:{distance:n('Trascinamento %',9,0,30,.1),diffusion:n('Diffusione',65),position:n('Centro fascia %',35),width:n('Larghezza fascia %',65,5,150),irregularity:n('Irregolarità righe',65),profile:{label:'Profilo scansione',value:'Morbido',options:['Morbido','A scatti']},angle:n('Angolo °',0,-180,180),seed:n('Seed',42,0,65535)}}
+ gaussianSoft:{name:'Gaussian blur',group:'Light',description:'Weighed uniform spread, with transparent edge management.',params:{radius:n('Radius %',2,0,5,.05)}},
+ directionalSoft:{name:'Directional blur',group:'Light',description:'Drag all the details along one direction, keeping the opacity separate.',params:{radius:n('Length %',3,0,20,.1),angle:n('Angle °',0,-180,180)}},
+ textureSoft:{name:'Surface embossing',group:'Light',description:'The paper\'s procedural structure determines the local blur radius.',params:{radius:n('Maximum radius %',1.2,0,5,.05),scale:n('Surface scale %',12,1,60),contrast:n('Map contrast',60),seed:n('Seed',42,0,65535)}},
+ vellum:{name:'Tracing paper · haze',group:'Print',description:'A translucent veil attenuates the contrast without canceling the sign.',params:{veil:n('Haze',68),contact:n('Print contact',58),color:color('Sheet tint','#e7e4dd'),radius:n('Diffusion %',.62,0,2,.02),fiber:n('Paper fibers',26),seed:n('Seed',42,0,65535)}},
+ paperSurface:{name:'Paper · surface and deformation',group:'Print',description:'Fibers, undulations, shading and deformation share the same surface.',params:{scale:n('Surface scale %',12,1,60),relief:n('Paper relief',40),warp:n('Distortion %',.2,0,2,.05),grain:n('Fibers and grains',35),warmth:n('Paper warmth',25,-100,100),profile:{label:'Paper profile',value:'Undulating',options:['Undulating','Fine paper']},seed:n('Seed',42,0,65535)}},
+ fadedToner:{name:'Faded toner',group:'Print',description:'Irregular density of the toner: the mediatons are consumed before the shadows.',params:{paperColor:color('Paper color','#ede6d4'),inkColor:color('Toner color','#323e41'),loss:n('Toner wear',58),grain:n('Toner grain',56),scale:n('Patch scale %',26,5,80),seed:n('Seed',42,0,65535)}},
+ scanSmear:{name:'Scan · drag',group:'Print',description:'Irregular scanning with localized diffusion. Original interpretation of the Smudged Scan reference.',params:{distance:n('Drag %',9,0,30,.1),diffusion:n('Diffusion',65),position:n('Band center %',35),width:n('Band width %',65,5,150),irregularity:n('Irregular lines',65),profile:{label:'Scan profile',value:'Soft',options:['Soft','Stepped']},angle:n('Angle °',0,-180,180),seed:n('Seed',42,0,65535)}}
 };
 const clamp=(v,a=0,b=1)=>Math.max(a,Math.min(b,v));
 function noise(x,y,seed){const ix=Math.floor(x),iy=Math.floor(y),fx=x-ix,fy=y-iy,u=fx*fx*(3-2*fx),v=fy*fy*(3-2*fy);return (hash(ix,iy,seed)*(1-u)+hash(ix+1,iy,seed)*u)*(1-v)+(hash(ix,iy+1,seed)*(1-u)+hash(ix+1,iy+1,seed)*u)*v;}
@@ -155,14 +155,14 @@ function vellumFrame(src,w,h,p,a){
  }
  return out;
 }
-export function surfaceFrame(src,w,h,e){const a=clamp(e.amount/100);if(!a)return src.slice();const p={...Object.fromEntries(Object.entries(surfaceSpecs[e.type].params).map(([k,v])=>[k,v.value])),...e.params};if(e.type==='vellum')return vellumFrame(src,w,h,p,a);if(e.type==='fadedToner')return fadedToner(src,w,h,p,a);if(e.type==='paperSurface'&&p.profile==='Carta fine')return finePaper(src,w,h,p,a);const short=Math.min(w,h),input=premultiply(src),out=new Float32Array(src.length),scale=short*(p.scale??12)/100;
+export function surfaceFrame(src,w,h,e){const a=clamp(e.amount/100);if(!a)return src.slice();const p={...Object.fromEntries(Object.entries(surfaceSpecs[e.type].params).map(([k,v])=>[k,v.value])),...e.params};if(e.type==='vellum')return vellumFrame(src,w,h,p,a);if(e.type==='fadedToner')return fadedToner(src,w,h,p,a);if(e.type==='paperSurface'&&p.profile==='Fine paper')return finePaper(src,w,h,p,a);const short=Math.min(w,h),input=premultiply(src),out=new Float32Array(src.length),scale=short*(p.scale??12)/100;
  if(e.type==='gaussianSoft')return encode(gaussian(input,w,h,short*p.radius/100*a));
  if(e.type==='textureSoft'){
   const sigma=short*p.radius/100*a,levels=[input,...[.25,.5,1].map(f=>gaussian(input,w,h,sigma*f))];
   for(let y=0;y<h;y++)for(let x=0;x<w;x++){const t=clamp(.5+(field(x,y,scale,p.seed)-.5)*(1+p.contrast/15))*3,lo=Math.min(2,Math.floor(t)),f=t-lo;for(let k=0;k<4;k++)out[(y*w+x)*4+k]=levels[lo][(y*w+x)*4+k]*(1-f)+levels[lo+1][(y*w+x)*4+k]*f;}return encode(out);
  }
  const angle=(p.angle??0)*Math.PI/180,dx=Math.cos(angle),dy=Math.sin(angle);
- if(e.type==='scanSmear'&&p.profile==='A scatti')return encode(slipScan(input,out,w,h,p,a,dx,dy));
+ if(e.type==='scanSmear'&&p.profile==='Stepped')return encode(slipScan(input,out,w,h,p,a,dx,dy));
  for(let y=0;y<h;y++)for(let x=0;x<w;x++){
   const i=(y*w+x)*4;
   if(e.type==='paperSurface'){

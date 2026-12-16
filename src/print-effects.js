@@ -1,9 +1,9 @@
 import {blurScalar,hash} from './masks.js?v=4.1.1';
 const n=(label,value,min,max,step=1)=>({label,value,min,max,step});
 export const printSpecs={
- selectiveGlow:{name:'Glow selettivo · colore sorgente',group:'Luce',params:{threshold:n('Soglia luminanza',70,0,100),radius:n('Raggio %',2,.1,12,.1),gain:n('Energia luce',2,0,8,.1)}},
- jpegDamage:{name:'JPEG · compressione e blocchi',group:'Digitale',params:{quality:n('Qualità JPEG',25,1,100),damage:n('Blocchi danneggiati %',15,0,100),chroma:n('Riduzione cromatica',50,0,100)}},
- radialFringe:{name:'Aberrazione cromatica radiale',group:'Luce',params:{distance:n('Separazione %',3,0,20,.1),x:n('Centro X %',50,0,100),y:n('Centro Y %',50,0,100)}}
+ selectiveGlow:{name:'Selective Glow · source color',group:'Light',params:{threshold:n('Highlight threshold',70,0,100),radius:n('Radius %',2,.1,12,.1),gain:n('Energy',2,0,8,.1)}},
+ jpegDamage:{name:'JPEG · compression and blocks',group:'Digital',params:{quality:n('JPEG Quality',25,1,100),damage:n('Damaged blocks %',15,0,100),chroma:n('Color reduction',50,0,100)}},
+ radialFringe:{name:'Radial chromatic aberration',group:'Light',params:{distance:n('Separation %',3,0,20,.1),x:n('Center X %',50,0,100),y:n('Center Y %',50,0,100)}}
 };
 const linear=v=>{v/=255;return v<=.04045?v/12.92:((v+.055)/1.055)**2.4;};
 const encoded=v=>255*(v<=.0031308?12.92*v:1.055*v**(1/2.4)-.055);

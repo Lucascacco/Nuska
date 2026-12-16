@@ -1,21 +1,21 @@
-# Stampa
+# Print
 
-[← Catalogo effetti](effetti.md) · [Guida](README.md)
+[← Effect catalog](effetti.md) · [Guide](README.md)
 
-![1: Stampa termica / fax; 2: Lucido · velatura; 3: Carta · superficie e deformazione; 4: Toner sbiadito; 5: Scansione · trascinamento; 6: Risograph · tre inchiostri; 7: Carta e fibre; 8: Espansione inchiostro; 9: Toner / Xerox; 10: Risograph · fuori registro; 11: Retino offset RGB; 12: Incisione su legno; 13: Cianotipia; 14: Grana litografica](assets/stampa.png)
+![1: Thermal printing / fax; 2: Tracing paper · haze; 3: Paper · surface and deformation; 4: Faded toner; 5: Scan · drag; 6: Risograph · three inks; 7: Paper and fibers; 8: Ink expansion; 9: Toner / Xerox; 10: Risograph · misregistration; 11: Offset print; 12: Engraving on wood; 13: Cyanotype; 14: Lithographic grain](assets/stampa.png)
 
-## 1. Stampa termica / fax
+## 1. Thermal printing / fax
 
-Ricrea stampa termica o fax attraverso una curva di densità dipendente dai toni originali, usura verticale della testina e colore della carta. Intensità aumenta la durezza della curva e l’invecchiamento; Opacità miscela invece il risultato. Parti dalla ricetta Scontrino con intensità 100 per una stampa quasi binaria.
+Simulate a thermal head or fax. Adjust the threshold before adding worn lines and aged paper.
 
-**Controlli disponibili:** Profilo stampa · Soglia stampa · Espansione inchiostro · Usura testina · Carta invecchiata · Seed.
+**Controls** Print profile · Print threshold · Ink expansion · Head wear · Aged paper · Seed.
 
 <details>
-<summary>Valori dell’esempio</summary>
+<summary>Example settings</summary>
 
 ```json
 {
-  "profile": "Classico",
+  "profile": "Classic",
   "threshold": 55,
   "spread": 45,
   "wear": 30,
@@ -26,14 +26,14 @@ Ricrea stampa termica o fax attraverso una curva di densità dipendente dai toni
 
 </details>
 
-## 2. Lucido · velatura
+## 2. Tracing paper · haze
 
-Sovrappone una velatura simile a un foglio di carta da lucido. Parti da un’immagine contrastata e controlla la leggibilità delle ombre.
+Overlay a translucent paper veil. Reduce opacity if the original contrast disappears.
 
-**Controlli disponibili:** Velatura · Contatto con la stampa · Tinta del foglio · Diffusione % · Fibra del foglio · Seed.
+**Controls** Haze · Print contact · Sheet tint · Diffusion % · Paper fibers · Seed.
 
 <details>
-<summary>Valori dell’esempio</summary>
+<summary>Example settings</summary>
 
 ```json
 {
@@ -48,14 +48,14 @@ Sovrappone una velatura simile a un foglio di carta da lucido. Parti da un’imm
 
 </details>
 
-## 3. Carta · superficie e deformazione
+## 3. Paper · surface and deformation
 
-Introduce la trama e le irregolarità di un supporto cartaceo. Applicalo dopo il retino per far interagire la grana con i punti.
+Distort the image with paper fibers. Adjust the surface scale to match the size of the print.
 
-**Controlli disponibili:** Scala superficie % · Rilievo carta · Deformazione % · Fibre e grana · Calore carta · Profilo carta · Seed.
+**Controls** Surface scale % · Paper relief · Distortion % · Fibers and grains · Paper warmth · Paper profile · Seed.
 
 <details>
-<summary>Valori dell’esempio</summary>
+<summary>Example settings</summary>
 
 ```json
 {
@@ -64,21 +64,21 @@ Introduce la trama e le irregolarità di un supporto cartaceo. Applicalo dopo il
   "warp": 0.2,
   "grain": 35,
   "warmth": 25,
-  "profile": "Ondulata",
+  "profile": "Undulating",
   "seed": 42
 }
 ```
 
 </details>
 
-## 4. Toner sbiadito
+## 4. Faded toner
 
-Simula una stampa con copertura discontinua del toner. Provalo su testo nero e campiture piene per leggere le differenze di densità.
+Break up ink coverage with faded patches. Start with dense type or high-contrast shapes.
 
-**Controlli disponibili:** Colore carta · Colore toner · Toner consumato · Grana del toner · Scala delle chiazze % · Seed.
+**Controls** Paper color · Toner color · Toner wear · Toner grain · Patch scale % · Seed.
 
 <details>
-<summary>Valori dell’esempio</summary>
+<summary>Example settings</summary>
 
 ```json
 {
@@ -93,14 +93,14 @@ Simula una stampa con copertura discontinua del toner. Provalo su testo nero e c
 
 </details>
 
-## 5. Scansione · trascinamento
+## 5. Scan · drag
 
-Deforma l’immagine come se il foglio si muovesse durante la scansione. Prova con una griglia o con righe di testo.
+Drag a strip of the image like a moving scanner. Set the center and width before increasing drag.
 
-**Controlli disponibili:** Trascinamento % · Diffusione · Centro fascia % · Larghezza fascia % · Irregolarità righe · Profilo scansione · Angolo ° · Seed.
+**Controls** Drag % · Diffusion · Band center % · Band width % · Irregular lines · Scan profile · Angle ° · Seed.
 
 <details>
-<summary>Valori dell’esempio</summary>
+<summary>Example settings</summary>
 
 ```json
 {
@@ -109,7 +109,7 @@ Deforma l’immagine come se il foglio si muovesse durante la scansione. Prova c
   "position": 35,
   "width": 65,
   "irregularity": 65,
-  "profile": "Morbido",
+  "profile": "Soft",
   "angle": 0,
   "seed": 42
 }
@@ -117,26 +117,26 @@ Deforma l’immagine come se il foglio si muovesse durante la scansione. Prova c
 
 </details>
 
-## 6. Risograph · tre inchiostri
+## 6. Risograph · three inks
 
-Ricompone l’immagine con tre inchiostri. Prova colori molto diversi e osserva le sovrapposizioni e gli scarti di registro al 100%.
+Separate shadows, midtones and warm tones into three inks. Inspect individual plates and offset their registration.
 
-**Controlli disponibili:** Colore carta · Vista lastre · Inchiostro ombre · Copertura ombre · Inchiostro toni caldi · Copertura toni caldi · Inchiostro mezzitoni · Copertura mezzitoni · Trama inchiostro · Grana inchiostro · Passo retino % · Fuori registro % · Seed.
+**Controls** Paper color · Plate view · Shadow ink · Shadow coverage · Warm ink · Warm tone coverage · Midtone ink · Midtone coverage · Ink texture · Ink grain · Screen pitch % · Misregistration % · Seed.
 
 <details>
-<summary>Valori dell’esempio</summary>
+<summary>Example settings</summary>
 
 ```json
 {
   "paperColor": "#f3ead4",
-  "plateView": "Composita",
+  "plateView": "Composite",
   "shadowsColor": "#253962",
   "shadows": 94,
   "warmColor": "#df543a",
   "warm": 78,
   "midColor": "#deb050",
   "mid": 64,
-  "texture": "Regolare",
+  "texture": "Regular",
   "grain": 62,
   "screen": 0.95,
   "registration": 0.38,
@@ -146,36 +146,36 @@ Ricompone l’immagine con tre inchiostri. Prova colori molto diversi e osserva 
 
 </details>
 
-## 7. Carta e fibre
+## 7. Paper and fibers
 
-Introduce una texture di fibre e piccole variazioni di tono con una lieve dominante calda. Intensità dosa la presenza della superficie. Mettilo verso la fine della catena per simulare il supporto di stampa.
+Add paper texture and fibers. Place after the screen to keep the printed marks intact.
 
-## 8. Espansione inchiostro
+## 8. Ink expansion
 
-Allarga le parti scure campionando i pixel vicini. Intensità aumenta espansione e contributo dell’inchiostro. Dopo un retino può unire punti e chiudere i dettagli; usalo con moderazione sui testi piccoli.
+Expand ink into surrounding paper. Use sparingly on dense patterns to preserve small gaps.
 
 ## 9. Toner / Xerox
 
-Aumenta il contrasto in scala di grigi e introduce irregolarità simili a una fotocopia. Intensità accentua contrasto, rumore e difetti. Funziona bene con immagini già leggibili in bianco e nero.
+Simulate a photocopy. Adjust toner color and wear to break up solid areas.
 
-## 10. Risograph · fuori registro
+## 10. Risograph · misregistration
 
-Ricolora con una coppia di inchiostri caldi e disallinea le componenti, aggiungendo grana. Intensità aumenta fuori registro e irregolarità. È un trattamento grafico con colori propri, non una separazione di stampa personalizzabile.
+Offset ink layers to create registration errors along edges.
 
-## 11. Retino offset RGB
+## 11. Offset print
 
-Trasforma separatamente i canali RGB in retini inclinati. Intensità varia il passo della trama. Non confonderlo con Retino CMYK: questo lavora sui tre canali RGB e non produce lastre di stampa.
+Reproduce offset printing with a small color displacement. Compare fine type at 100%.
 
-## 12. Incisione su legno
+## 12. Engraving on wood
 
-Sostituisce i toni con linee ondulate chiare/scure dalla dominante calda. Intensità cambia la frequenza del segno. Utile per un’incisione stilizzata; i colori originali vengono reinterpretati.
+Carve contrasting marks into the image. Strong tonal separation makes the grain easier to see.
 
-## 13. Cianotipia
+## 13. Cyanotype
 
-Rimappa la luminanza tra blu scuro e carta chiara, aggiungendo variazioni di contrasto e grana. Intensità aumenta questi caratteri della stampa. Per una bicromia di altri colori usa una Gradient map.
+Map dark tones to blue and highlights to pale paper for a photographic contact-print effect.
 
-## 14. Grana litografica
+## 14. Lithographic grain
 
-Traduce la luminosità in una trama granulare a due toni caldi. Intensità aumenta la dispersione della grana attorno alla soglia. Funziona bene su mezzi toni e superfici fotografiche.
+Add a granular lithographic texture. Start with broad midtones to see the variation.
 
-[↑ Catalogo effetti](effetti.md)
+[↑ Effect catalog](effetti.md)

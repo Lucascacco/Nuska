@@ -18,7 +18,7 @@ test('Grid Split is optional and its zero settings are identity',()=>{
 });
 test('Grid offsets are per axis and schemes differ predictably on the same cell',()=>{
  const src=fixture(),p={columns:4,rows:4,offsetX:20,offsetY:25,gap:0};
- const bands=run(src,p),chess=run(src,{...p,order:'A scacchiera'});
+ const bands=run(src,p),chess=run(src,{...p,order:'Chessboard'});
  deepEqual(at(bands,45,13),at(src,51,8));
  deepEqual(at(chess,45,13),at(src,39,8));
  deepEqual(run(src,p),bands);
@@ -26,13 +26,13 @@ test('Grid offsets are per axis and schemes differ predictably on the same cell'
 test('Transparent gaps cut alpha, colour gaps cover it and partial intensity is premultiplied',()=>{
  const src=fixture(),p={columns:4,rows:4,offsetX:0,offsetY:0,gap:40};
  const color=run(src,{...p,tint:'#712234'});
- const cut=run(src,{...p,finish:'Trasparente'});
- const half=run(src,{...p,finish:'Trasparente'},50);
+ const cut=run(src,{...p,finish:'Transparent'});
+ const half=run(src,{...p,finish:'Transparent'},50);
  deepEqual(at(color,29,10),[113,34,52,255]);
  deepEqual(at(cut,29,10),[0,0,0,0]);
  deepEqual(at(half,29,10),[29,10,39,128]);
  deepEqual(at(cut,15,10),at(src,15,10));
- ok(run(src,{...p,gap:1,finish:'Trasparente'})[4*(10*w+29)+3]<255);
+ ok(run(src,{...p,gap:1,finish:'Transparent'})[4*(10*w+29)+3]<255);
 });
 test('No hidden RGB bleeds when transparent areas move across a tile',()=>{
  const s=fixture(),t=s.slice();

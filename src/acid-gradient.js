@@ -1,11 +1,11 @@
 import {clamp} from './masks.js?v=4.1.1';
 const n=(label,value,min,max)=>({label,value,min,max,step:1});
 const swatch=(label,value)=>({label,value,color:true});
-export const acidSpecs={acidGradient:{name:'Gradiente acido / Acid Gradient',group:'Luce',params:{
- dark:swatch('Ombre','#30106a'),mid:swatch('Mezzitoni','#adf52c'),light:swatch('Luci','#ff5e88'),
- pivot:n('Posizione mezzitoni %',48,5,95),contrast:n('Contrasto mappa',24,-80,80),
- field:n('Peso del campo %',35,0,100),angle:n('Direzione campo °',32,-180,180),
- detail:n('Dettaglio originale %',62,0,100)
+export const acidSpecs={acidGradient:{name:'Acid Gradient',group:'Light',params:{
+ dark:swatch('Shadows','#30106a'),mid:swatch('Midtones','#adf52c'),light:swatch('Highlights','#ff5e88'),
+ pivot:n('Midtone position %',48,5,95),contrast:n('Map contrast',24,-80,80),
+ field:n('Field weight %',35,0,100),angle:n('Field direction °',32,-180,180),
+ detail:n('Original detail %',62,0,100)
 }}};
 const luma=(s,i)=>(.2126*s[i]+.7152*s[i+1]+.0722*s[i+2])/255;
 const rgb=hex=>[1,3,5].map(i=>parseInt(hex.slice(i,i+2),16));

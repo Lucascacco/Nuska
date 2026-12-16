@@ -4,10 +4,10 @@ import {graphicCatalog,graphicFrame} from './graphic-filters.js?v=4.1.1';
 import {advancedCatalog,advancedFrame} from './advanced.js?v=4.1.1';
 export const effectCatalog={
  ...studioCatalog,...graphicCatalog,...advancedCatalog,
- rgb:{name:'Separazione RGB',group:'Digitale'},glitch:{name:'Spostamento bande',group:'Digitale'},scanlines:{name:'Scanlines',group:'Digitale'},noiseFx:{name:'Rumore procedurale',group:'Digitale'},grain:{name:'Grana',group:'Digitale'},glow:{name:'Glow',group:'Luce'},invert:{name:'Inversione',group:'Colore'},
- paper:{name:'Carta e fibre',group:'Stampa'},ink:{name:'Espansione inchiostro',group:'Stampa'},toner:{name:'Toner / Xerox',group:'Stampa'},riso:{name:'Risograph · fuori registro',group:'Stampa'},offset:{name:'Retino offset RGB',group:'Stampa'},woodcut:{name:'Incisione su legno',group:'Stampa'},cyanotype:{name:'Cianotipia',group:'Stampa'},litho:{name:'Grana litografica',group:'Stampa'},
- glass:{name:'Vetro scanalato',group:'Distorsione'},ripple:{name:'Rifrazione a onde',group:'Distorsione'},swirl:{name:'Vortice',group:'Distorsione'},pixelate:{name:'Mosaico',group:'Distorsione'},
- sobel:{name:'Contorni Sobel',group:'Segno'},emboss:{name:'Rilievo',group:'Segno'},blur:{name:'Sfocatura',group:'Luce'},duotone:{name:'Mappa bicromatica',group:'Colore'},posterize:{name:'Posterizzazione',group:'Colore'},vignette:{name:'Vignettatura',group:'Luce'}
+ rgb:{name:'RGB separation',group:'Digital'},glitch:{name:'Band shift',group:'Digital'},scanlines:{name:'Scanlines',group:'Digital'},noiseFx:{name:'Procedural noise',group:'Digital'},grain:{name:'Grain',group:'Digital'},glow:{name:'Glow',group:'Light'},invert:{name:'Inversion',group:'Color'},
+ paper:{name:'Paper and fibers',group:'Print'},ink:{name:'Ink expansion',group:'Print'},toner:{name:'Toner / Xerox',group:'Print'},riso:{name:'Risograph · misregistration',group:'Print'},offset:{name:'Offset print',group:'Print'},woodcut:{name:'Engraving on wood',group:'Print'},cyanotype:{name:'Cyanotype',group:'Print'},litho:{name:'Lithographic grain',group:'Print'},
+ glass:{name:'Ribbed glass',group:'Distortion'},ripple:{name:'Refraction of waves',group:'Distortion'},swirl:{name:'Vortex',group:'Distortion'},pixelate:{name:'Mosaic',group:'Distortion'},
+ sobel:{name:'Sobel contours',group:'Mark'},emboss:{name:'Relief',group:'Mark'},blur:{name:'Blur',group:'Light'},duotone:{name:'Bichromatic map',group:'Color'},posterize:{name:'Posterize',group:'Color'},vignette:{name:'Vignette',group:'Light'}
 };
 export const blendModes=['normal','multiply','screen','overlay','soft-light','difference'];
 const clamp=v=>Math.max(0,Math.min(255,v));

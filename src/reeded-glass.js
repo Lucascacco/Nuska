@@ -1,9 +1,9 @@
 const n=(label,value,min,max,step=1)=>({label,value,min,max,step});
-export const glassSpecs={reededGlass:{name:'Vetro rigato',group:'Distorsione',params:{
- center:n('Posizione lastra %',51,0,100),band:n('Larghezza lastra %',48,5,100),angle:n('Rotazione righe °',0,-180,180),
- pitch:n('Passo righe %',3.6,.6,12,.1),bend:n('Rifrazione %',37,0,100),chroma:n('Dispersione %',9,0,100),
- haze:n('Morbidezza %',14,0,100),seam:n('Bordi della lastra %',9,0,50),
- depth:n('Sdoppiamento %',0,0,100),reflection:n('Riflessi %',0,0,100), variation:n('Irregolarità %',0,0,100)
+export const glassSpecs={reededGlass:{name:'Reeded glass',group:'Distortion',params:{
+ center:n('Plate position %',51,0,100),band:n('Plate width %',48,5,100),angle:n('Row angle',0,-180,180),
+ pitch:n('Row pitch %',3.6,.6,12,.1),bend:n('Refraction %',37,0,100),chroma:n('Dispersion %',9,0,100),
+ haze:n('Softness %',14,0,100),seam:n('Plate edges %',9,0,50),
+ depth:n('Doubling %',0,0,100),reflection:n('Reflections %',0,0,100), variation:n('Irregularity %',0,0,100)
 }}};
 const unit=x=>Math.max(0,Math.min(1,x));
 function smooth(x){x=unit(x);return x*x*(3-2*x);}

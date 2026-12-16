@@ -1,25 +1,25 @@
-# Catalogo degli effetti
+# Effect catalog
 
-[← Guida](README.md) · [Retini e ASCII](retini.md)
+[← Guide](README.md) · [Dithering and ASCII](retini.md)
 
-Le tavole contengono **82 esempi**, uno per ogni effetto del catalogo. Ogni numero rimanda alla scheda sotto la tavola. Le categorie seguono le famiglie del motore: alcuni effetti colore si trovano nella categoria **Regolazioni** dell’interfaccia.
+Compare all **82 effects** on the same image. Numbers on each sheet match the sections below it. Some color effects appear under **Adjustments** in the editor.
 
-![Sorgente comune con gradiente, ellisse illuminata, testo e dettagli fini](assets/sorgente.png)
+![Gradient with a lit ellipse, text and fine detail](assets/sorgente.png)
 
-La stessa immagine sintetica è usata per rendere confrontabili gli effetti. Intensità 70, opacità 100, fusione Normal; gli altri valori sono indicati nelle schede. È un esempio, non il valore consigliato per ogni fotografia. La LUT usa un cubo dimostrativo caldo, incluso nel manifest. Le tavole temporali mostrano il sedicesimo frame di una sequenza a 12 fps con ellisse in movimento.
+The examples use intensity 70, opacity 100 and Normal blending. Expand each entry to see its settings where available. The LUT example uses the warm 2×2×2 cube in the manifest. Time effects show frame 16 of a moving ellipse at 12 fps.
 
-- [Analogico](effetti-analogico.md) — 8 effetti
-- [Digitale](effetti-digitale.md) — 10 effetti
-- [Luce](effetti-luce.md) — 14 effetti
-- [Distorsione](effetti-distorsione.md) — 15 effetti
-- [Stampa](effetti-stampa.md) — 14 effetti
-- [Superfici](effetti-superfici.md) — 3 effetti
-- [Organico](effetti-organico.md) — 2 effetti
-- [Composizione](effetti-composizione.md) — 2 effetti
-- [Segno](effetti-segno.md) — 4 effetti
-- [Video / tempo](effetti-video-tempo.md) — 5 effetti
-- [Colore](effetti-colore.md) — 5 effetti
+- [Analog](effetti-analogico.md) — 8 effects
+- [Digital](effetti-digitale.md) — 10 effects
+- [Light](effetti-luce.md) — 14 effects
+- [Distortion](effetti-distorsione.md) — 15 effects
+- [Print](effetti-stampa.md) — 14 effects
+- [Surfaces](effetti-superfici.md) — 3 effects
+- [Organic](effetti-organico.md) — 2 effects
+- [Composition](effetti-composizione.md) — 2 effects
+- [Mark](effetti-segno.md) — 4 effects
+- [Video / time](effetti-video-tempo.md) — 5 effects
+- [Color](effetti-colore.md) — 5 effects
 
-[Guida pratica a superfici e scansione](superfici-4.1.1.md)
+[Surfaces and scanning](superfici-4.1.1.md)
 
-Per opacità, fusione e maschere: [controlli comuni](uso.md#intensita-opacita-e-fusione).
+Learn about [opacity, blending and masks](uso.md#intensita-opacita-e-fusione).

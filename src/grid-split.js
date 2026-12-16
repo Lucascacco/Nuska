@@ -1,12 +1,12 @@
 import {clamp} from './masks.js?v=4.1.1';
 const n=(label,value,min,max)=>({label,value,min,max,step:1});
 const choices=(label,value,options)=>({label,value,options});
-export const gridSpecs={gridSplit:{name:'Griglia sfasata / Grid Split',group:'Distorsione',params:{
- columns:n('Colonne',6,1,24),rows:n('Righe',5,1,24),
- offsetX:n('Sfasamento X %',25,-100,100),offsetY:n('Sfasamento Y %',12,-100,100),
- order:choices('Schema','Per fasce',['Per fasce','A scacchiera']),
- gap:n('Fuga %',5,0,50),finish:choices('Finitura fughe','Colore',['Colore','Trasparente']),
- tint:{label:'Colore fughe',value:'#171a20',color:true}
+export const gridSpecs={gridSplit:{name:'Grid / Grid Split',group:'Distortion',params:{
+ columns:n('Columns',6,1,24),rows:n('Rows',5,1,24),
+ offsetX:n('X offset %',25,-100,100),offsetY:n('Y offset %',12,-100,100),
+ order:choices('Scheme','Bands',['Bands','Chessboard']),
+ gap:n('Gap %',5,0,50),finish:choices('Gap finish','Color',['Color','Transparent']),
+ tint:{label:'Gap color',value:'#171a20',color:true}
 }}};
 
 function gridAxis(size,count,gap,offset){
@@ -28,7 +28,7 @@ export function splitFrame(src,w,h,p,amount){
  const out=new Uint8ClampedArray(src.length),a=amount/100;
  const cols=Math.round(p.columns),rows=Math.round(p.rows),gap=Math.min(w/cols,h/rows)*p.gap/100;
  const C=gridAxis(w,cols,gap,p.offsetX/100),R=gridAxis(h,rows,gap,p.offsetY/100);
- const chess=p.order==='A scacchiera',colored=p.finish==='Colore';
+ const chess=p.order==='Chessboard',colored=p.finish==='Color';
  const color=parseInt(p.tint.slice(1),16),r=color>>16,g=color>>8&255,b=color&255;
  for(let y=0;y<h;y++)for(let x=0;x<w;x++){
   const i=4*(y*w+x),cx=C.cell[x],cy=R.cell[y],odd=(cx+cy)%2;

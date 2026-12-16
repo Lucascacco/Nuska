@@ -12,24 +12,24 @@ export function ports(n){if(n.kind==='composition'){const count=n.layer?1:specs[
 export function validateGraph(s){
  const g=s.graph;if(!g)return;
  const plain=o=>o&&typeof o==='object'&&!Array.isArray(o);
- if(!s.nodes||!plain(g)||g.version!==1||!plain(g.inputs)||!plain(g.positions))throw Error('Grafo non valido');
+ if(!s.nodes||!plain(g)||g.version!==1||!plain(g.inputs)||!plain(g.positions))throw Error('Invalid graph');
  const ids=new Set(s.nodes.map(n=>n.id)),masks=new Set(s.masks.map(m=>maskId(m.id)));
  const image=r=>r===null||r===SOURCE||ids.has(r);
- if(g.camera&&(!plain(g.camera)||!Number.isFinite(g.camera.zoom)||g.camera.zoom<.2||g.camera.zoom>1.5||!['left','top'].every(k=>Number.isFinite(g.camera[k])&&g.camera[k]>=0)))throw Error('Inquadratura non valida');
- if(!image(g.output))throw Error('Output non valido');
- if(Object.keys(g.inputs).length!==ids.size||Object.keys(g.inputs).some(id=>!ids.has(id)))throw Error('Ingressi del grafo non validi');
- if(g.outputSize!==undefined&&(!plain(g.outputSize)||!Number.isFinite(g.outputSize.width)||!Number.isFinite(g.outputSize.height)||g.outputSize.width<320||g.outputSize.height<300||g.outputSize.width>2400||g.outputSize.height>2400))throw Error('Dimensioni preview non valide');
- for(const n of s.nodes){const p=g.inputs[n.id];if(!plain(p)||Object.keys(p).some(k=>!ports(n).includes(k))||!ports(n).every(k=>Object.hasOwn(p,k)))throw Error('Porte del nodo non valide');
-  for(const k of ports(n))if(!(image(p[k])||((k==='mask'||n.type==='maskCombine')&&masks.has(p[k]))))throw Error('Collegamento non valido: '+k);
+ if(g.camera&&(!plain(g.camera)||!Number.isFinite(g.camera.zoom)||g.camera.zoom<.2||g.camera.zoom>1.5||!['left','top'].every(k=>Number.isFinite(g.camera[k])&&g.camera[k]>=0)))throw Error('Invalid framing');
+ if(!image(g.output))throw Error('Output not valid');
+ if(Object.keys(g.inputs).length!==ids.size||Object.keys(g.inputs).some(id=>!ids.has(id)))throw Error('No valid graph inputs');
+ if(g.outputSize!==undefined&&(!plain(g.outputSize)||!Number.isFinite(g.outputSize.width)||!Number.isFinite(g.outputSize.height)||g.outputSize.width<320||g.outputSize.height<300||g.outputSize.width>2400||g.outputSize.height>2400))throw Error('Unsuitable preview sizes');
+ for(const n of s.nodes){const p=g.inputs[n.id];if(!plain(p)||Object.keys(p).some(k=>!ports(n).includes(k))||!ports(n).every(k=>Object.hasOwn(p,k)))throw Error('Invalid node ports');
+  for(const k of ports(n))if(!(image(p[k])||((k==='mask'||n.type==='maskCombine')&&masks.has(p[k]))))throw Error('Not valid link: '+k);
  }
  const visiting=new Set(),done=new Set();
- function visit(id){if(!ids.has(id)||done.has(id))return;if(visiting.has(id))throw Error('Il collegamento creerebbe un ciclo');visiting.add(id);for(const r of Object.values(g.inputs[id]))visit(r);visiting.delete(id);done.add(id);}
+ function visit(id){if(!ids.has(id)||done.has(id))return;if(visiting.has(id))throw Error('The link would create a cycle');visiting.add(id);for(const r of Object.values(g.inputs[id]))visit(r);visiting.delete(id);done.add(id);}
  for(const id of ids)visit(id);
- for(const [id,p]of Object.entries(g.positions)){if(!(ids.has(id)||masks.has(id)||id===SOURCE||id===OUTPUT)||!plain(p)||!['x','y'].every(k=>Number.isFinite(p[k])&&p[k]>=0&&p[k]<=12000))throw Error('Posizione nodo non valida');}
+ for(const [id,p]of Object.entries(g.positions)){if(!(ids.has(id)||masks.has(id)||id===SOURCE||id===OUTPUT)||!plain(p)||!['x','y'].every(k=>Number.isFinite(p[k])&&p[k]>=0&&p[k]<=12000))throw Error('Not valid position');}
 }
 export function connect(s,target,port,source){
  const g=ensureGraph(s),old=target===OUTPUT?g.output:g.inputs[target]?.[port];
- if(target!==OUTPUT&&(!g.inputs[target]||!ports(s.nodes.find(n=>n.id===target)).includes(port)))throw Error('Porta non valida');
+ if(target!==OUTPUT&&(!g.inputs[target]||!ports(s.nodes.find(n=>n.id===target)).includes(port)))throw Error('Invalid port');
  if(target===OUTPUT)g.output=source;else g.inputs[target][port]=source;
  try{validateGraph(s);}catch(e){if(target===OUTPUT)g.output=old;else g.inputs[target][port]=old;throw e;}
  if(port==='mask'){const n=s.nodes.find(n=>n.id===target);n.maskRef=source?.startsWith('mask:')?source.slice(5):null;}
@@ -68,9 +68,9 @@ export function arrangeGraph(s,getSize){
 /** Move an existing processing node onto one wire, atomically. */
 export function insertOnWire(s,id,target,port){
  const g=ensureGraph(s),saved=structuredClone(g),input=g.inputs[id];
- if(!input||!Object.hasOwn(input,'a')||target===id)throw Error('Scegli un collegamento esterno al nodo');
+ if(!input||!Object.hasOwn(input,'a')||target===id)throw Error('Choose an external connection to the node');
  const source=target===OUTPUT?g.output:g.inputs[target]?.[port];
- if(source===id||source===undefined||source?.startsWith('mask:'))throw Error('Il nodo richiede un collegamento immagine');
+ if(source===id||source===undefined||source?.startsWith('mask:'))throw Error('The node requires an image connection');
  try{for(const [other,p]of Object.entries(g.inputs))if(other!==id)for(const k of ['a','b'])if(p[k]===id)p[k]=input.a;if(g.output===id)g.output=input.a;
   input.a=source;if(target===OUTPUT)g.output=id;else g.inputs[target][port]=id;validateGraph(s);
  }catch(e){s.graph=saved;throw e;}

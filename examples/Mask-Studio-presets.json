@@ -2,7 +2,7 @@
   "version": 1,
   "presets": [
     {
-      "name": "Rilievo su carta",
+      "name": "Paper relief",
       "settings": {
         "algorithm": "none",
         "dot": 3,
@@ -117,7 +117,7 @@
       }
     },
     {
-      "name": "Foto → mosaico",
+      "name": "Photo → mosaic",
       "settings": {
         "algorithm": "none",
         "dot": 3,
@@ -163,7 +163,7 @@
         "masks": [
           {
             "id": "gradiente",
-            "name": "Gradiente foto / materia",
+            "name": "Photo / texture gradient",
             "layers": [
               {
                 "type": "linear",
@@ -358,7 +358,7 @@
       }
     },
     {
-      "name": "Colonie organiche",
+      "name": "Organic colonies",
       "settings": {
         "algorithm": "none",
         "dot": 3,
@@ -464,7 +464,7 @@
       }
     },
     {
-      "name": "Ricamo",
+      "name": "Embroidery",
       "settings": {
         "algorithm": "none",
         "dot": 3,
@@ -569,7 +569,7 @@
       }
     },
     {
-      "name": "Fosfori e luce",
+      "name": "Phosphors and light",
       "settings": {
         "algorithm": "none",
         "dot": 3,
@@ -688,7 +688,7 @@
       }
     },
     {
-      "name": "Scie video",
+      "name": "Video trails",
       "settings": {
         "algorithm": "none",
         "dot": 3,
@@ -792,7 +792,7 @@
       }
     },
     {
-      "name": "Spirale temporale",
+      "name": "Temporal spiral",
       "settings": {
         "algorithm": "none",
         "dot": 3,
@@ -897,7 +897,7 @@
       }
     },
     {
-      "name": "Scansione del tempo",
+      "name": "Time scan",
       "settings": {
         "algorithm": "none",
         "dot": 3,

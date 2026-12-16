@@ -1,17 +1,17 @@
-# Segno
+# Mark
 
-[← Catalogo effetti](effetti.md) · [Guida](README.md)
+[← Effect catalog](effetti.md) · [Guide](README.md)
 
-![1: Ricamo / cross-stitch; 2: Edge detection / extraction; 3: Contorni Sobel; 4: Rilievo](assets/segno.png)
+![1: Embroidery / cross-stitch; 2: Edge detection / extraction; 3: Sobel contours; 4: Relief](assets/segno.png)
 
-## 1. Ricamo / cross-stitch
+## 1. Embroidery / cross-stitch
 
-Disegna punti a croce con colori campionati dalla sorgente. Densità controlla il numero dei punti, Spessore filo la copertura e Livelli colore la semplificazione cromatica. È una simulazione raster, non un file per macchina da ricamo.
+Render cross-stitches. Choose stitch count, thread width and the number of thread colors.
 
-**Controlli disponibili:** Punti sul lato lungo · Spessore filo % · Livelli colore.
+**Controls** Stitches on long edge · Thread thickness % · Color levels.
 
 <details>
-<summary>Valori dell’esempio</summary>
+<summary>Example settings</summary>
 
 ```json
 {
@@ -25,10 +25,10 @@ Disegna punti a croce con colori campionati dalla sorgente. Densità controlla i
 
 ## 2. Edge detection / extraction
 
-Rileva i contorni con Sobel, Prewitt o Laplacian. Detect disegna su un fondo, Extract isola i contorni su trasparenza, Overlay li posa sull’immagine. Regola Soglia, Morbidezza, Spessore e colori; usa Extract per ricombinarli in un ramo separato.
+Detect edges using Sobel, Prewitt or Laplacian operators. Extract them onto transparency or overlay the source.
 
 <details>
-<summary>Valori dell’esempio</summary>
+<summary>Example settings</summary>
 
 ```json
 {
@@ -44,12 +44,12 @@ Rileva i contorni con Sobel, Prewitt o Laplacian. Detect disegna su un fondo, Ex
 
 </details>
 
-## 3. Contorni Sobel
+## 3. Sobel contours
 
-Produce contorni scuri su fondo chiaro tramite il gradiente Sobel. Intensità aumenta la risposta del rilevatore. Per trasparenza, colore dei contorni e operatori alternativi usa Edge detection / extraction.
+Use local brightness changes to outline edges. A soft blur beforehand reduces stray marks.
 
-## 4. Rilievo
+## 4. Relief
 
-Confronta pixel diagonali e rende le differenze come rilievo su base grigia. Intensità aumenta il contrasto del rilievo. Bassorilievo / luce offre invece direzione luminosa e finiture controllabili.
+Turn brightness differences into raised edges with directional shading.
 
-[↑ Catalogo effetti](effetti.md)
+[↑ Effect catalog](effetti.md)

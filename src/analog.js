@@ -1,10 +1,10 @@
 import {hash,clamp} from './masks.js?v=4.1.1';
 const number=(label,value,min=0,max=100)=>({label,value,min,max,step:1});
-const common={speed:number('Velocità',35),seed:number('Seed',42,0,65535)};
+const common={speed:number('Speed',35),seed:number('Seed',42,0,65535)};
 export const analogSpecs={
- analogError:{name:'Analog Error',group:'Analogico',params:{distortion:number('Perdita sincronismo',70),chroma:number('Separazione colore',75),bands:number('Bande di disturbo',60),noise:number('Rumore',35),...common}},
- damagedVHS:{name:'VHS rovinata',group:'Analogico',params:{profile:{label:'Profilo VHS',value:'Classico',options:['Classico','Nastro consumato']},tracking:number('Tracking',55),bleed:number('Sbavatura colore',65),dropout:number('Usura nastro',45),noise:number('Rumore',25),...common}},
- tvStatic:{name:'Statica TV',group:'Analogico',params:{density:number('Densità',85),size:number('Dimensione grana',2,1,12),bands:number('Interferenze',35),color:{label:'Colore',value:'Mono',options:['Mono','RGB']},...common}}
+ analogError:{name:'Analog Error',group:'Analog',params:{distortion:number('Sync loss',70),chroma:number('Color separation',75),bands:number('Noise bands',60),noise:number('Noise',35),...common}},
+ damagedVHS:{name:'Damaged VHS',group:'Analog',params:{profile:{label:'VHS profile',value:'Classic',options:['Classic','Worn tape']},tracking:number('Tracking',55),bleed:number('Color bleed',65),dropout:number('Tape wear',45),noise:number('Noise',25),...common}},
+ tvStatic:{name:'TV static',group:'Analog',params:{density:number('Density',85),size:number('Grain size',2,1,12),bands:number('Interference',35),color:{label:'Color',value:'Mono',options:['Mono','RGB']},...common}}
 };
 const tapeOffsets=[0,.42,1,-.28],tapeWeights=[.28,.32,.28,.12];
 function wornTape(src,w,h,p,amount,tick,seed,out){
@@ -54,7 +54,7 @@ export function analogFrame(src,w,h,e,ratio=1,time=0){
  const spec=analogSpecs[e.type],p={...Object.fromEntries(Object.entries(spec.params).map(([k,v])=>[k,v.value])),...e.params};
  const out=src.slice(),amount=e.amount/100;
  if(!amount)return out;
- if(e.type==='damagedVHS'&&p.profile==='Nastro consumato'){
+ if(e.type==='damagedVHS'&&p.profile==='Worn tape'){
   const tick=Math.floor(time*p.speed*.6);
   return wornTape(src,w,h,p,amount,tick,p.seed+tick*101,out);
  }

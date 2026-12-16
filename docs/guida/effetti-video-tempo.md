@@ -1,17 +1,17 @@
-# Video / tempo
+# Video / time
 
-[← Catalogo effetti](effetti.md) · [Guida](README.md)
+[← Effect catalog](effetti.md) · [Guide](README.md)
 
-![1: Slit-scan temporale; 2: Time echo / scie; 3: Feedback / tunnel; 4: Motion extraction; 5: Optical-flow melting · blocchi](assets/video-tempo.png)
+![1: Time Slit-scan; 2: Time echo / trails; 3: Feedback / tunnel; 4: Motion extraction; 5: Optical-flow melting · blocks](assets/video-tempo.png)
 
-## 1. Slit-scan temporale
+## 1. Time Slit-scan
 
-Compone fasce dell’immagine usando fotogrammi di istanti diversi. Memoria in frame determina il ritardo disponibile e Direzione l’orientamento delle fasce. Serve una sequenza con movimento; sul singolo frame viene saltato.
+Combine strips from successive frames. Use a moving source and extend the frame history for deeper time offsets.
 
-**Controlli disponibili:** Memoria in frame · Direzione °.
+**Controls** Frame history · Direction °.
 
 <details>
-<summary>Valori dell’esempio</summary>
+<summary>Example settings</summary>
 
 ```json
 {
@@ -22,14 +22,14 @@ Compone fasce dell’immagine usando fotogrammi di istanti diversi. Memoria in f
 
 </details>
 
-## 2. Time echo / scie
+## 2. Time echo / trails
 
-Combina il presente con fotogrammi precedenti, producendo scie. Memoria in frame ne limita la durata; Persistenza mantiene più a lungo il passato. Provalo su un soggetto che attraversa uno sfondo fermo, usando anteprima video.
+Leave fading traces behind moving objects. Increase persistence for longer trails.
 
-**Controlli disponibili:** Memoria in frame · Persistenza.
+**Controls** Frame history · Persistence.
 
 <details>
-<summary>Valori dell’esempio</summary>
+<summary>Example settings</summary>
 
 ```json
 {
@@ -42,12 +42,12 @@ Combina il presente con fotogrammi precedenti, producendo scie. Memoria in frame
 
 ## 3. Feedback / tunnel
 
-Riutilizza ricorsivamente il risultato precedente con zoom e rotazione. Persistenza regola quanto rimane, Zoom per frame e Rotazione per frame creano tunnel o spirali. Gli effetti si accumulano nel tempo: valuta una clip, non un singolo frame.
+Feed the previous frame back into the next. Small changes in zoom or rotation accumulate into a tunnel.
 
-**Controlli disponibili:** Persistenza · Zoom per frame % · Rotazione per frame °.
+**Controls** Persistence · Zoom per frame % · Rotation per frame °.
 
 <details>
-<summary>Valori dell’esempio</summary>
+<summary>Example settings</summary>
 
 ```json
 {
@@ -61,12 +61,12 @@ Riutilizza ricorsivamente il risultato precedente con zoom e rotazione. Persiste
 
 ## 4. Motion extraction
 
-Confronta la luminanza con il fotogramma precedente e attenua le zone ferme. Soglia movimento esclude variazioni piccole, Amplificazione rende visibili quelle rimaste. Non segmenta semanticamente oggetti e non è un sistema di tracking.
+Compare adjacent frames to reveal motion. Raise the threshold to reject noise.
 
-**Controlli disponibili:** Soglia movimento · Amplificazione.
+**Controls** Motion threshold · Amplification.
 
 <details>
-<summary>Valori dell’esempio</summary>
+<summary>Example settings</summary>
 
 ```json
 {
@@ -77,14 +77,14 @@ Confronta la luminanza con il fotogramma precedente e attenua le zone ferme. Sog
 
 </details>
 
-## 5. Optical-flow melting · blocchi
+## 5. Optical-flow melting · blocks
 
-Stima spostamenti locali per blocchi e trascina il risultato precedente. Blocchi sul lato lungo controlla la suddivisione, Ricerca movimento la distanza esaminata e Persistenza l’accumulo. È una stima a blocchi, non optical flow denso o generazione di fotogrammi intermedi.
+Estimate movement in blocks and smear pixels along it. Tune block size and search distance on a short preview.
 
-**Controlli disponibili:** Blocchi sul lato lungo · Ricerca movimento px · Persistenza.
+**Controls** Blocks on long edge · Motion search px · Persistence.
 
 <details>
-<summary>Valori dell’esempio</summary>
+<summary>Example settings</summary>
 
 ```json
 {
@@ -96,4 +96,4 @@ Stima spostamenti locali per blocchi e trascina il risultato precedente. Blocchi
 
 </details>
 
-[↑ Catalogo effetti](effetti.md)
+[↑ Effect catalog](effetti.md)

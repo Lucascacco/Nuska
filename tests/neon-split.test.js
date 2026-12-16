@@ -17,7 +17,7 @@ test('directional contours assign colours to opposite polarities and rotate cohe
  assert.deepEqual(pixel(straight,60),[0,0,0,255]);
 });
 test('double contour offsets both colours separately, and halos spread past the core',()=>{
- const p={...neutral,mode:'Doppio contorno',separation:8};
+ const p={...neutral,mode:'Double outline',separation:8};
  const a=neonFrame(bars,w,h,p,100),b=neonFrame(bars,w,h,{...p,glow:100,radius:6},100);
  assert.ok(pixel(a,36)[0]>200&&pixel(a,36)[2]===0);
  assert.ok(pixel(a,33)[2]>200&&pixel(a,33)[0]===0);

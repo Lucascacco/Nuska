@@ -4,17 +4,17 @@ import {sampleChannel} from './sampling.js?v=4.1.1';
 import {hash,clamp} from './masks.js?v=4.1.1';
 const n=(label,value,min=0,max=100,step=1)=>({label,value,min,max,step});
 const c=(label,value,options)=>({label,value,options});
-const clock={speed:n('Velocità',25),seed:n('Seed',42,0,65535)};
+const clock={speed:n('Speed',25),seed:n('Seed',42,0,65535)};
 export const signalSpecs={
- jpegGlitch:{name:'JPEG glitch · byte corruption',group:'Digitale',async:true,description:'Corrompe i dati compressi di una copia JPEG; diverso dalla simulazione DCT.',params:{quality:n('Qualità codifica JPEG',70,5,95),damage:n('Byte alterati',12,1,80),seed:n('Seed',42,0,65535)}},
- composite:{name:'Segnale composito · NTSC / PAL',group:'Analogico',description:'Sbavatura cromatica, dot crawl e interferenza fra luminanza e colore.',params:{profile:c('Profilo segnale','Classico',['Classico','Ricezione morbida']),standard:c('Standard','NTSC',['NTSC','PAL']),bandwidth:n('Perdita banda colore',60),delay:n('Ritardo colore %',.6,-3,3,.1),crosstalk:n('Diafonia luma / croma',45),phase:n('Errore fase °',12,-90,90),ringing:n('Ringing dei contorni',25),...clock}},
- fmSignal:{name:'FM · sintetizzatore video',group:'Analogico',description:'La luminanza modula una portante: incisioni, bande e contorni elettronici.',params:{frequency:n('Cicli portante',80,2,240),drive:n('Deviazione FM',65),phase:n('Fase °',0,-180,180),axis:c('Scansione','X',['X','Y']),color:c('Colore','source',['source','mono']),...clock}},
- trackingRoll:{name:'Tracking / vertical hold',group:'Analogico',description:'Scorrimento verticale, strappo localizzato e jitter delle righe.',params:{position:n('Posizione strappo %',75),width:n('Altezza strappo %',12,1,80),tear:n('Spostamento strappo %',18,-50,50),roll:n('Scorrimento verticale %',8,-100,100),jitter:n('Instabilità righe',20),...clock}},
- filmTransport:{name:'Pellicola · polvere e trascinamento',group:'Analogico',description:'Gate weave, variazioni di esposizione, polvere e graffi indipendenti dalla grana.',params:{weave:n('Instabilità fotogramma',20),flicker:n('Sfarfallio esposizione',15),dust:n('Polvere',35),scratches:n('Graffi verticali',30),...clock}},
- filmColor:{name:'Pellicola · risposta colore',group:'Analogico',description:'Curva di densità, compressione luci e dominanti separate per ombre e luci.',params:{profile:c('Risposta','Negativo caldo',['Negativo caldo','Diapositiva','Sbiadita','Cross process','Istantanea']),contrast:n('Contrasto curva',40),fade:n('Nero sollevato',12),warmth:n('Calore luci',25,-100,100)}},
- barrelBlur:{name:'Lente · morbidezza periferica',group:'Luce',description:'Sfocatura radiale progressiva ai bordi, con centro ottico regolabile.',params:{radius:n('Sfocatura %',4,0,15,.1),clear:n('Centro nitido %',35,0,95),fringe:n('Dispersione cromatica',20),x:n('Centro X %',50),y:n('Centro Y %',50)}},
- edgeWarp:{name:'Edge Warp · deformazione contorni',group:'Distorsione',description:'Il gradiente di luminosità della sorgente sposta i pixel lungo i contorni.',params:{distance:n('Spostamento %',8,-30,30,.1),scale:n('Scala contorni %',1,.1,8,.1),direction:c('Direzione','Normale',['Normale','Tangente']),edge:c('Bordi','clamp',['clamp','mirror','repeat','transparent'])}},
- thermalPrint:{name:'Stampa termica / fax',group:'Stampa',description:'Profilo classico o testina a punti: soglia, diffusione del calore, usura e carta.',params:{profile:c('Profilo stampa','Classico',['Classico','Testina']),threshold:n('Soglia stampa',55),spread:n('Espansione inchiostro',45),wear:n('Usura testina',30),paper:n('Carta invecchiata',25),seed:n('Seed',42,0,65535)}}
+ jpegGlitch:{name:'JPEG glitch · byte corruption',group:'Digital',async:true,description:'Corrupt compressed JPEG data independently of the DCT simulation.',params:{quality:n('JPEG encoding quality',70,5,95),damage:n('Altered bytes',12,1,80),seed:n('Seed',42,0,65535)}},
+ composite:{name:'Composite signal · NTSC / PAL',group:'Analog',description:'Color bleed, dot crawl and interference between luminance and color.',params:{profile:c('Signal profile','Classic',['Classic','Soft reception']),standard:c('Standard','NTSC',['NTSC','PAL']),bandwidth:n('Color bandwidth loss',60),delay:n('Color delay %',.6,-3,3,.1),crosstalk:n('Luma/chroma crosstalk',45),phase:n('Phase error',12,-90,90),ringing:n('Edge ringing',25),...clock}},
+ fmSignal:{name:'FM · video synthesizer',group:'Analog',description:'The luminance modulates a carrier: engravings, bands and electronic contours.',params:{frequency:n('Carrier cycles',80,2,240),drive:n('FM Deviation',65),phase:n('Phase °',0,-180,180),axis:c('Scanning','X',['X','Y']),color:c('Color','source',['source','mono']),...clock}},
+ trackingRoll:{name:'Tracking / vertical hold',group:'Analog',description:'Vertical swivel, localized tear and jitter of rows.',params:{position:n('Tear position %',75),width:n('Tear height %',12,1,80),tear:n('Tear shift %',18,-50,50),roll:n('Vertical flow %',8,-100,100),jitter:n('Line jitter',20),...clock}},
+ filmTransport:{name:'Film · dust and transport',group:'Analog',description:'Gate weave, exposure variations, dust and scratches independent of the grain.',params:{weave:n('Frame instability',20),flicker:n('Exposure flicker',15),dust:n('Dust',35),scratches:n('Vertical scratches',30),...clock}},
+ filmColor:{name:'Film · color response',group:'Analog',description:'Density curve, light compression and dominant separated for shadows and lights.',params:{profile:c('Response','Hot Negative',['Hot Negative','Slide','Faded','Cross-process','Instant']),contrast:n('Contrast curve',40),fade:n('Lifted blacks',12),warmth:n('Highlight warmth',25,-100,100)}},
+ barrelBlur:{name:'Lens · peripheral softness',group:'Light',description:'Progressive radial embossing at the edges, with adjustable optical center.',params:{radius:n('Blur %',4,0,15,.1),clear:n('Sharp center %',35,0,95),fringe:n('Color dispersion',20),x:n('Center X %',50),y:n('Center Y %',50)}},
+ edgeWarp:{name:'Edge Warp · outline deformation',group:'Distortion',description:'The brightness gradient of the source moves the pixels along the contours.',params:{distance:n('Shift %',8,-30,30,.1),scale:n('Edge scale %',1,.1,8,.1),direction:c('Direction','Normal',['Normal','Tangent']),edge:c('Edges','clamp',['clamp','mirror','repeat','transparent'])}},
+ thermalPrint:{name:'Thermal printing / fax',group:'Print',description:'Classical profile or headboard at points: threshold, heat diffusion, wear and paper.',params:{profile:c('Print profile','Classic',['Classic','Print head']),threshold:n('Print threshold',55),spread:n('Ink expansion',45),wear:n('Head wear',30),paper:n('Aged paper',25),seed:n('Seed',42,0,65535)}}
 };
 const defaults=type=>Object.fromEntries(Object.entries(signalSpecs[type].params).map(([k,v])=>[k,v.value]));
 const luma=(s,i)=>(s[i]*.299+s[i+1]*.587+s[i+2]*.114)/255;
@@ -77,16 +77,16 @@ function thermalHead(src,out,w,h,p,a,seed){
 export function signalFrame(src,w,h,e){
  const p={...defaults(e.type),...e.params},out=src.slice(),a=e.amount/100;
  if(!a)return out;
- if(e.type==='jpegGlitch')throw Error('JPEG glitch richiede il renderer asincrono');
+ if(e.type==='jpegGlitch')throw Error('JPEG glitch requires the asynchronous maker');
  const time=e.renderTime??0,t=time*(p.speed??0)/25,tick=Math.floor(t*12),seed=(p.seed??42),long=Math.max(w,h);
- if(e.type==='thermalPrint'&&p.profile==='Testina')return thermalHead(src,out,w,h,p,a,seed);
+ if(e.type==='thermalPrint'&&p.profile==='Print head')return thermalHead(src,out,w,h,p,a,seed);
  const sample=(x,y,k,edge='clamp')=>sampleChannel(src,w,h,x,y,k,edge);
  const light=(x,y)=>(sample(x,y,0)*.299+sample(x,y,1)*.587+sample(x,y,2)*.114)/255;
  if(e.type==='composite'){
   // One scanline of YIQ plus prefix sums: bounded O(width * height), not a 2D blur.
   const Y=new Float32Array(w),I=new Float32Array(w),Q=new Float32Array(w),pi=new Float64Array(w+1),pq=new Float64Array(w+1),pa=new Float64Array(w+1);
   const radius=Math.round(w*.025*p.bandwidth/100*a),delay=w*p.delay/100*a,phase=p.phase*Math.PI/180*a;
-  const soft=p.profile==='Ricezione morbida';
+  const soft=p.profile==='Soft reception';
   const span=w*.027*p.bandwidth/100*a,taps=[1,3,6,9,10,9,6,3,1];
   const phaseShift=hash(0,0,seed);
 
@@ -166,15 +166,15 @@ export function signalFrame(src,w,h,e){
    const d=damage[y*w+x];for(let k=0;k<3;k++){let v=sample(x+wx,y+wy,k)*filmExposure;out[i+k]=d>=0?v*(1-d):v+(255-v)*(-d);}
    out[i+3]=sample(x+wx,y+wy,3);
   }else if(e.type==='filmColor'){
-   if(p.profile==='Istantanea'){instantPrint(src,out,i,p,a);continue;}
-   const l=luma(src,i),profile=p.profile,contrast=1+p.contrast/100*a*(profile==='Diapositiva'?1.8:.8);
+   if(p.profile==='Instant'){instantPrint(src,out,i,p,a);continue;}
+   const l=luma(src,i),profile=p.profile,contrast=1+p.contrast/100*a*(profile==='Slide'?1.8:.8);
    for(let k=0;k<3;k++){
     let v=src[i+k]/255;
     // Symmetric density curve (bounded, monotonic) with independent lift and tint.
     v=Math.pow(v,contrast)/(Math.pow(v,contrast)+Math.pow(1-v,contrast));
-    const lift=(p.fade/100+(profile==='Sbiadita'?.12:0))*a*.45;v=lift+v*(1-lift);
+    const lift=(p.fade/100+(profile==='Faded'?.12:0))*a*.45;v=lift+v*(1-lift);
     const warm=[1,.1,-1][k]*p.warmth/100*l*a*.12;
-    const tint=profile==='Cross process'?[-.07,.06,.10][k]*(1-l)*a:profile==='Negativo caldo'?[-.015,.005,.035][k]*(1-l)*a:0;
+    const tint=profile==='Cross-process'?[-.07,.06,.10][k]*(1-l)*a:profile==='Hot Negative'?[-.015,.005,.035][k]*(1-l)*a:0;
     out[i+k]=(v+warm+tint)*255;
    }
   }else if(e.type==='barrelBlur'){
@@ -188,7 +188,7 @@ export function signalFrame(src,w,h,e){
    for(let k=0;k<3;k++)out[i+k]=alpha?rgb[k]/alpha:0;out[i+3]=alpha/9;
   }else if(e.type==='edgeWarp'){
    const r=Math.max(.5,long*p.scale/100),gx=(light(x+r,y)-light(x-r,y))*.5,gy=(light(x,y+r)-light(x,y-r))*.5,s=long*p.distance/100*a;
-   const tx=p.direction==='Tangente'?-gy:gx,ty=p.direction==='Tangente'?gx:gy;
+   const tx=p.direction==='Tangent'?-gy:gx,ty=p.direction==='Tangent'?gx:gy;
    for(let k=0;k<4;k++)out[i+k]=sample(x+s*tx,y+s*ty,k,p.edge);
   }else if(e.type==='thermalPrint'){
    const l=luma(src,i),grain=hash(Math.floor(x/Math.max(1,long/1000)),Math.floor(y/Math.max(1,long/1000)),seed)-.5;

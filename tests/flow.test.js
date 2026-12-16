@@ -46,5 +46,5 @@ test('adjustment mask and opacity zero preserve input pixels',{skip:!native},asy
 test('temporal limits apply across the unified stack, including duplicated nodes',()=>{
  const s=migrateFlow(old());const temporal='slitscan';
  // Obtain a supported temporal type from the effect definitions.
- return import('../src/experimental.js?v=4.1.0').then(({studioSpecs})=>{const type=Object.keys(studioSpecs).find(k=>studioSpecs[k].temporal);s.nodes=Array.from({length:5},()=>({...nodeBase('effect'),effect:{type,amount:50,enabled:true}}));assert.throws(()=>validateSettings(s),/temporali/);s.nodes[0].enabled=false;assert.doesNotThrow(()=>validateSettings(s));});
+ return import('../src/experimental.js?v=4.1.0').then(({studioSpecs})=>{const type=Object.keys(studioSpecs).find(k=>studioSpecs[k].temporal);s.nodes=Array.from({length:5},()=>({...nodeBase('effect'),effect:{type,amount:50,enabled:true}}));assert.throws(()=>validateSettings(s),/temporal effects/);s.nodes[0].enabled=false;assert.doesNotThrow(()=>validateSettings(s));});
 });

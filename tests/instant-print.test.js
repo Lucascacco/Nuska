@@ -3,10 +3,10 @@ import assert from 'node:assert/strict';
 import {signalFrame} from '../src/signal-effects.js';
 const frame=(s,params,amount=100)=>signalFrame(s,s.length/4,1,{type:'filmColor',amount,params});
 const pixels=Uint8ClampedArray.from([0,0,0,255,36,36,36,128,134,106,82,255,208,38,28,255,255,255,255,255,13,31,66,0]);
-const p={profile:'Istantanea',contrast:30,fade:34,warmth:40};
+const p={profile:'Instant',contrast:30,fade:34,warmth:40};
 test('instant film is opt-in, deterministic, and leaves alpha unchanged',()=>{
  const o=frame(pixels,p);
- assert.deepEqual(frame(pixels,{}),frame(pixels,{profile:'Negativo caldo'}));
+ assert.deepEqual(frame(pixels,{}),frame(pixels,{profile:'Hot Negative'}));
  assert.notDeepEqual(o,frame(pixels,{}));
  assert.deepEqual(o,frame(pixels,p));
  assert.deepEqual(frame(pixels,p,0),pixels);

@@ -4,19 +4,19 @@ const n=(label,value,min=0,max=100,step=1)=>({label,value,min,max,step});
 const color=(label,value)=>({label,value,color:true});
 const rgb=hex=>[1,3,5].map(i=>parseInt(hex.slice(i,i+2),16));
 const clamp=(v,lo=0,hi=1)=>Math.max(lo,Math.min(hi,v));
-const plateViews=['Composita','Solo ombre','Solo toni caldi','Solo mezzitoni'];
+const plateViews=['Composite','Only shadows','Only warm tones','Midtones only'];
 export const risoSpecs={
  risoPlates:{
-  name:'Risograph · tre inchiostri',group:'Stampa',
-  description:'Stampa in tre passaggi: ombre, toni caldi e mezzitoni si sovrappongono sulla carta.',
+  name:'Risograph · three inks',group:'Print',
+  description:'Print in three steps: shadows, warm tones and halftones overlap on the paper.',
   params:{
-   paperColor:color('Colore carta','#f3ead4'),
-   plateView:{label:'Vista lastre',value:plateViews[0],options:plateViews},
-   shadowsColor:color('Inchiostro ombre','#253962'),shadows:n('Copertura ombre',94),
-   warmColor:color('Inchiostro toni caldi','#df543a'),warm:n('Copertura toni caldi',78),
-   midColor:color('Inchiostro mezzitoni','#deb050'),mid:n('Copertura mezzitoni',64),
-   texture:{label:'Trama inchiostro',value:'Regolare',options:['Regolare','Porosa']},grain:n('Grana inchiostro',62),screen:n('Passo retino %',.95,.3,2.4,.05),
-   registration:n('Fuori registro %',.38,0,2,.02),seed:n('Seed',42,0,65535)
+   paperColor:color('Paper color','#f3ead4'),
+   plateView:{label:'Plate view',value:plateViews[0],options:plateViews},
+   shadowsColor:color('Shadow ink','#253962'),shadows:n('Shadow coverage',94),
+   warmColor:color('Warm ink','#df543a'),warm:n('Warm tone coverage',78),
+   midColor:color('Midtone ink','#deb050'),mid:n('Midtone coverage',64),
+   texture:{label:'Ink texture',value:'Regular',options:['Regular','Porous']},grain:n('Ink grain',62),screen:n('Screen pitch %',.95,.3,2.4,.05),
+   registration:n('Misregistration %',.38,0,2,.02),seed:n('Seed',42,0,65535)
   }
  }
 };
@@ -64,7 +64,7 @@ export function printRisograph(src,w,h,e){
  const out=src.slice(),short=Math.min(w,h),paper=rgb(p.paperColor);
  const pitch=Math.max(2.4,short*p.screen/100),aa=clamp(1.05/pitch,.13,.46),grain=p.grain/100*a;
  const displacement=short*p.registration/100*a;
- const inkTransfer=p.texture==='Porosa'&&grain>0?porousTransfer:dotTransfer;
+ const inkTransfer=p.texture==='Porous'&&grain>0?porousTransfer:dotTransfer;
  // A solo proof shares the composite’s exact screen phase and displacement.
  const solo=plateViews.indexOf(p.plateView)-1;
  const networks=plates.map(({angle,shift,ink,amount},j)=>{

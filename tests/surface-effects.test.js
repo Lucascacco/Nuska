@@ -18,8 +18,8 @@ test('paper and scan seed change geometry; amount zero is exact even with transp
 });
 test('scan line slip is opt-in, deterministic, and leaves distant image areas intact',()=>{
  const e={type:'scanSmear',amount:100,params:{position:50,width:24,seed:42}};
- const classic=surfaceFrame(src,w,h,e),slip=params=>surfaceFrame(src,w,h,{...e,params:{...e.params,profile:'A scatti',...params}});
- assert.deepEqual(classic,surfaceFrame(src,w,h,{...e,params:{...e.params,profile:'Morbido'}}));
+ const classic=surfaceFrame(src,w,h,e),slip=params=>surfaceFrame(src,w,h,{...e,params:{...e.params,profile:'Stepped',...params}});
+ assert.deepEqual(classic,surfaceFrame(src,w,h,{...e,params:{...e.params,profile:'Soft'}}));
  assert.deepEqual(slip(),slip());
  assert.notDeepEqual(slip(),classic);
  assert.notDeepEqual(slip(),slip({seed:43}));
@@ -43,10 +43,10 @@ test('fine paper is deterministic, can preserve exact alpha and is opt-in',()=>{
  const e={type:'paperSurface',amount:100,params:{warp:0,grain:78,seed:42}};
  const a=src.slice();for(let i=3;i<a.length;i+=4)a[i]=(i*7)%256;
  const render=params=>surfaceFrame(a,w,h,{...e,params:{...e.params,...params}});
- assert.deepEqual(render({profile:'Ondulata'}),render({}));
- const fine=render({profile:'Carta fine'});
- assert.deepEqual(fine,render({profile:'Carta fine'}));assert.notDeepEqual(fine,render({profile:'Carta fine',seed:43}));
- assert.notDeepEqual(fine,render({}));assert.deepEqual(surfaceFrame(a,w,h,{...e,amount:0,params:{profile:'Carta fine'}}),a);
+ assert.deepEqual(render({profile:'Undulating'}),render({}));
+ const fine=render({profile:'Fine paper'});
+ assert.deepEqual(fine,render({profile:'Fine paper'}));assert.notDeepEqual(fine,render({profile:'Fine paper',seed:43}));
+ assert.notDeepEqual(fine,render({}));assert.deepEqual(surfaceFrame(a,w,h,{...e,amount:0,params:{profile:'Fine paper'}}),a);
  for(let i=3;i<a.length;i+=4)assert.equal(fine[i],a[i]);
 });
 
@@ -56,7 +56,7 @@ test('toner colors default to the original recipe and accept editable validated 
  assert.deepEqual(explicit,base);
  assert.notDeepEqual(applyEffects(src,w,h,[base]),applyEffects(src,w,h,[custom]));
  assert.deepEqual(make(JSON.parse(JSON.stringify(custom.params))),custom);
- assert.throws(()=>make({inkColor:'red'}),/Colore non valido/);
+ assert.throws(()=>make({inkColor:'red'}),/Invalid color/);
 });
 
 test('vellum retains the original alpha and separates color, contact and diffusion',()=>{

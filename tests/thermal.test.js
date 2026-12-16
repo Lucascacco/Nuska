@@ -7,12 +7,12 @@ for(let y=0;y<h;y++)for(let x=0;x<w;x++){
  src.set([v,v*.94,v*.86,x<4?0:x<9?110:255],i);
 }
 const render=(params={},amount=100,source=src)=>signalFrame(source,w,h,{type:'thermalPrint',amount,params});
-test('thermal legacy default matches explicit Classico',()=>{
- assert.deepEqual(render(),render({profile:'Classico'}));
- assert.notDeepEqual(render({profile:'Testina'}),render());
+test('thermal legacy default matches explicit Classic',()=>{
+ assert.deepEqual(render(),render({profile:'Classic'}));
+ assert.notDeepEqual(render({profile:'Print head'}),render());
 });
 test('thermal head is deterministic, amount zero is identity and partial alpha is copied exactly',()=>{
- const p={profile:'Testina',seed:42},out=render(p);
+ const p={profile:'Print head',seed:42},out=render(p);
  assert.deepEqual(out,render(p)); assert.deepEqual(render(p,0),src);
  assert.notDeepEqual(out,render({...p,seed:87}));
  assert.deepEqual(out.filter((_,i)=>i%4===3),src.filter((_,i)=>i%4===3));
@@ -21,7 +21,7 @@ test('thermal head is deterministic, amount zero is identity and partial alpha i
  for(let i=0;i<out.length;i+=4)if(src[i+3])assert.deepEqual(out.subarray(i,i+4),remapped.subarray(i,i+4));
 });
 test('thermal heat spread and wear materially change the marks',()=>{
- const p={profile:'Testina',wear:35};
+ const p={profile:'Print head',wear:35};
  assert.notDeepEqual(render({...p,spread:0}),render({...p,spread:100}));
  assert.notDeepEqual(render({...p,wear:0}),render({...p,wear:100}));
 });

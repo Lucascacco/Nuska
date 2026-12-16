@@ -11,12 +11,12 @@ import {effectCatalog} from './materials.js?v=4.1.1';
 function overlays(ctx,items,w,h){for(const o of items){if(!o.enabled)continue;ctx.save();ctx.globalAlpha=o.opacity/100;ctx.translate(o.x/100*w,o.y/100*h);ctx.rotate(o.rotation*Math.PI/180);ctx.fillStyle=ctx.strokeStyle=o.color;const size=o.size/100*Math.min(w,h);if(o.kind==='text'){ctx.font=`700 ${size}px Arial, sans-serif`;ctx.textBaseline='middle';ctx.fillText(o.text,0,0,w*2);}if(o.kind==='circle'){ctx.beginPath();ctx.arc(0,0,size/2,0,Math.PI*2);ctx.fill();}if(o.kind==='rectangle')ctx.fillRect(-size/2,-size/4,size,size/2);if(o.kind==='line'){ctx.lineWidth=Math.max(1,size/30);ctx.beginPath();ctx.moveTo(-size/2,0);ctx.lineTo(size/2,0);ctx.stroke();}ctx.restore();}}
 export async function renderPipeline(m,videoState=null){
  const s=validateSettings(m.settings),[w,h]=m.size,warnings=[];
- if(!Number.isInteger(w)||!Number.isInteger(h)||w<1||h<1||w*h>24000000||w>16384||h>16384)throw Error('Dimensioni render non valide');
- if(!Number.isFinite(m.ratio)||m.ratio<=0)throw Error('Scala render non valida');
+ if(!Number.isInteger(w)||!Number.isInteger(h)||w<1||h<1||w*h>24000000||w>16384||h>16384)throw Error('Size render invalid');
+ if(!Number.isFinite(m.ratio)||m.ratio<=0)throw Error('Invalid render scale');
  const maps=new Map(m.maskMaps||[]);
- const runStage=async(data,effects)=>{let out=data;for(const e of effects){try{if(!e.enabled)continue;if(studioSpecs[e.type]?.temporal&&!videoState){warnings.push(studioSpecs[e.type].name+': visibile nell’anteprima video e nell’export, non sul frame singolo');continue;}const key=s.effects.indexOf(e);if(videoState&&!videoState.has(key))videoState.set(key,{});out=await applyEffectsAsync(out,w,h,[e],s.seed,m.ratio,{warnings,mask:maps.get(e.maskRef),temporal:videoState?.get(key),time:m.time});}catch(error){warnings.push((effectCatalog[e.type]?.name||e.type)+': effetto saltato ('+error.message+')');}}return out;};
+ const runStage=async(data,effects)=>{let out=data;for(const e of effects){try{if(!e.enabled)continue;if(studioSpecs[e.type]?.temporal&&!videoState){warnings.push(studioSpecs[e.type].name+': visible in the video preview and in the export, not on the single frame');continue;}const key=s.effects.indexOf(e);if(videoState&&!videoState.has(key))videoState.set(key,{});out=await applyEffectsAsync(out,w,h,[e],s.seed,m.ratio,{warnings,mask:maps.get(e.maskRef),temporal:videoState?.get(key),time:m.time});}catch(error){warnings.push((effectCatalog[e.type]?.name||e.type)+': effect skipped ('+error.message+')');}}return out;};
  const full=new OffscreenCanvas(w,h),ctx=full.getContext('2d',{willReadFrequently:true});ctx.drawImage(m.bitmap,0,0,w,h);m.bitmap.close();overlays(ctx,s.overlays,w,h);
- const sourceData=ctx.getImageData(0,0,w,h).data;const used=new Set([s.retinoMaskRef,...s.effects.filter(e=>e.enabled).map(e=>e.maskRef)]);for(const mask of s.masks)if(used.has(mask.id)){try{maps.set(mask.id,buildMask(mask,sourceData,w,h));}catch(error){warnings.push(mask.name+': '+error.message+'; effetto mascherato escluso');maps.set(mask.id,{width:1,height:1,data:[0]});}}
+ const sourceData=ctx.getImageData(0,0,w,h).data;const used=new Set([s.retinoMaskRef,...s.effects.filter(e=>e.enabled).map(e=>e.maskRef)]);for(const mask of s.masks)if(used.has(mask.id)){try{maps.set(mask.id,buildMask(mask,sourceData,w,h));}catch(error){warnings.push(mask.name+': '+error.message+'. Masked effect skipped');maps.set(mask.id,{width:1,height:1,data:[0]});}}
  if(s.nodes){
   // All masks use the same source coordinates, independent of node order.
   for(const mask of s.masks)if(!maps.has(mask.id))maps.set(mask.id,buildMask(mask,sourceData,w,h));
@@ -57,7 +57,7 @@ export async function renderPipeline(m,videoState=null){
       const rendered=await renderPipeline({...m,bitmap:copy,settings:{...n.settings,effects:[],overlays:[],masks:[],retinoMaskRef:null}},null);
       result=rendered.canvas.getContext('2d').getImageData(0,0,w,h).data;ascii=rendered.ascii;warnings.push(...rendered.warnings);
      }else{
-      const e=n.effect;if(studioSpecs[e.type]?.temporal&&!videoState)warnings.push(effectCatalog[e.type].name+': richiede anteprima video');
+      const e=n.effect;if(studioSpecs[e.type]?.temporal&&!videoState)warnings.push(effectCatalog[e.type].name+': requires video preview');
       else{if(videoState&&!videoState.has(n.id))videoState.set(n.id,{});result=await applyEffectsAsync(base,w,h,[{...e,enabled:true}],s.seed,m.ratio,{warnings,mask:maps.get(e.maskRef),temporal:videoState?.get(n.id),time:m.time});ascii=null;}
      }
      const maskValue=await take(p.mask),mask=p.mask?(maskValue.mask||imageMask(maskValue.data,w,h)):null;
@@ -78,7 +78,7 @@ export async function renderPipeline(m,videoState=null){
     result=rendered.canvas.getContext('2d').getImageData(0,0,w,h).data;asciiResult=rendered.ascii;warnings.push(...rendered.warnings);
    }else if(n.kind==='adjustment')result=adjustmentFrame(base,n.type,n.params);
    else{
-    const e=n.effect;if(studioSpecs[e.type]?.temporal&&!videoState){warnings.push(effectCatalog[e.type].name+': richiede anteprima video');continue;}
+    const e=n.effect;if(studioSpecs[e.type]?.temporal&&!videoState){warnings.push(effectCatalog[e.type].name+': requires video preview');continue;}
     if(videoState&&!videoState.has(n.id))videoState.set(n.id,{});
     result=await applyEffectsAsync(base,w,h,[{...e,enabled:true}],s.seed,m.ratio,{warnings,mask:maps.get(e.maskRef),temporal:videoState?.get(n.id),time:m.time});
    }

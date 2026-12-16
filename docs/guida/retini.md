@@ -1,203 +1,154 @@
-# Retini e ASCII
+# Patterns and ASCII
 
-[← Indice](README.md) · [Tavole comparative](retini-tavole.md) · [Catalogo effetti](effetti.md)
+[Guide](README.md) · [Comparison sheets](retini-tavole.md) · [Effect catalog](effetti.md)
 
-Il retino rappresenta i toni con una distribuzione di punti o segni. Puoi aggiungerne più di uno, ma una seconda quantizzazione può eliminare dettagli creati dalla prima.
+## Common controls
 
-## Controlli comuni
+**Dot size** controls the sampling grid. A larger value creates fewer, larger marks. **Scale** changes sampling relative to the source. Contrast and brightness determine which tones become ink. For geometric screens, adjust cell pitch, angle and spacing. Stacking a second screen can erase detail from the first.
 
-| Controllo | Effetto pratico |
-| --- | --- |
-| Dimensione punto | Dimensione della griglia di campionamento: aumentando il valore diminuisce il dettaglio. |
-| Scala | Modifica il campionamento rispetto alla dimensione punto. A parità di punto, una scala maggiore produce una griglia più fine. |
-| Intensità retino | Modula il contributo della trama/soglia o della diffusione d’errore. A zero non equivale sempre all’immagine originale: può restare la quantizzazione dei colori. |
-| Passo cella | Periodo del pattern geometrico, distinto dalla dimensione del campionamento. |
-| Copertura | Peso/occupazione dei segni nella cella. |
-| Spaziatura | Modifica il periodo del pattern. |
-| Angolo | Ruota le coordinate della trama nei retini geometrici. |
-| Palette | Sceglie la quantizzazione del colore; CMYK e ASCII hanno un comportamento proprio. |
-
-Parti da un punto piccolo, scegli il tipo di trama e solo dopo aumenta la dimensione. Per alterare i toni prima del retino usa una Regolazione a monte. Per vedere meno retino mescolandolo con la foto usa l’opacità del blocco.
-
-## Tutte le modalita
+## All 27 modes
 
 <a id="ascii"></a>
+### ASCII / symbols
 
-### ASCII / simboli
-
-Campiona l’immagine in celle e sceglie un carattere, una forma o un timbro secondo la luminosità. Non è un riconoscimento del testo nella foto. Per controlli e procedura vedi la sezione ASCII più sotto.
+Map brightness to ordered characters, shapes or image stamps.
 
 <a id="none"></a>
+### Continuous tone
 
-### Immagine continua
-
-Mantiene l’immagine continua: non applica una trama. Utile per lavorare soltanto con regolazioni ed effetti. Le eventuali regolazioni storiche del retino possono comunque modificare il tono.
+Keep continuous color for effects without a screen.
 
 <a id="bayer"></a>
-
 ### Bayer 8×8
 
-Matrice ordinata 8×8: una trama regolare e riconoscibile, adatta a grafica digitale e mezzi toni controllati.
+Use a regular 8×8 dispersed matrix for an even geometric texture.
 
 <a id="floyd"></a>
-
 ### Floyd–Steinberg
 
-Diffonde l’errore di quantizzazione ai pixel vicini con Floyd–Steinberg. Produce dettagli fini e una trama meno periodica di Bayer; utile sulle fotografie.
+Diffuse quantization error to nearby pixels for smooth photographic tones.
 
 <a id="atkinson"></a>
-
 ### Atkinson
 
-Diffonde una parte dell’errore su un piccolo intorno. Può produrre immagini più contrastate e zone chiare più aperte; controlla che non si perdano dettagli deboli.
+Distribute part of the error to six neighbors for brighter highlights and stronger contrast.
 
 <a id="ordered"></a>
-
 ### Ordered Dither
 
-Retino ordinato a punti raggruppati, basato su una matrice 4×4. Più vicino a piccoli nuclei di inchiostro che alla dispersione di errore.
+Use a clustered 4×4 matrix for compact marks.
 
 <a id="random"></a>
-
 ### Random
 
-Usa una soglia casuale deterministica. Seed cambia la disposizione dei punti a parametri invariati. Utile per una trama irregolare; non è la sorgente Rumore.
+Scatter dots using a stable seed for repeatable noise.
 
 <a id="halftone"></a>
-
 ### Halftone
 
-Modula celle circolari per simulare punti di stampa. Passo cella, angolo e copertura definiscono la trama; una cella grande mette in evidenza la struttura.
+Vary dot area with tone. Rotate the screen to change the pattern direction.
 
 <a id="lines"></a>
+### Lines
 
-### Linee
-
-Traduce i toni in un pattern di linee parallele. Angolo cambia la direzione, Passo cella la distanza e Copertura il peso del segno.
+Change the width of parallel strokes with brightness.
 
 <a id="crosshatch"></a>
+### Crosshatch
 
-### Tratteggio
-
-Combina due direzioni di tratteggio. Utile per superfici disegnate e ombre incrociate; regola la scala per non chiudere i mezzitoni.
+Combine horizontal and vertical strokes for a pen texture.
 
 <a id="diamond"></a>
+### Diamonds
 
-### Rombi
-
-Usa celle a rombo. Mostra un carattere geometrico forte e funziona bene con palette ridotte e campiture semplici.
+Use diamond cells. Change their angle and spacing to control the lattice.
 
 <a id="rings"></a>
+### Rings
 
-### Anelli
-
-Distribuisce i toni su anelli concentrici. Passo cella controlla il ritmo radiale; verifica la composizione oltre al dettaglio.
+Build concentric bands with width controlled by tone.
 
 <a id="wave"></a>
+### Waves
 
-### Onde
-
-Usa linee ondulate. Oltre ai controlli geometrici, Ampiezza onda determina quanto la linea si discosta dall’andamento regolare.
+Modulate wavy strokes using angle, pitch and amplitude.
 
 <a id="shapes"></a>
+### Shapes by brightness
 
-### Forme per luminosità
-
-Divide la luminosità in quattro fasce e assegna una forma a ciascuna. Scegli cerchio, rombo, croce, quadrato o linea per costruire una texture che cambi segno fra ombre e luci.
+Assign a different shape to each of four brightness ranges.
 
 <a id="jarvis"></a>
-
 ### Jarvis
 
-Diffusione Jarvis su un intorno più ampio del Floyd–Steinberg. Distribuisce l’errore su più righe, utile per sfumature con una trama diffusa.
+Spread error across twelve neighbors in three rows for smooth transitions.
 
 <a id="stucki"></a>
-
 ### Stucki
 
-Diffusione su un intorno ampio con pesi diversi da Jarvis. Confrontali sulla stessa foto: i dettagli e la grana dei mezzitoni cambiano.
+Use a wide diffusion kernel with Stucki weights for fine detail.
 
 <a id="burkes"></a>
-
 ### Burkes
 
-Diffusione compatta su due righe. Alternativa al Floyd con una diversa distribuzione del dettaglio.
+Diffuse across two rows for a more compact texture.
 
 <a id="sierra"></a>
-
 ### Sierra
 
-Diffusione Sierra su più righe, utile per un retino fotografico distribuito. Valuta i dettagli scuri senza basarti solo sul nome dell’algoritmo.
+Distribute error over three rows with Sierra weights.
 
 <a id="sierra-lite"></a>
-
 ### Sierra Lite
 
-Variante Sierra semplificata con pochi vicini. Produce una trama differente con un calcolo più essenziale.
+Use three neighbors for a lighter diffusion pattern.
 
 <a id="bayer2"></a>
-
 ### Bayer 2×2
 
-Matrice ordinata 2×2: ripetizione molto breve e pochi passaggi spaziali. Produce un aspetto più essenziale e rigido.
+Choose four matrix positions for a coarse repeating texture.
 
 <a id="bayer4"></a>
-
 ### Bayer 4×4
 
-Matrice ordinata 4×4: compromesso fra la trama compatta 2×2 e il maggior dettaglio della 8×8.
+Use a medium-sized matrix for a visible but compact grid.
 
 <a id="bayer16"></a>
-
 ### Bayer 16×16
 
-Matrice ordinata 16×16: pattern più ampio e più passaggi nella distribuzione dei punti. Provalo su sfumature lunghe.
+Use a larger matrix for finer tonal increments and a longer repeat.
 
 <a id="threshold"></a>
+### Hard threshold
 
-### Soglia netta
-
-Quantizza senza aggiungere una trama di soglie. Con due colori produce una separazione netta fra toni; con una palette sceglie il colore più vicino. Per spostare la separazione, modifica luminosità/contrasto prima del retino.
+Split the image at a brightness cutoff without diffusion.
 
 <a id="hex"></a>
+### Hexagonal cells
 
-### Celle esagonali
-
-Celle esagonali sfalsate per una trama a nido d’ape. Regola passo, angolo e copertura; è un’interpretazione geometrica autonoma.
+Arrange cells on a hexagonal grid.
 
 <a id="modulationX"></a>
+### Modulation X
 
-### Modulazione X
-
-Modulazione periodica che produce bande orizzontali a rotazione zero. Angolo ruota la trama; scorrimento Y ne cambia la fase nel tempo.
+Modulate the pattern along the horizontal axis.
 
 <a id="modulationY"></a>
+### Modulation Y
 
-### Modulazione Y
-
-Variante con bande verticali a rotazione zero. Per animarne la fase usa scorrimento X; confrontala con X sulla stessa sorgente.
+Modulate the pattern along the vertical axis.
 
 <a id="cmyk"></a>
+### CMYK screen
 
-### Retino CMYK
+Simulate four ink screens. Set paper and ink colors and inspect registration at 100%. This creates a composite image rather than press separations.
 
-Scompone visivamente il colore in punti di ciano, magenta, giallo e nero con angoli distinti. Ignora la palette RGB; angolo globale, passo e copertura modificano la stampa simulata. L’output resta RGB, senza separazioni tipografiche.
+## Build an ASCII or stamp set
 
-## ASCII, forme e timbri
+1. Choose ASCII and set columns and cell aspect ratio. Fewer columns create larger characters.
+2. Select a character set or arrange up to 64 characters, shapes or stamps from light to dark. Each JPG, PNG or WebP stamp must fit within 2 MB and 16 MP. The stamp library has a 16 MB limit.
+3. Choose source colors, a custom monochrome color or original stamp colors. Set the background or use transparency. Invert the tonal map if the order looks reversed.
+4. Adjust mark size, spacing and rotation. Leave scatter and orientation variation at zero for a uniform grid.
+5. Reveal the continuous image from the highlights first. To animate this transition set a reveal speed and [animate the still](video-batch.md#animare-unimmagine-ferma).
 
-1. Aggiungi **ASCII / simboli** e selezionalo.
-2. Scegli un preset: Classico, Blocchi, Binario, Geometrie Unicode o Simboli araldici. Oppure scrivi la tua sequenza nel Charset rapido e premi **Usa caratteri**.
-3. Imposta **Colonne**: poche colonne producono caratteri grandi e una rappresentazione più astratta; molte colonne mantengono più dettaglio.
-4. Regola rapporto altezza/larghezza della cella, dimensione del segno e spaziatura.
-5. Scegli il colore: dalla sorgente, monocromia personalizzata oppure colori originali dei timbri. Imposta fondo o trasparenza.
-6. Verifica **Inverti mappa tonale** e, se utile, **Ordina automaticamente per copertura**: determinano come i segni vengono associati ai toni.
-
-La sequenza è una rampa di segni: uno spazio è quasi vuoto, un blocco pieno ha grande copertura. Non tutti i caratteri hanno la stessa densità nei diversi font; controlla sempre la preview.
-
-**Usa forme** sostituisce la rampa con sagome. Nei singoli elementi puoi scegliere cerchio, quadrato, rombo, croce, linea, triangolo, anello e stella. **＋ Timbri** importa PNG/WebP/JPG; un PNG trasparente conserva meglio la sagoma. Ogni timbro è normalizzato entro 256 px, massimo 2 MB per file e 16 MB complessivi; la rampa contiene fino a 64 elementi.
-
-**Dispersione celle** sposta irregolarmente i centri; **Variazione orientamento** cambia l’angolo per cella, mantenendo un risultato deterministico. Per un mosaico uniforme lascia entrambi a zero.
-
-**Rivela immagine dalle luci** mostra porzioni dell’immagine continua cominciando dalle zone luminose. Per animare questa rivelazione usa la velocità reveal nel pannello Animazione retino / ASCII e attiva [Anima immagine](video-batch.md#animare-unimmagine-ferma). È una transizione fra segno e immagine, non riconoscimento del soggetto.
-
-Per esportare i caratteri usa TXT della preview; con forme o timbri usa PNG/SVG. I font generici dipendono dal sistema operativo: un progetto può avere piccole differenze tipografiche su un altro computer.
+Export a text preview for characters. Use PNG or SVG for shapes and stamps. Generic fonts can vary across operating systems.

@@ -1,70 +1,52 @@
-# Problemi frequenti e glossario
+# Troubleshooting and glossary
 
-[← Indice](README.md)
+[Guide](README.md) · [Report an issue](https://github.com/Lucascacco/Nuska/issues)
 
-## Non parte o resta vuoto
+## The editor is blank
 
-Avvia il server, non il file HTML direttamente. Se la porta 8080 è occupata, chiudi il server della vecchia versione. Estrai tutti i file dello ZIP: spostare solo `index.html` non basta. Dopo un aggiornamento ricarica la pagina; se il browser conserva una vecchia versione, prova un ricaricamento forzato.
+Start the local server from the folder containing index.html. Open [localhost:8080](http://localhost:8080) and reload. Check that the entire ZIP was extracted. Stop any previous server using the same port.
 
-## Il nuovo blocco non cambia il risultato
+## A block appears to do nothing
 
-Controlla che sia attivo, che il gruppo contenitore sia attivo e che opacità o maschere non lo escludano. Dentro un livello gli effetti modificano solo la sorgente di quel livello. Una regolazione ai valori neutri non cambia l’immagine.
+Check that it is enabled, has nonzero intensity and opacity, and receives an image. Temporarily remove its mask. An opaque layer farther down the stack can hide earlier changes. Open the group to check the order of its blocks.
 
-## Un livello copre tutta l’immagine
+## A layer covers everything
 
-Una sorgente opaca sovrapposta può coprire lo sfondo. Riduci opacità, scegli una fusione adatta, usa trasparenza o una maschera. I livelli più in basso nello Stack vengono composti dopo quelli precedenti.
+Check the source background and alpha. Lower layer opacity or use a mask. Place effects inside the layer if they should affect only that source.
 
-## Il retino cambia aspetto quando faccio zoom
+## Dots change at different zoom levels
 
-Il ridimensionamento a schermo ricampiona punti e linee: una trama può apparire più densa o generare moiré. Valuta al 100% e confronta un PNG finale al 100%. Evita screenshot della preview come sostituto dell’export.
+Fit view resamples the canvas. Check the final pixels at 100% and compare with a preview PNG. Export scale can change the sampling grid.
 
-## L’effetto temporale sembra non funzionare
+## Motion is missing
 
-Usa Anteprima 3 secondi o export video. Il primo frame non ha ancora una storia; un soggetto fermo non mostra scie di movimento. Le miniature locali e il cursore di un frame singolo non simulano l’intera sequenza.
+Use a video preview for effects that rely on previous frames. A still needs a moving parameter, such as scrolling or ASCII reveal. Confirm that the preview interval contains movement.
 
-## L’animazione della foto è immobile
+## Undo changes the text instead of the project
 
-Attiva una variazione temporale: oscillazione dell’intensità, scorrimento del retino geometrico, reveal ASCII, velocità analogica o grana per fotogramma. Il semplice comando Anima immagine non inventa movimento nella foto.
+Leave the input field, then press Ctrl+Z or Cmd+Z. See [keyboard shortcuts](salvataggio.md).
 
-## Ctrl+Z non annulla l’effetto
+## Rendering is slow or an effect was skipped
 
-Se stai scrivendo in un campo di testo o numerico, la scorciatoia appartiene al campo. Clicca fuori oppure usa Annulla nell’interfaccia. Dopo uno slider Ctrl+Z annulla il progetto. La cronologia è limitata e non viene ripristinata riaprendo un file.
+Reduce preview size and disable expensive blocks one at a time. Check the status message for a missing asset, unsupported codec or memory limit. Retry with a smaller image or shorter clip. Save a project before reloading.
 
-## Il render è lento
+## The SVG is too complex
 
-Riduci la risoluzione sorgente o la scala export, poi prova a disattivare i blocchi più costosi. Reaction diffusion, molte istanze, grandi mappe e memoria temporale richiedono più lavoro. Per il video testa prima 640 px e pochi secondi. Più effetti non garantiscono un risultato migliore: parti da una catena breve e aggiungi un blocco alla volta.
+Noise and many colors create short pixel runs. Reduce the size or number of colors, or use PNG for a lossless raster export.
 
-## SVG troppo complesso
+## Video or direct folder access is unavailable
 
-L’SVG è composto da segmenti di pixel, non da curve semplificate. Rumore e fotografie multicolore generano molti segmenti. Riduci dimensioni/colori, scegli solo nero o esporta PNG. Il limite è 150.000 segmenti.
+Use an up-to-date Chrome or Edge on localhost or HTTPS. Try the demo clip to separate codec problems from source-file problems. Disable audio if the encoder is unavailable. For batches, select several files and choose ZIP when folder access is unavailable.
 
-## Video o cartella non supportati
+## Reporting a problem
 
-Per WebCodecs e scelta della cartella usa Chrome/Edge recente su localhost/HTTPS. Se un video non viene decodificato, prova un file con un codec supportato dal browser. Se fallisce l’audio, disattiva Mantieni audio. Per il batch, ZIP è l’alternativa alla cartella diretta.
+Include your operating system, browser version, steps, expected result and actual result. Reproduce with the built-in demo when possible. Check diagnostics and attachments for personal information before sharing.
 
-## Un effetto viene saltato
+## Glossary
 
-Leggi il messaggio di stato: una mappa mancante, parametri non validi o un effetto temporale su frame singolo possono impedire quel trattamento. LUT senza file non modifica l’immagine; Fresnel in modalità maschera richiede una mappa. Correggi la causa prima di esportare, non limitarti a ignorare l’avviso.
-
-## Come segnalare un problema
-
-Indica versione/commit, browser, gruppo/livello interessato e passaggi per riprodurlo. Se puoi, crea un progetto minimo con una sorgente non riservata. In **··· → Diagnostica** scarichi versione, browser, dimensioni, struttura dei blocchi e ultimo errore. Il riepilogo dello Stack esclude immagini, testo dei livelli e LUT. Prima di condividerlo controlla comunque il messaggio di errore, che può contenere dettagli locali.
-
-## Glossario
-
-| Termine | Significato |
-| --- | --- |
-| Retino / dithering | Approssimazione dei toni tramite distribuzione di punti o segni. |
-| Quantizzazione | Riduzione dei colori o dei livelli disponibili. |
-| Diffusione d’errore | Trasferimento ai pixel vicini della differenza dovuta alla quantizzazione. |
-| Luminanza | Misura della luminosità ricavata dai canali RGB. |
-| Alpha | Trasparenza: zero è trasparente, massimo è opaco. |
-| Seed | Numero che rende ripetibile un campione pseudo-casuale. |
-| Maschera | Controllo spaziale di dove un’operazione si applica. |
-| Fusione | Regola matematica per combinare due risultati. |
-| Gruppo / livello | Sequenza applicata all’ingresso / contenuto elaborato su trasparenza e poi sovrapposto. |
-| Output | Risultato finale del percorso, usato per l’esportazione. |
-| LUT | Tabella che rimappa i colori. |
-| Frame / fps | Fotogramma / numero di fotogrammi al secondo. |
-| Temporalità | Dipendenza da istanti o fotogrammi precedenti. |
-| Moiré | Pattern apparente creato dall’interferenza fra trama e campionamento. |
+- **Block** — one operation in the stack.
+- **Screen** — an arrangement of marks that represents tone.
+- **Seed** — a starting value for repeatable random variation.
+- **Mask** — a map controlling where an operation applies.
+- **Variant** — a named snapshot of project settings.
+- **LUT** — a lookup table that maps input colors to output colors.

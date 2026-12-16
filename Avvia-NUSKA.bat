@@ -1,10 +1,10 @@
 @echo off
 setlocal
 cd /d "%~dp0"
-title NUSKA - Server locale
+title NUSKA - Local server
 
 if not exist "index.html" (
-    echo Metti questo file nella cartella nuska, accanto a index.html.
+    echo Place this file in the NUSKA folder next to index.html.
     pause
     exit /b 1
 )
@@ -24,8 +24,8 @@ if not errorlevel 1 (
     python3 -c "import http.server" >nul 2>nul
     if not errorlevel 1 goto launch_python3
 )
-echo Python 3 non trovato. Installalo da https://www.python.org/downloads/
-echo Durante l'installazione seleziona "Add python.exe to PATH".
+echo Python 3 not found. Download it from https://www.python.org/downloads/
+echo Select "Add python.exe to PATH" during setup.
 pause
 exit /b 1
 
@@ -41,20 +41,20 @@ set "DITHER_PY=python3"
 :serve
 %DITHER_PY% -c "import socket; s=socket.socket(); s.bind(('127.0.0.1',8080)); s.close()" >nul 2>nul
 if errorlevel 1 (
-    echo La porta 8080 e' gia' occupata.
-    echo Chiudi il server precedente e riprova.
+    echo Port 8080 is already in use.
+    echo Close the previous server and try again.
     pause
     exit /b 1
 )
 echo NUSKA: http://localhost:8080
-echo Lascia aperta questa finestra mentre usi l'app.
-echo Per fermare il server premi Ctrl+C oppure chiudi questa finestra.
+echo Keep this window open while you use NUSKA.
+echo Press Ctrl+C or close this window to stop the server.
 echo.
 start "" /b powershell.exe -NoProfile -Command "Start-Sleep -Seconds 2; Start-Process 'http://localhost:8080'"
 %DITHER_PY% -m http.server 8080 --bind 127.0.0.1
 if errorlevel 1 (
     echo.
-    echo Il server non e' stato avviato correttamente.
+    echo The server failed to start.
     pause
 )
 endlocal

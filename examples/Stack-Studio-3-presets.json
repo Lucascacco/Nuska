@@ -2,7 +2,7 @@
   "version": 3,
   "presets": [
     {
-      "name": "01 · Contrasto → Atkinson → Grana",
+      "name": "01 · Contrast → Atkinson → Grain",
       "settings": {
         "algorithm": "bayer",
         "dot": 3,
@@ -213,7 +213,7 @@
       }
     },
     {
-      "name": "02 · Saturazione → Curve",
+      "name": "02 · Saturation → Curves",
       "settings": {
         "algorithm": "bayer",
         "dot": 3,
@@ -332,7 +332,7 @@
       }
     },
     {
-      "name": "03 · Halftone → Scie video",
+      "name": "03 · Halftone → Video trails",
       "settings": {
         "algorithm": "bayer",
         "dot": 3,

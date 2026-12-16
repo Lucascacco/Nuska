@@ -28,5 +28,5 @@ test('codec decoder retries are bounded, bitmap closed and fallback explicit',as
  const oldCanvas=globalThis.OffscreenCanvas,oldDecode=globalThis.createImageBitmap;let tries=0;
  globalThis.OffscreenCanvas=class{getContext(){return {createImageData:()=>({data:new Uint8ClampedArray(src.length)}),putImageData(){}}}async convertToBlob(){return new Blob([Uint8Array.from([255,216,255,218,0,2,30,40,255,217])]);}};
  globalThis.createImageBitmap=async()=>{tries++;throw Error('bad JPEG');};
- try{const warnings=[],out=await applyEffectsAsync(src,w,h,[effect('jpegGlitch')],42,1,{warnings});assert.deepEqual(out,src);assert.equal(tries,4);assert.equal(warnings.length,1);assert.match(warnings[0],/originale/);}finally{globalThis.OffscreenCanvas=oldCanvas;globalThis.createImageBitmap=oldDecode;}
+ try{const warnings=[],out=await applyEffectsAsync(src,w,h,[effect('jpegGlitch')],42,1,{warnings});assert.deepEqual(out,src);assert.equal(tries,4);assert.equal(warnings.length,1);assert.match(warnings[0],/original/);}finally{globalThis.OffscreenCanvas=oldCanvas;globalThis.createImageBitmap=oldDecode;}
 });

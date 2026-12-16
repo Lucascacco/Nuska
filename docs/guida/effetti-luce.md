@@ -1,17 +1,17 @@
-# Luce
+# Light
 
-[← Catalogo effetti](effetti.md) · [Guida](README.md)
+[← Effect catalog](effetti.md) · [Guide](README.md)
 
-![1: Lente · morbidezza periferica; 2: Glow selettivo · colore sorgente; 3: Aberrazione cromatica radiale; 4: Sfocatura gaussiana; 5: Sfocatura direzionale; 6: Sfocatura di superficie; 7: Gradiente acido / Acid Gradient; 8: Neon Split; 9: Halation; 10: Anamorphic streaks; 11: Field blur · punti; 12: Glow; 13: Sfocatura; 14: Vignettatura](assets/luce.png)
+![1: Lens · peripheral softness; 2: Selective Glow · source color; 3: Radial chromatic aberration; 4: Gaussian blur; 5: Directional blur; 6: Surface embossing; 7: Acid Gradient; 8: Neon Split; 9: Halation; 10: Anamorphic streaks; 11: Field blur · points; 12: Glow; 13: Blur; 14: Vignette](assets/luce.png)
 
-## 1. Lente · morbidezza periferica
+## 1. Lens · peripheral softness
 
-Sfoca progressivamente la periferia lungo raggi rispetto al centro ottico. Centro nitido conserva il soggetto; Sfocatura regola la distanza di campionamento, Dispersione la separazione cromatica. Usa nove campioni per pixel: a raggi estremi possono apparire copie dei contorni. Non è una simulazione completa di profondità di campo.
+Keep the center sharp while softening the perimeter. Reduce the sharp area for a stronger lens effect.
 
-**Controlli disponibili:** Sfocatura % · Centro nitido % · Dispersione cromatica · Centro X % · Centro Y %.
+**Controls** Blur % · Sharp center % · Color dispersion · Center X % · Center Y %.
 
 <details>
-<summary>Valori dell’esempio</summary>
+<summary>Example settings</summary>
 
 ```json
 {
@@ -25,14 +25,14 @@ Sfoca progressivamente la periferia lungo raggi rispetto al centro ottico. Centr
 
 </details>
 
-## 2. Glow selettivo · colore sorgente
+## 2. Selective Glow · source color
 
-Diffonde luce soltanto dalle zone che superano la soglia di luminanza, conservandone il colore. Abbassa Soglia luminanza se non vedi aloni; Raggio controlla l’estensione ed Energia luce la luminosità. Utile dopo un retino colorato su fondo scuro.
+Build a glow from bright source colors. Lower the threshold to include more of the image.
 
-**Controlli disponibili:** Soglia luminanza · Raggio % · Energia luce.
+**Controls** Highlight threshold · Radius % · Energy.
 
 <details>
-<summary>Valori dell’esempio</summary>
+<summary>Example settings</summary>
 
 ```json
 {
@@ -44,14 +44,14 @@ Diffonde luce soltanto dalle zone che superano la soglia di luminanza, conservan
 
 </details>
 
-## 3. Aberrazione cromatica radiale
+## 3. Radial chromatic aberration
 
-Separa rosso e blu lungo direzioni radiali rispetto al centro scelto. La separazione cresce verso i bordi; sposta Centro X/Y per cambiare il punto ottico. Parti da Separazione 2–3% e intensità 40.
+Separate color channels toward the edges while keeping the optical center aligned.
 
-**Controlli disponibili:** Separazione % · Centro X % · Centro Y %.
+**Controls** Separation % · Center X % · Center Y %.
 
 <details>
-<summary>Valori dell’esempio</summary>
+<summary>Example settings</summary>
 
 ```json
 {
@@ -63,14 +63,14 @@ Separa rosso e blu lungo direzioni radiali rispetto al centro scelto. La separaz
 
 </details>
 
-## 4. Sfocatura gaussiana
+## 4. Gaussian blur
 
-Ammorbidisce i dettagli in tutte le direzioni. Prima del retino riduce la trama fine della sorgente, dopo il retino sfuma i bordi dei punti.
+Blur fine detail evenly. Use a small radius before dithering to remove high-frequency noise.
 
-**Controlli disponibili:** Raggio %.
+**Controls** Radius %.
 
 <details>
-<summary>Valori dell’esempio</summary>
+<summary>Example settings</summary>
 
 ```json
 {
@@ -80,14 +80,14 @@ Ammorbidisce i dettagli in tutte le direzioni. Prima del retino riduce la trama 
 
 </details>
 
-## 5. Sfocatura direzionale
+## 5. Directional blur
 
-Allunga i dettagli lungo una direzione. Prova un angolo orizzontale su testo verticale e riduci l’opacità per conservare i contorni.
+Spread detail along an angle. Match the direction of movement for a streaked exposure.
 
-**Controlli disponibili:** Lunghezza % · Angolo °.
+**Controls** Length % · Angle °.
 
 <details>
-<summary>Valori dell’esempio</summary>
+<summary>Example settings</summary>
 
 ```json
 {
@@ -98,14 +98,14 @@ Allunga i dettagli lungo una direzione. Prova un angolo orizzontale su testo ver
 
 </details>
 
-## 6. Sfocatura di superficie
+## 6. Surface embossing
 
-Attenua le variazioni locali preservando i bordi più marcati. Utile prima di ridurre il numero di colori su una fotografia.
+Soften surface texture while keeping stronger transitions. Compare fine detail at 100% zoom.
 
-**Controlli disponibili:** Raggio massimo % · Scala superficie % · Contrasto mappa · Seed.
+**Controls** Maximum radius % · Surface scale % · Map contrast · Seed.
 
 <details>
-<summary>Valori dell’esempio</summary>
+<summary>Example settings</summary>
 
 ```json
 {
@@ -118,14 +118,14 @@ Attenua le variazioni locali preservando i bordi più marcati. Utile prima di ri
 
 </details>
 
-## 7. Gradiente acido / Acid Gradient
+## 7. Acid Gradient
 
-Ricolora la gamma tonale con passaggi di colore accesi. Regola prima il contrasto per cambiare la distribuzione dei colori.
+Map shadows, midtones and highlights to a gradient. Move the midpoint to redistribute the colors.
 
-**Controlli disponibili:** Ombre · Mezzitoni · Luci · Posizione mezzitoni % · Contrasto mappa · Peso del campo % · Direzione campo ° · Dettaglio originale %.
+**Controls** Shadows · Midtones · Highlights · Midtone position % · Map contrast · Field weight % · Field direction ° · Original detail %.
 
 <details>
-<summary>Valori dell’esempio</summary>
+<summary>Example settings</summary>
 
 ```json
 {
@@ -144,16 +144,16 @@ Ricolora la gamma tonale con passaggi di colore accesi. Regola prima il contrast
 
 ## 8. Neon Split
 
-Crea separazioni cromatiche luminose. Su fondo scuro, verifica che i tratti più fini rimangano leggibili alla scala finale.
+Trace bright edges with displaced color. Adjust separation and halo strength independently.
 
-**Controlli disponibili:** Profilo Neon · Colore A · Colore B · Direzione neon ° · Separazione % · Spessore contorno % · Soglia contorni · Intensità alone % · Raggio alone % · Oscuramento base %.
+**Controls** Neon profile · Color A · Color B · Direction ° · Separation % · Contour thickness % · Edge threshold · Glow intensity % · Halo radius % · Base darkness %.
 
 <details>
-<summary>Valori dell’esempio</summary>
+<summary>Example settings</summary>
 
 ```json
 {
-  "mode": "Direzionale",
+  "mode": "Directional",
   "cyan": "#16eaff",
   "pink": "#ff2a92",
   "angle": 30,
@@ -170,16 +170,16 @@ Crea separazioni cromatiche luminose. Su fondo scuro, verifica che i tratti più
 
 ## 9. Halation
 
-Crea aloni caldi intorno alle luci, ispirati alla diffusione nella pellicola. Soglia seleziona le alte luci, Raggio ne estende l’alone e Calore lo rende più rosso. Utile prima della grana, con intensità contenuta.
+Spread warm light around bright edges. Raise the threshold to limit the effect to specular highlights.
 
-**Controlli disponibili:** Profilo alone · Soglia luci · Raggio % · Calore.
+**Controls** Halo profile · Highlight threshold · Radius % · Warmth.
 
 <details>
-<summary>Valori dell’esempio</summary>
+<summary>Example settings</summary>
 
 ```json
 {
-  "profile": "Classico",
+  "profile": "Classic",
   "threshold": 70,
   "radius": 2,
   "warmth": 85
@@ -190,12 +190,12 @@ Crea aloni caldi intorno alle luci, ispirati alla diffusione nella pellicola. So
 
 ## 10. Anamorphic streaks
 
-Allunga le alte luci in strisce direzionali con una dominante fredda. Soglia sceglie le sorgenti luminose, Lunghezza l’estensione e Angolo la direzione. Parti da una scena scura con piccoli punti luminosi.
+Pull highlights into long streaks. Adjust the angle and length to follow the composition.
 
-**Controlli disponibili:** Soglia luci · Lunghezza % · Angolo °.
+**Controls** Highlight threshold · Length % · Angle °.
 
 <details>
-<summary>Valori dell’esempio</summary>
+<summary>Example settings</summary>
 
 ```json
 {
@@ -207,12 +207,12 @@ Allunga le alte luci in strisce direzionali con una dominante fredda. Soglia sce
 
 </details>
 
-## 11. Field blur · punti
+## 11. Field blur · points
 
-Applica sfocatura locale attorno a punti modificabili. Ogni punto ha posizione, raggio e forza; puoi aggiungerne fino a 12. Utile per guidare lo sguardo o sfocare aree selezionate; non ricostruisce la profondità della scena.
+Place up to twelve blur points on the canvas. Each point has its own radius and strength.
 
 <details>
-<summary>Valori dell’esempio</summary>
+<summary>Example settings</summary>
 
 ```json
 {
@@ -231,14 +231,14 @@ Applica sfocatura locale attorno a punti modificabili. Ogni punto ha posizione, 
 
 ## 12. Glow
 
-Diffonde e schiarisce l’immagine con un bagliore generale. Intensità influenza diffusione e contributo luminoso. Se vuoi selezionare soltanto le alte luci usa Glow selettivo, che aggiunge una soglia esplicita.
+Diffuse bright areas into nearby pixels. Apply after dithering to soften individual marks.
 
-## 13. Sfocatura
+## 13. Blur
 
-Sfoca uniformemente l’immagine con un filtro separabile. Intensità aumenta il raggio. Prima del retino semplifica i dettagli; dopo il retino ammorbidisce i punti, cambiando il carattere della trama.
+Soften the whole image. Before a screen this simplifies detail, after it softens the marks.
 
-## 14. Vignettatura
+## 14. Vignette
 
-Scurisce progressivamente i bordi dell’immagine rispetto al centro. Intensità controlla la caduta luminosa. Usala verso la fine della catena, oppure prima del retino se vuoi che anche la vignettatura diventi trama.
+Darken the edges of the frame to emphasize the center.
 
-[↑ Catalogo effetti](effetti.md)
+[↑ Effect catalog](effetti.md)

@@ -3,7 +3,7 @@ import {deepEqual,equal,ok} from 'node:assert/strict';
 import {createHash} from 'node:crypto';
 import {analogFrame} from '../src/analog.js';
 const w=120,h=85;
-const fx=(params={},amount=100)=>({type:'damagedVHS',amount,params:{profile:'Nastro consumato',...params}});
+const fx=(params={},amount=100)=>({type:'damagedVHS',amount,params:{profile:'Worn tape',...params}});
 function frame(hidden=[255,0,0]){
  const s=new Uint8ClampedArray(w*h*4);
  for(let y=0;y<h;y++)for(let x=0;x<w;x++){
@@ -12,12 +12,12 @@ function frame(hidden=[255,0,0]){
  }
  return s;
 }
-test('Legacy VHS and explicit Classico produce the frozen pre-change output',()=>{
+test('Legacy VHS and explicit Classic produce the frozen pre-change output',()=>{
  const s=frame(),legacy=analogFrame(s,w,h,{type:'damagedVHS',amount:83,params:{seed:91}},1,.6);
  equal(createHash('sha256').update(legacy).digest('hex'),'91465ab03276405f7257e1f05b9afd75327bc7b1cf2966f8c564cd0a87aa028a');
- deepEqual(legacy,analogFrame(s,w,h,fx({profile:'Classico',seed:91},83),1,.6));
+ deepEqual(legacy,analogFrame(s,w,h,fx({profile:'Classic',seed:91},83),1,.6));
 });
-test('Nastro consumato preserves transparency, hidden colours and a deterministic export frame',()=>{
+test('Worn tape preserves transparency, hidden colours and a deterministic export frame',()=>{
  const s=frame(),other=frame([0,255,255]),a=analogFrame(s,w,h,fx()),b=analogFrame(other,w,h,fx());
  deepEqual(a,analogFrame(s,w,h,fx()));
  deepEqual(s,analogFrame(s,w,h,fx({},0)));

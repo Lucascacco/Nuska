@@ -14,7 +14,7 @@ const pick=list=>list[Math.floor(Math.random()*list.length)];
 export function initRandomizer({state,source,anchor,commit,renderSettings=s=>s}){
  const dialog=document.createElement('dialog');
  dialog.className='studio-drawer randomizer';
- dialog.innerHTML='<button type="button" data-close>Chiudi ×</button><h2>Randomizza</h2><fieldset><legend>Categorie</legend></fieldset><label>Intensità <input type="range" min="5" max="100" value="60"></label><div class="random-actions"><button data-generate>Genera combinazioni</button><button data-vary>Varia parametri</button></div><div class="random-grid"></div><div data-locks></div><p role="status"></p><button data-apply>Applica allo stack</button>';
+ dialog.innerHTML='<button type="button" data-close>Close ×</button><h2>Randomize</h2><fieldset><legend>Categories</legend></fieldset><label>Intensity <input type="range" min="5" max="100" value="60"></label><div class="random-actions"><button data-generate>Generate combinations</button><button data-vary>Vary parameters</button></div><div class="random-grid"></div><div data-locks></div><p role="status"></p><button data-apply>Apply to stack</button>';
  document.body.append(dialog);
  const get=s=>dialog.querySelector(s),grid=get('.random-grid'),status=get('[role=status]'),locks=get('[data-locks]');
  for(const name of Object.keys(families)){
@@ -36,7 +36,7 @@ export function initRandomizer({state,source,anchor,commit,renderSettings=s=>s})
  function choose(index){
   selected=index;
   [...grid.children].forEach((b,i)=>b.setAttribute('aria-pressed',String(i===index)));
-  locks.replaceChildren('Blocca nella prossima generazione ');
+  locks.replaceChildren('Lock for next generation ');
   for(const effect of recipes[index]){
    const label=document.createElement('label'),check=document.createElement('input');
    check.type='checkbox';check.checked=locked.has(effect.type);
@@ -50,7 +50,7 @@ export function initRandomizer({state,source,anchor,commit,renderSettings=s=>s})
  async function generate(vary=false){
   const pool=[...dialog.querySelectorAll('fieldset :checked')].flatMap(c=>families[c.value]);
   const prior=recipes[selected]||[],capacity=Math.min(3,32-base.nodes.length);
-  if(!capacity||!pool.length&&!vary&&!locked.size){status.textContent=capacity?'Seleziona almeno una categoria.':'Stack pieno (32 blocchi).';return;}
+  if(!capacity||!pool.length&&!vary&&!locked.size){status.textContent=capacity?'Select at least one category.':'Full stack (32 blocks).';return;}
   stop();const generation=version;
   const amount=()=>Math.max(1,Math.round(+get('[type=range]').value*(.25+.75*Math.random())));
   recipes=Array.from({length:4},()=>{
@@ -68,7 +68,7 @@ export function initRandomizer({state,source,anchor,commit,renderSettings=s=>s})
    return recipe;
   });
   grid.replaceChildren();locks.replaceChildren();get('[data-apply]').disabled=get('[data-vary]').disabled=true;
-  status.textContent='Calcolo delle quattro anteprime…';
+  status.textContent='Calculation of the four previews...';
   worker=new Worker(new URL('./worker.js?v=4.1.1',import.meta.url),{type:'module'});
   const active=worker;
   try{
@@ -77,7 +77,7 @@ export function initRandomizer({state,source,anchor,commit,renderSettings=s=>s})
     if(generation!==version){bitmap.close();return;}
     const result=await new Promise((resolve,reject)=>{
      active.onmessage=({data})=>data.error?reject(Error(data.error)):resolve(data.bitmap);
-     active.onerror=()=>reject(Error('Anteprima indisponibile'));
+     active.onerror=()=>reject(Error('Unavailable Preview'));
      active.postMessage({id:index,bitmap,size:[frame.width,frame.height],ratio,settings:renderSettings(draft(recipe).s)},[bitmap]);
     });
     if(generation!==version){result.close();return;}
@@ -86,7 +86,7 @@ export function initRandomizer({state,source,anchor,commit,renderSettings=s=>s})
     button.append(canvas,recipe.map(e=>effectCatalog[e.type].name).join(' → '));
     button.onclick=()=>choose(index);grid.append(button);
    }
-   choose(0);status.textContent='Seleziona una variante.';
+   choose(0);status.textContent='Select a variant.';
   }catch(e){if(generation===version)status.textContent=e.message;}
   finally{active.terminate();if(worker===active)worker=null;}
  }

@@ -10,11 +10,11 @@ export function initCanvasEdge({api,modes,switches,openPanel,stackToggle,inspect
  const meta=$('.recovery-bar');project.append(name,meta);left.prepend(project);
  api.onSource?.(()=>{const n=api.getSourceName?.()||'NUSKA demo';name.textContent=n;name.title=n;});
  const [media,projects]=nav.children;
- projects.textContent='Progetto';media.textContent='Media';
- const importer=$('#open');importer.title='Importa immagine / video';importer.setAttribute('aria-label',importer.title);importer.textContent='↗';
+ projects.textContent='Project';media.textContent='Media';
+ const importer=$('#open');importer.title='Import image / video';importer.setAttribute('aria-label',importer.title);importer.textContent='↗';
  nav.prepend(projects,media,importer);left.insertBefore(modes,$('#studioStack'));
- const recovery=create('details','edge-recovery'),recoveryLabel=create('summary','','Recupero'),recoveryActions=create('div','edge-local-pop');
- recoveryLabel.title='Riprendi o scarta una sessione locale';recovery.append(recoveryLabel,recoveryActions);
+ const recovery=create('details','edge-recovery'),recoveryLabel=create('summary','','Recovery'),recoveryActions=create('div','edge-local-pop');
+ recoveryLabel.title='Take or discard a local session';recovery.append(recoveryLabel,recoveryActions);
  recovery.hidden=true;meta.append(recovery);
  const recoveryState=$('#saveState'),syncRecovery=()=>{
   for(const b of meta.querySelectorAll(':scope > button'))recoveryActions.append(b);
@@ -22,7 +22,7 @@ export function initCanvasEdge({api,modes,switches,openPanel,stackToggle,inspect
   recoveryState.title=recoveryState.textContent;
  };
  new MutationObserver(syncRecovery).observe(meta,{childList:true,subtree:true,characterData:true});syncRecovery();
- const exportButton=[...headerActions.children].find(e=>e.tagName==='BUTTON'&&e.textContent.trim()==='Esporta');
+ const exportButton=[...headerActions.children].find(e=>e.tagName==='BUTTON'&&e.textContent.trim()==='Export');
  exportButton?.classList.add('edge-export');
  const compare=toolbar.querySelector('.view-switch'),slider=lower.querySelector('#compare');
  const compareControls=create('div','edge-compare');
@@ -30,32 +30,32 @@ export function initCanvasEdge({api,modes,switches,openPanel,stackToggle,inspect
  compareControls.append(compare,slider.closest('div'));
  const topStatus=create('div','edge-status');
  topStatus.append(state);
- const utility=create('details','edge-utility'),summary=create('summary','','···');summary.title='Opzioni canvas';summary.setAttribute('aria-label','Opzioni canvas');
+ const utility=create('details','edge-utility'),summary=create('summary','','···');summary.title='Options for canvas';summary.setAttribute('aria-label','Options for canvas');
  const utilityPanel=create('div','edge-pop edge-utility-panel'),statusDetail=create('p','edge-status-detail');utilityPanel.append(statusDetail,$('#previewQuality'),$('#inspectPixels'),$('#diagnostics'),$('#retry'),$('#safeReset'));
  utility.append(summary,utilityPanel);
  const variants=$('.variants');variants.classList.add('edge-pop','edge-variants');variants.id='edge-variants';variants.hidden=true;
- const variantsButton=makeButton('Varianti','Varianti',()=>setVariants(variants.hidden),'edge-variants-toggle');
+ const variantsButton=makeButton('Variants','Variants',()=>setVariants(variants.hidden),'edge-variants-toggle');
  variantsButton.setAttribute('aria-controls',variants.id);variantsButton.setAttribute('aria-expanded','false');
- const count=()=>{const n=$('#variantGrid').childElementCount;variantsButton.textContent=n?'Varianti '+n+' ▴':'Varianti ▴';};
+ const count=()=>{const n=$('#variantGrid').childElementCount;variantsButton.textContent=n?'Variants '+n+' ▴':'Variants ▴';};
  new MutationObserver(count).observe($('#variantGrid'),{childList:true});
- const closeVariants=makeButton('×','Chiudi varianti',()=>setVariants(false,true),'edge-variants-close');
+ const closeVariants=makeButton('×','Close variants',()=>setVariants(false,true),'edge-variants-close');
  variants.querySelector('.variant-heading').append(closeVariants);
  function setVariants(open,restore=false){variants.hidden=!open;variantsButton.setAttribute('aria-expanded',String(open));if(open){utility.open=false;$('#captureVariant').focus();}else if(restore)variantsButton.focus();}
  const tools=create('div','edge-tools');
  tools.append($('#zoom'),$('#finalPreview'),variantsButton,utility,$('#cancelExport'));if(exportButton)tools.append(exportButton);
- const focus=makeButton('⛶','Focus canvas',()=>setFocus(!body.classList.contains('edge-focus')),'edge-focus-toggle');
+ const focus=makeButton('⛶','Focus on canvas',()=>setFocus(!body.classList.contains('edge-focus')),'edge-focus-toggle');
  focus.setAttribute('aria-pressed','false');
  function setFocus(on){body.classList.toggle('edge-focus',on);focus.setAttribute('aria-pressed',String(on));setVariants(false);utility.open=false;if(on)body.removeAttribute('data-edge-panel');}
  const dock=create('div','edge-dock');dock.append(switches,focus,topStatus);
  lower.replaceChildren(dock,compareControls,tools,variants);
- const mobileModes=makeButton('Menu','Menu e stack',()=>stackToggle.click(),'edge-mobile-menu');dock.prepend(mobileModes);
+ const mobileModes=makeButton('Menu','Menu and stack',()=>stackToggle.click(),'edge-mobile-menu');dock.prepend(mobileModes);
  const batchBack=$('#batchWorkspace').firstElementChild;
  main.classList.add('edge-layout');body.classList.add('edge-workspace');
  toolbar.remove();header.hidden=true;
  const expandCompare=()=>{const split=compare.querySelector('[data-view=split]');slider.closest('div').hidden=split?.getAttribute('aria-pressed')!=='true';};
  if(compare.querySelector('[data-view=split]'))new MutationObserver(expandCompare).observe(compare.querySelector('[data-view=split]'),{attributes:true,attributeFilter:['aria-pressed']});
  expandCompare();
- const setIssue=()=>{const issue=/errore|interrott|non supportat|non disponibile|impossibile|oltre|massimo|invalido|non valid|non riuscit|riprova/i.test(state.textContent);topStatus.classList.toggle('edge-issue',issue);state.title=state.textContent;statusDetail.textContent=state.textContent;summary.setAttribute('aria-label',issue?'Opzioni canvas · '+state.textContent:'Opzioni canvas');summary.textContent=issue?'Opzioni !':'···';};
+ const setIssue=()=>{const issue=/error|unavailable|failed|exceeds|invalid|retry|maximum|interrupted/i.test(state.textContent);topStatus.classList.toggle('edge-issue',issue);state.title=state.textContent;statusDetail.textContent=state.textContent;summary.setAttribute('aria-label',issue?'Canvas options · '+state.textContent:'Options for canvas');summary.textContent=issue?'Options!':'···';};
  new MutationObserver(setIssue).observe(state,{childList:true,characterData:true,subtree:true});setIssue();
  new MutationObserver(()=>{focus.setAttribute('aria-pressed',String(body.classList.contains('edge-focus')));}).observe(body,{attributes:true,attributeFilter:['class']});
  const sidebarPop='.edge-recovery,.edge-stack-menu,.edge-stack-row-menu';

@@ -1,37 +1,37 @@
-# Distorsione
+# Distortion
 
-[← Catalogo effetti](effetti.md) · [Guida](README.md)
+[← Effect catalog](effetti.md) · [Guide](README.md)
 
-![1: Edge Warp · deformazione contorni; 2: Griglia sfasata / Grid Split; 3: Vetro rigato; 4: Scala X / Y; 5: Inclinazione / Shear; 6: Lente / Bulge e Pinch; 7: Wave Warp; 8: Pixel stretch; 9: Displacement map; 10: Fresnel · rifrazione; 11: Liquido / melting; 12: Vetro scanalato; 13: Rifrazione a onde; 14: Vortice; 15: Mosaico](assets/distorsione.png)
+![1: Edge Warp · outline deformation; 2: Grid / Grid Split; 3: Reeded glass; 4: Scale X / Y; 5: Inclination / Shear; 6: Lens / Bulge and Pinch; 7: Wave Warp; 8: Pixel stretch; 9: Displacement map; 10: Fresnel · refraction; 11: Liquid / melting; 12: Ribbed glass; 13: Refraction of waves; 14: Vortex; 15: Mosaic](assets/distorsione.png)
 
-## 1. Edge Warp · deformazione contorni
+## 1. Edge Warp · outline deformation
 
-Ricava un gradiente dalla luminanza della sorgente e lo usa per spostare i pixel. Normale spinge attraverso i contorni, Tangente lungo di essi. Scala contorni sceglie il dettaglio a cui reagire; Spostamento può essere negativo. Su un campo uniforme non deforma nulla. Bordi permette estensione, specchio, ripetizione o trasparenza.
+Displace pixels around detected edges. Try tangent mode to drag texture along contours.
 
-**Controlli disponibili:** Spostamento % · Scala contorni % · Direzione · Bordi.
+**Controls** Shift % · Edge scale % · Direction · Edges.
 
 <details>
-<summary>Valori dell’esempio</summary>
+<summary>Example settings</summary>
 
 ```json
 {
   "distance": 8,
   "scale": 1,
-  "direction": "Normale",
+  "direction": "Normal",
   "edge": "clamp"
 }
 ```
 
 </details>
 
-## 2. Griglia sfasata / Grid Split
+## 2. Grid / Grid Split
 
-Suddivide la composizione in celle e sfalsa le porzioni dell’immagine. Inizia da poche celle su un soggetto riconoscibile.
+Split the picture into tiles. Shift alternate rows or columns and set the gap color.
 
-**Controlli disponibili:** Colonne · Righe · Sfasamento X % · Sfasamento Y % · Schema · Fuga % · Finitura fughe · Colore fughe.
+**Controls** Columns · Rows · X offset % · Y offset % · Scheme · Gap % · Gap finish · Gap color.
 
 <details>
-<summary>Valori dell’esempio</summary>
+<summary>Example settings</summary>
 
 ```json
 {
@@ -39,23 +39,23 @@ Suddivide la composizione in celle e sfalsa le porzioni dell’immagine. Inizia 
   "rows": 5,
   "offsetX": 25,
   "offsetY": 12,
-  "order": "Per fasce",
+  "order": "Bands",
   "gap": 5,
-  "finish": "Colore",
+  "finish": "Color",
   "tint": "#171a20"
 }
 ```
 
 </details>
 
-## 3. Vetro rigato
+## 3. Reeded glass
 
-Rifrange la sorgente attraverso una superficie a coste. Su lettere e linee dritte è facile valutare come cambiano la rifrazione e i riflessi.
+Refract strips through ribbed glass. Set the plate width first, then adjust refraction and reflections.
 
-**Controlli disponibili:** Posizione lastra % · Larghezza lastra % · Rotazione righe ° · Passo righe % · Rifrazione % · Dispersione % · Morbidezza % · Bordi della lastra % · Sdoppiamento % · Riflessi % · Irregolarità %.
+**Controls** Plate position % · Plate width % · Row angle · Row pitch % · Refraction % · Dispersion % · Softness % · Plate edges % · Doubling % · Reflections % · Irregularity %.
 
 <details>
-<summary>Valori dell’esempio</summary>
+<summary>Example settings</summary>
 
 ```json
 {
@@ -75,14 +75,14 @@ Rifrange la sorgente attraverso una superficie a coste. Su lettere e linee dritt
 
 </details>
 
-## 4. Scala X / Y
+## 4. Scale X / Y
 
-Allarga o comprime indipendentemente i due assi rispetto a un perno. Scala X/Y 100% è neutra; aumenta un solo asse per allungare il soggetto. Per spostare e ruotare insieme usa il nodo Trasforma.
+Scale the two axes independently around a pivot. Use unequal values to stretch the subject.
 
-**Controlli disponibili:** Perno X % · Perno Y % · Scala X % · Scala Y % · Bordi · Campionamento.
+**Controls** Pivot X % · Pivot Y % · Scale X % · Scale Y % · Edges · Sampling.
 
 <details>
-<summary>Valori dell’esempio</summary>
+<summary>Example settings</summary>
 
 ```json
 {
@@ -97,14 +97,14 @@ Allarga o comprime indipendentemente i due assi rispetto a un perno. Scala X/Y 1
 
 </details>
 
-## 5. Inclinazione / Shear
+## 5. Inclination / Shear
 
-Inclina l’immagine lungo X o Y, come un parallelogramma. Scegli l’asse, poi varia Inclinazione e perno. È una deformazione affine, non una correzione prospettica a quattro punti.
+Shear the image along one axis. Move the pivot to keep a chosen edge in place.
 
-**Controlli disponibili:** Perno X % · Perno Y % · Inclinazione ° · Asse · Bordi · Campionamento.
+**Controls** Pivot X % · Pivot Y % · Inclination ° · Axis · Edges · Sampling.
 
 <details>
-<summary>Valori dell’esempio</summary>
+<summary>Example settings</summary>
 
 ```json
 {
@@ -119,14 +119,14 @@ Inclina l’immagine lungo X o Y, come un parallelogramma. Scegli l’asse, poi 
 
 </details>
 
-## 6. Lente / Bulge e Pinch
+## 6. Lens / Bulge and Pinch
 
-Rigonfia o contrae l’immagine attorno al perno. Raggio decide l’area interessata e Rigonfiamento può essere positivo o negativo. Utile per lenti, bolle e deformazioni locali.
+Expand or pinch a circular region. Position the center and set the radius before changing strength.
 
-**Controlli disponibili:** Perno X % · Perno Y % · Raggio % del lato corto · Rigonfiamento · Bordi · Campionamento.
+**Controls** Pivot X % · Pivot Y % · Radius (% of short edge) · Bulge · Edges · Sampling.
 
 <details>
-<summary>Valori dell’esempio</summary>
+<summary>Example settings</summary>
 
 ```json
 {
@@ -143,12 +143,12 @@ Rigonfia o contrae l’immagine attorno al perno. Raggio decide l’area interes
 
 ## 7. Wave Warp
 
-Sposta i pixel secondo un’onda periodica. Ampiezza controlla lo spostamento, Cicli il numero di ondulazioni, Fase la posizione dell’onda e Asse la direzione. Parti da ampiezza 3–8% per preservare la leggibilità.
+Bend the image into waves. Cycles control repetition and phase shifts the wave along its path.
 
-**Controlli disponibili:** Ampiezza % · Cicli · Fase ° · Asse · Bordi · Campionamento.
+**Controls** Amplitude % · Cycle · Phase ° · Axis · Edges · Sampling.
 
 <details>
-<summary>Valori dell’esempio</summary>
+<summary>Example settings</summary>
 
 ```json
 {
@@ -165,12 +165,12 @@ Sposta i pixel secondo un’onda periodica. Ampiezza controlla lo spostamento, C
 
 ## 8. Pixel stretch
 
-Estende una fascia campionata dell’immagine. Linea campionamento sceglie la posizione, Fascia campionata la porzione da stirare ed Estensione l’area coinvolta. Cambia Direzione per ottenere strisce verticali, orizzontali o diagonali.
+Sample a narrow strip and extend it across the image. Move the sample line to change the streak colors.
 
-**Controlli disponibili:** Direzione ° · Linea campionamento % · Fascia campionata % · Estensione % · Bordi · Campionamento.
+**Controls** Direction ° · Sample line % · Sample band % · Extension % · Edges · Sampling.
 
 <details>
-<summary>Valori dell’esempio</summary>
+<summary>Example settings</summary>
 
 ```json
 {
@@ -187,12 +187,12 @@ Estende una fascia campionata dell’immagine. Linea campionamento sceglie la po
 
 ## 9. Displacement map
 
-Sposta l’immagine usando una mappa in scala di grigi: valori sopra e sotto il grigio medio spingono in direzioni opposte. Importa una mappa B/N oppure usa le onde procedurali predefinite. Regola X/Y, ripetizione e gestione dei bordi; la mappa non è una maschera di opacità.
+Use a map to shift image coordinates. Choose how pixels outside the frame are sampled.
 
-**Controlli disponibili:** Spostamento X % · Spostamento Y % · Ripetizione mappa · Bordi · Mappa personalizzata · Campionamento.
+**Controls** Shift X % · Shift Y % · Map repetition · Edges · Custom map · Sampling.
 
 <details>
-<summary>Valori dell’esempio</summary>
+<summary>Example settings</summary>
 
 ```json
 {
@@ -207,12 +207,12 @@ Sposta l’immagine usando una mappa in scala di grigi: valori sopra e sotto il 
 
 </details>
 
-## 10. Fresnel · rifrazione
+## 10. Fresnel · refraction
 
-Produce rifrazione periodica circolare, lineare o guidata da una mappa B/N. Frequenza controlla il numero delle onde e Angolo la direzione in modalità lineare. In modalità maschera devi caricare una mappa: senza di essa l’effetto non viene applicato.
+Refract the image through rings, parallel bands or a grayscale mask. Set frequency before adjusting depth.
 
 <details>
-<summary>Valori dell’esempio</summary>
+<summary>Example settings</summary>
 
 ```json
 {
@@ -225,12 +225,12 @@ Produce rifrazione periodica circolare, lineare o guidata da una mappa B/N. Freq
 
 </details>
 
-## 11. Liquido / melting
+## 11. Liquid / melting
 
-Deforma i pixel con colatura, onde o vortice. Modalità sceglie il movimento spaziale, Frequenza il ritmo e Angolo la direzione della colatura. Intensità aumenta lo spostamento; per animarlo usa l’oscillazione dell’intensità.
+Warp pixels with a drip, wave or vortex. Choose the direction and adjust frequency for different scales.
 
 <details>
-<summary>Valori dell’esempio</summary>
+<summary>Example settings</summary>
 
 ```json
 {
@@ -242,20 +242,20 @@ Deforma i pixel con colatura, onde o vortice. Modalità sceglie il movimento spa
 
 </details>
 
-## 12. Vetro scanalato
+## 12. Ribbed glass
 
-Deforma orizzontalmente l’immagine con una successione di scanalature verticali. Intensità varia passo e ampiezza. Utile per vetro rigato, duplicazioni apparenti dei contorni e distorsioni regolari.
+Bend the image through parallel glass ridges. For a movable plate, try Reeded glass.
 
-## 13. Rifrazione a onde
+## 13. Refraction of waves
 
-Sposta i pixel sui due assi con onde incrociate. Intensità controlla l’ampiezza della rifrazione. Per controllare separatamente cicli, fase e asse usa Wave Warp.
+Refract pixels in ripples. Use straight lines in the source to judge the displacement.
 
-## 14. Vortice
+## 14. Vortex
 
-Ruota progressivamente i pixel attorno al centro, con una deformazione più evidente nella zona centrale. Intensità aumenta la torsione. Per più opzioni di colatura e vortice usa Liquido / melting.
+Twist the image around its center. Reduce opacity to mix in the original geometry.
 
-## 15. Mosaico
+## 15. Mosaic
 
-Campiona l’immagine in blocchi quadrati. Intensità aumenta la dimensione dei blocchi. Diversamente dal dithering, non cerca di riprodurre i toni con una distribuzione di punti di palette.
+Group neighboring pixels into larger color blocks. Place before a screen for a coarser source.
 
-[↑ Catalogo effetti](effetti.md)
+[↑ Effect catalog](effetti.md)

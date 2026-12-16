@@ -1,17 +1,17 @@
-# Superfici
+# Surfaces
 
-[← Catalogo effetti](effetti.md) · [Guida](README.md)
+[← Effect catalog](effetti.md) · [Guide](README.md)
 
-![1: Luma Mesh / Rutt-Etra; 2: Bassorilievo / luce; 3: Vetrata / mosaico irregolare](assets/superfici.png)
+![1: Luma Mesh / Rutt-Etra; 2: Bas-relief/light; 3: Stained glass / irregular mosaic](assets/superfici.png)
 
 ## 1. Luma Mesh / Rutt-Etra
 
-Trasforma la luminanza in un paesaggio di linee, punti o maglia. Densità controlla il dettaglio; Rilievo e Inclinazione definiscono l’apparente profondità. Non genera una mesh 3D esportabile.
+Convert brightness into height. Switch between lines, dots and a mesh to compare the relief.
 
-**Controlli disponibili:** Disegno · Densità · Rilievo % · Inclinazione · Colore.
+**Controls** Drawing · Density · Relief % · Inclination · Color.
 
 <details>
-<summary>Valori dell’esempio</summary>
+<summary>Example settings</summary>
 
 ```json
 {
@@ -25,14 +25,14 @@ Trasforma la luminanza in un paesaggio di linee, punti o maglia. Densità contro
 
 </details>
 
-## 2. Bassorilievo / luce
+## 2. Bas-relief/light
 
-Interpreta le variazioni di luminosità come una superficie illuminata. Profondità aumenta il rilievo, Luce ne cambia la direzione e Morbidezza limita i dettagli minuti. Finitura può mantenere i colori sorgente oppure simulare carta, metallo o gesso.
+Light a relief derived from brightness. Rotate the light to reverse the apparent depth.
 
-**Controlli disponibili:** Profondità · Luce ° · Morbidezza · Finitura.
+**Controls** Depth · Light ° · Softness · Finish.
 
 <details>
-<summary>Valori dell’esempio</summary>
+<summary>Example settings</summary>
 
 ```json
 {
@@ -45,14 +45,14 @@ Interpreta le variazioni di luminosità come una superficie illuminata. Profondi
 
 </details>
 
-## 3. Vetrata / mosaico irregolare
+## 3. Stained glass / irregular mosaic
 
-Semplifica l’immagine in tessere irregolari campionate dai colori originali. Densità varia la dimensione delle tessere, Irregolarità ne sposta i centri e Fuga crea separazioni scure. Riduci la densità per un mosaico più leggibile.
+Divide the image into irregular panes. Set tile count and gap width for a finer or heavier mosaic.
 
-**Controlli disponibili:** Tessere sul lato lungo · Irregolarità · Fuga %.
+**Controls** Tiles on long edge · Irregularity · Gap %.
 
 <details>
-<summary>Valori dell’esempio</summary>
+<summary>Example settings</summary>
 
 ```json
 {
@@ -64,4 +64,4 @@ Semplifica l’immagine in tessere irregolari campionate dai colori originali. D
 
 </details>
 
-[↑ Catalogo effetti](effetti.md)
+[↑ Effect catalog](effetti.md)

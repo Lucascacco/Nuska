@@ -11,10 +11,10 @@ function make(hidden) {
  return s;
 }
 const fx=(profile,amount=80)=>({type:'composite',amount,params:{profile,bandwidth:90,delay:0,phase:0}});
-test('Ricezione morbida is deterministic and ignores hidden RGB without changing alpha',()=>{
- const s=make([255,0,0]),t=make([0,255,255]),a=signalFrame(s,w,h,fx('Ricezione morbida')),b=signalFrame(t,w,h,fx('Ricezione morbida'));
- deepEqual(a,signalFrame(s,w,h,fx('Ricezione morbida')));
- deepEqual(s,signalFrame(s,w,h,fx('Ricezione morbida',0)));
+test('Soft reception is deterministic and ignores hidden RGB without changing alpha',()=>{
+ const s=make([255,0,0]),t=make([0,255,255]),a=signalFrame(s,w,h,fx('Soft reception')),b=signalFrame(t,w,h,fx('Soft reception'));
+ deepEqual(a,signalFrame(s,w,h,fx('Soft reception')));
+ deepEqual(s,signalFrame(s,w,h,fx('Soft reception',0)));
  for(let j=0;j<a.length;j+=4){
   equal(a[j+3],s[j+3]);if(s[j+3])deepEqual(a.slice(j,j+4),b.slice(j,j+4));
   else deepEqual(a.slice(j,j+4),s.slice(j,j+4));
@@ -22,6 +22,6 @@ test('Ricezione morbida is deterministic and ignores hidden RGB without changing
  ok(a[24*4]>s[24*4],'chroma bleeds into neighbouring colour');
 });
 test('Saved composite without a profile still defaults to the old treatment',()=>{
- const s=make([50,55,60]),e=fx('Classico');
+ const s=make([50,55,60]),e=fx('Classic');
  deepEqual(signalFrame(s,w,h,e),signalFrame(s,w,h,{...e,params:{bandwidth:90,delay:0,phase:0}}));
 });

@@ -1,17 +1,17 @@
-# Organico
+# Organic
 
-[← Catalogo effetti](effetti.md) · [Guida](README.md)
+[← Effect catalog](effetti.md) · [Guide](README.md)
 
-![1: Reaction diffusion; 2: Automi cellulari](assets/organico.png)
+![1: Reaction diffusion; 2: Cellular automata](assets/organico.png)
 
 ## 1. Reaction diffusion
 
-Genera strutture organiche tramite una simulazione reaction-diffusion inizializzata dall’immagine. Iterazioni e intensità influenzano lo sviluppo; Feed e Kill cambiano il tipo di pattern. Parti dai valori iniziali e modifica un parametro alla volta: piccole variazioni possono cambiare molto il risultato.
+Grow an organic pattern. More iterations develop larger structures and higher resolution increases render time.
 
-**Controlli disponibili:** Iterazioni · Risoluzione simulazione · Feed · Kill · Colori.
+**Controls** Iterations · Simulation resolution · Feed · Kill · Colors.
 
 <details>
-<summary>Valori dell’esempio</summary>
+<summary>Example settings</summary>
 
 ```json
 {
@@ -25,14 +25,14 @@ Genera strutture organiche tramite una simulazione reaction-diffusion inizializz
 
 </details>
 
-## 2. Automi cellulari
+## 2. Cellular automata
 
-Converte la luminanza in celle e ne evolve la disposizione secondo Life, Seeds o Majority. Soglia decide quali celle partono attive, Generazioni quante evoluzioni eseguire. Colori sorgente deriva i colori dall’immagine; Monocromatico mostra la struttura binaria.
+Evolve cells using a local rule. Change the generation count to explore the same starting image.
 
-**Controlli disponibili:** Celle sul lato lungo · Generazioni · Soglia · Regola · Colori.
+**Controls** Cells on the long side · Generations · Threshold · Rule · Colors.
 
 <details>
-<summary>Valori dell’esempio</summary>
+<summary>Example settings</summary>
 
 ```json
 {
@@ -46,4 +46,4 @@ Converte la luminanza in celle e ne evolve la disposizione secondo Life, Seeds o
 
 </details>
 
-[↑ Catalogo effetti](effetti.md)
+[↑ Effect catalog](effetti.md)

@@ -1,17 +1,17 @@
-# Digitale
+# Digital
 
-[← Catalogo effetti](effetti.md) · [Guida](README.md)
+[← Effect catalog](effetti.md) · [Guide](README.md)
 
-![1: JPEG glitch · byte corruption; 2: JPEG · compressione e blocchi; 3: CRT / fosfori; 4: Pixel sorting; 5: Image rotting; 6: Separazione RGB; 7: Spostamento bande; 8: Scanlines; 9: Rumore procedurale; 10: Grana](assets/digitale.png)
+![1: JPEG glitch · byte corruption; 2: JPEG · compression and blocks; 3: CRT / phosphors; 4: Pixel Sorting; 5: Image rotting; 6: RGB separation; 7: Band shift; 8: Scanlines; 9: Procedural noise; 10: Grain](assets/digitale.png)
 
 ## 1. JPEG glitch · byte corruption
 
-Ricodifica una copia in JPEG, modifica byte nei dati compressi e la decodifica. Qualità controlla la codifica, Byte alterati e intensità il numero delle modifiche; Seed la loro posizione. Non modifica il file sorgente. Header, tabelle, marker e byte stuffing sono preservati. Fino a quattro tentativi con danno ridotto; se falliscono resta il frame originale con avviso. L’aspetto dipende dal decoder del browser e dalla risoluzione: usa Pixel finali per giudicare l’export. Alpha ripristinato dalla sorgente. Distinto da Compressione JPEG simulata (jpegDamage); più lento, soprattutto in video.
+Corrupt compressed JPEG data. Start with a low byte count and change the seed for a different break pattern.
 
-**Controlli disponibili:** Qualità codifica JPEG · Byte alterati · Seed.
+**Controls** JPEG encoding quality · Altered bytes · Seed.
 
 <details>
-<summary>Valori dell’esempio</summary>
+<summary>Example settings</summary>
 
 ```json
 {
@@ -23,14 +23,14 @@ Ricodifica una copia in JPEG, modifica byte nei dati compressi e la decodifica. 
 
 </details>
 
-## 2. JPEG · compressione e blocchi
+## 2. JPEG · compression and blocks
 
-Simula compressione mediante blocchi DCT 8×8, quantizzazione e danni ai blocchi. Qualità JPEG bassa produce artefatti più forti; Blocchi danneggiati aggiunge discontinuità e Riduzione cromatica attenua il colore. Non modifica né corrompe un file JPEG: funziona anche su PNG.
+Compress the picture into visible JPEG blocks. Lower quality gradually and vary the damaged area.
 
-**Controlli disponibili:** Qualità JPEG · Blocchi danneggiati % · Riduzione cromatica.
+**Controls** JPEG Quality · Damaged blocks % · Color reduction.
 
 <details>
-<summary>Valori dell’esempio</summary>
+<summary>Example settings</summary>
 
 ```json
 {
@@ -42,19 +42,19 @@ Simula compressione mediante blocchi DCT 8×8, quantizzazione e danni ai blocchi
 
 </details>
 
-## 3. CRT / fosfori
+## 3. CRT / phosphors
 
-Simula righe, fosfori RGB e curvatura di un monitor. Densità varia le righe, Curvatura deforma lo schermo e Diffusione luce ammorbidisce il contrasto dei fosfori. Controlla il risultato al 100%: le trame fini cambiano percezione quando ridotte.
+Simulate phosphors, scanlines and screen curvature. Check the result at final size to avoid misleading moiré.
 
-**Controlli disponibili:** Profilo CRT · Geometria CRT · Maschera fosfori (Diffuso) · Usura ai bordi · Righe sul lato lungo · Curvatura · Diffusione luce.
+**Controls** CRT profile · CRT geometry · Phosphor mask (Diffuse) · Edge wear · Rows on the long side · Curve · Light diffusion.
 
 <details>
-<summary>Valori dell’esempio</summary>
+<summary>Example settings</summary>
 
 ```json
 {
-  "profile": "Classico",
-  "screen": "Originale",
+  "profile": "Classic",
+  "screen": "Original",
   "phosphor": 45,
   "peripheral": 0,
   "density": 90,
@@ -65,12 +65,12 @@ Simula righe, fosfori RGB e curvatura di un monitor. Densità varia le righe, Cu
 
 </details>
 
-## 4. Pixel sorting
+## 4. Pixel Sorting
 
-Riordina i pixel per luminosità lungo righe o colonne entro le soglie scelte. Bassa/alta selezionano i toni coinvolti; Reverse inverte l’ordine. Intensità aumenta la lunghezza dei tratti ordinati: abbassala per interventi locali.
+Sort pixels within a brightness range. Narrow the thresholds to preserve more of the source.
 
 <details>
-<summary>Valori dell’esempio</summary>
+<summary>Example settings</summary>
 
 ```json
 {
@@ -85,10 +85,10 @@ Riordina i pixel per luminosità lungo righe o colonne entro le soglie scelte. B
 
 ## 5. Image rotting
 
-Degrada l’immagine per blocchi, producendo corruzione visiva e perdita di informazione. Dimensione blocco definisce la scala, Decadimento la probabilità/forza del deterioramento. Il file originale resta invariato.
+Break areas into degraded blocks. Increase block size for larger patches and coverage for a wider spread.
 
 <details>
-<summary>Valori dell’esempio</summary>
+<summary>Example settings</summary>
 
 ```json
 {
@@ -99,28 +99,28 @@ Degrada l’immagine per blocchi, producendo corruzione visiva e perdita di info
 
 </details>
 
-## 6. Separazione RGB
+## 6. RGB separation
 
-Sposta i canali rosso e blu in direzioni orizzontali opposte, creando frange colorate. Intensità regola la separazione; usa valori bassi per un difetto ottico e alti per una scomposizione grafica. La variante radiale usa invece un centro ottico.
+Offset red, green and blue channels. A small shift creates a fine fringe at high-contrast edges.
 
-## 7. Spostamento bande
+## 7. Band shift
 
-Sposta orizzontalmente alcune bande dell’immagine. Intensità aumenta l’ampiezza dello spostamento. È più essenziale di Analog Error: utile per tagli netti senza aggiungere rumore e numerosi difetti insieme.
+Shift horizontal bands sideways. Increase intensity for a more fragmented image.
 
 ## 8. Scanlines
 
-Scurisce righe orizzontali periodiche. Intensità ne aumenta il contrasto; l’effetto non aggiunge curvatura o fosfori. Usalo dopo il retino e controlla la resa alla dimensione di esportazione.
+Overlay horizontal display lines. Inspect the result at actual pixel size.
 
-## 9. Rumore procedurale
+## 9. Procedural noise
 
-Perturba i colori dell’immagine con rumore uniforme, gaussiano, Perlin o cellulare. Mono usa lo stesso disturbo nei canali, RGB li differenzia; Scala e Ottave regolano la struttura. A differenza della sorgente Rumore, questo effetto modifica un’immagine in ingresso.
+Generate a repeatable noise field. Change the seed for a different distribution.
 
 <details>
-<summary>Valori dell’esempio</summary>
+<summary>Example settings</summary>
 
 ```json
 {
-  "type": "Uniforme",
+  "type": "Uniform",
   "channels": "Mono",
   "scale": 8,
   "octaves": 3,
@@ -130,17 +130,17 @@ Perturba i colori dell’immagine con rumore uniforme, gaussiano, Perlin o cellu
 
 </details>
 
-## 10. Grana
+## 10. Grain
 
-Aggiunge grana classica o profili artistici Colore 50, 400, 800, Bianco e nero 400 e tirato. Nei profili puoi regolare dimensione, morbidezza, irregolarità, componente cromatica e risposta di ombre/mezzitoni/luci. Per fotogramma cambia il campione nel video; i nomi non indicano emulazioni certificate di pellicole commerciali.
+Choose a film profile and tune grain size and roughness. Use per-frame motion for animated grain.
 
 <details>
-<summary>Valori dell’esempio</summary>
+<summary>Example settings</summary>
 
 ```json
 {
-  "profile": "Colore 400",
-  "motion": "Fissa",
+  "profile": "Color 400",
+  "motion": "Fixed",
   "size": 1.4,
   "soft": 28,
   "rough": 32,
@@ -153,4 +153,4 @@ Aggiunge grana classica o profili artistici Colore 50, 400, 800, Bianco e nero 4
 
 </details>
 
-[↑ Catalogo effetti](effetti.md)
+[↑ Effect catalog](effetti.md)

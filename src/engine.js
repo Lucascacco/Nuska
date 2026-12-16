@@ -14,42 +14,42 @@ const clamp=(v)=>Math.max(0,Math.min(255,v));
 const frac=n=>((n%1)+1)%1;
 const rgb=h=>[1,3,5].map(i=>parseInt(h.slice(i,i+2),16));
 export function validateSettings(input={}, depth=0, budget={nodes:0,temporal:0}) {
- if(depth>6)throw Error('Massimo 6 livelli di gruppi');
+ if(depth>6)throw Error('Maximum 6 levels of groups');
  const s={...defaults,...input};
- if(!algorithms.includes(s.algorithm))throw Error('Algoritmo non valido');
- for(const [k,a,b] of [['printSoftness',0,100],['motionX',-20,20],['motionY',-20,20],['revealSpeed',0,5],['levels',2,16],['dot',1,32],['scale',10,200],['contrast',-100,100],['brightness',-100,100],['gamma',.2,3],['intensity',0,100],['seed',0,2147483647],['angle',-180,180],['cell',2,64],['shapeSize',10,180],['spacing',25,200],['wave',0,20]]){s[k]=Number(s[k]);if(!Number.isFinite(s[k])||s[k]<a||s[k]>b)throw Error('Parametro non valido: '+k);}
- if(!/^#[0-9a-f]{6}$/i.test(s.paperColor)||!Array.isArray(s.inkColors)||s.inkColors.length!==4||s.inkColors.some(c=>!/^#[0-9a-f]{6}$/i.test(c)))throw Error('Colori stampa non validi');
- if(!['mono','duotone','palette','color'].includes(s.mode))throw Error('Modalità non valida');
- if(!Array.isArray(s.palette)||s.palette.length<2||s.palette.length>32||s.palette.some(c=>!/^#[0-9a-f]{6}$/i.test(c)))throw Error('Palette: da 2 a 32 colori HEX');
- if(!Array.isArray(s.bands)||s.bands.length!==4||s.bands.some(b=>!['circle','diamond','cross','square','line'].includes(b)))throw Error('Forme non valide');
- if(!Array.isArray(s.effects)||s.effects.length>12)throw Error('Massimo 12 effetti');
+ if(!algorithms.includes(s.algorithm))throw Error('Not valid algorithm');
+ for(const [k,a,b] of [['printSoftness',0,100],['motionX',-20,20],['motionY',-20,20],['revealSpeed',0,5],['levels',2,16],['dot',1,32],['scale',10,200],['contrast',-100,100],['brightness',-100,100],['gamma',.2,3],['intensity',0,100],['seed',0,2147483647],['angle',-180,180],['cell',2,64],['shapeSize',10,180],['spacing',25,200],['wave',0,20]]){s[k]=Number(s[k]);if(!Number.isFinite(s[k])||s[k]<a||s[k]>b)throw Error('Not valid parameter: '+k);}
+ if(!/^#[0-9a-f]{6}$/i.test(s.paperColor)||!Array.isArray(s.inkColors)||s.inkColors.length!==4||s.inkColors.some(c=>!/^#[0-9a-f]{6}$/i.test(c)))throw Error('Print colors not valid');
+ if(!['mono','duotone','palette','color'].includes(s.mode))throw Error('Not valid');
+ if(!Array.isArray(s.palette)||s.palette.length<2||s.palette.length>32||s.palette.some(c=>!/^#[0-9a-f]{6}$/i.test(c)))throw Error('Palette: 2 to 32 colors HEX');
+ if(!Array.isArray(s.bands)||s.bands.length!==4||s.bands.some(b=>!['circle','diamond','cross','square','line'].includes(b)))throw Error('Forms not valid');
+ if(!Array.isArray(s.effects)||s.effects.length>12)throw Error('Maximum 12 effects');
  s.palette=[...s.palette];s.bands=[...s.bands];
- s.masks=validateMasks(s.masks);const checkRef=ref=>{if(ref!=null&&!s.masks.some(m=>m.id===ref))throw Error('Maschera collegata non trovata');};checkRef(s.retinoMaskRef);
- s.effects=s.effects.map(e=>{if(!e||!Object.hasOwn(effectCatalog,e.type)||!Number.isFinite(e.amount)||e.amount<0||e.amount>100||typeof e.enabled!=='boolean')throw Error('Effetto non valido');const opacity=e.opacity??100,blend=e.blend??'normal',stage=e.stage??'post',mask=e.mask??'all';if(!Number.isFinite(opacity)||opacity<0||opacity>100||!blendModes.includes(blend)||!['pre','post'].includes(stage)||!['all','lights','shadows'].includes(mask))throw Error('Fusione non valida');checkRef(e.maskRef);if(e.animate){for(const[k,lo,hi]of [['speed',0,5],['depth',0,100]])if(!Number.isFinite(e.animate[k])||e.animate[k]<lo||e.animate[k]>hi)throw Error('Animazione non valida');}if(e.type==='grain')return validateFilm({...e,opacity,blend,stage,mask});
+ s.masks=validateMasks(s.masks);const checkRef=ref=>{if(ref!=null&&!s.masks.some(m=>m.id===ref))throw Error('Connected mask not found');};checkRef(s.retinoMaskRef);
+ s.effects=s.effects.map(e=>{if(!e||!Object.hasOwn(effectCatalog,e.type)||!Number.isFinite(e.amount)||e.amount<0||e.amount>100||typeof e.enabled!=='boolean')throw Error('Effect not valid');const opacity=e.opacity??100,blend=e.blend??'normal',stage=e.stage??'post',mask=e.mask??'all';if(!Number.isFinite(opacity)||opacity<0||opacity>100||!blendModes.includes(blend)||!['pre','post'].includes(stage)||!['all','lights','shadows'].includes(mask))throw Error('Invalid blend mode');checkRef(e.maskRef);if(e.animate){for(const[k,lo,hi]of [['speed',0,5],['depth',0,100]])if(!Number.isFinite(e.animate[k])||e.animate[k]<lo||e.animate[k]>hi)throw Error('Animation not valid');}if(e.type==='grain')return validateFilm({...e,opacity,blend,stage,mask});
  if(e.type==='noiseFx'){const params={...Object.fromEntries(Object.entries(specs.noise.fields).map(([k,v])=>[k,v[1]])),...e.params};checkParams({type:'noise',params});return {...e,params,opacity,blend,stage,mask};}
  return studioCatalog[e.type]?validateStudio({...e,opacity,blend,stage,mask}):graphicCatalog[e.type]?validateGraphic({...e,opacity,blend,stage,mask}):validateAdvanced({...e,opacity,blend,stage,mask});});
- if(s.effects.filter(e=>e.enabled&&studioSpecs[e.type]?.temporal).length>4)throw Error('Massimo 4 effetti temporali attivi per contenere la memoria');
- if(!Array.isArray(s.overlays)||s.overlays.length>12)throw Error('Massimo 12 elementi grafici');
- s.overlays=s.overlays.map(o=>{if(!o||!['text','circle','rectangle','line'].includes(o.kind)||typeof o.text!=='string'||o.text.length>500||!/^#[0-9a-f]{6}$/i.test(o.color)||typeof o.enabled!=='boolean')throw Error('Elemento grafico non valido');for(const[k,min,max]of [['x',0,100],['y',0,100],['size',1,100],['rotation',-180,180],['opacity',0,100]])if(!Number.isFinite(o[k])||o[k]<min||o[k]>max)throw Error('Geometria non valida');return {...o};});
+ if(s.effects.filter(e=>e.enabled&&studioSpecs[e.type]?.temporal).length>4)throw Error('Maximum 4 active temporal effects to contain memory');
+ if(!Array.isArray(s.overlays)||s.overlays.length>12)throw Error('Maximum 12 graphical elements');
+ s.overlays=s.overlays.map(o=>{if(!o||!['text','circle','rectangle','line'].includes(o.kind)||typeof o.text!=='string'||o.text.length>500||!/^#[0-9a-f]{6}$/i.test(o.color)||typeof o.enabled!=='boolean')throw Error('invalid graphical element');for(const[k,min,max]of [['x',0,100],['y',0,100],['size',1,100],['rotation',-180,180],['opacity',0,100]])if(!Number.isFinite(o[k])||o[k]<min||o[k]>max)throw Error('Not valid geometry');return {...o};});
  s.ascii=validateAscii(s.ascii);
  if(input.nodes!==undefined){
-  if(input.flowVersion!==3||!Array.isArray(input.nodes)||input.nodes.length>32)throw Error('Stack non valido: massimo 32 blocchi');
+  if(input.flowVersion!==3||!Array.isArray(input.nodes)||input.nodes.length>32)throw Error('Stack not valid: maximum 32 blocks');
   const ids=new Set();s.nodes=input.nodes.map(n=>{
-   if(++budget.nodes>128)throw Error('Massimo 128 blocchi nel progetto');
-   if(n?.name!==undefined&&(typeof n.name!=='string'||n.name.length>80))throw Error('Nome blocco non valido');
-   if(n?.enabled&&n.kind==='effect'&&studioSpecs[n.effect?.type]?.temporal&&++budget.temporal>4)throw Error('Massimo 4 effetti temporali attivi');
-   if(!n||typeof n.id!=='string'||!n.id.length||n.id.length>100||['source','output','__proto__','constructor','prototype'].includes(n.id)||n.id.startsWith('mask:')||ids.has(n.id)||typeof n.enabled!=='boolean'||!Number.isFinite(n.opacity)||n.opacity<0||n.opacity>100)throw Error('Blocco non valido');ids.add(n.id);checkRef(n.maskRef);
-   if(n.kind==='group'){if(!input.graph||!n.settings?.graph||!n.settings?.nodes||typeof n.layer!=='boolean'||!blendModes.includes(n.blend))throw Error('Gruppo non valido');return {...n,settings:validateSettings({...n.settings,masks:s.masks},depth+1,budget)};}
-   if(n.kind==='composition'){if(!input.graph)throw Error('Grafo richiesto');if(n.layer&&(specs[n.type]?.inputs||!blendModes.includes(n.blend)))throw Error('Livello non valido');const extra=sourceExtras[n.type];
-    const node=extra?{...n,params:{...Object.fromEntries(Object.entries(extra).map(([key,field])=>[key,field[1]])),...n.params}}:n;
+   if(++budget.nodes>128)throw Error('Maximum 128 blocks in the project');
+   if(n?.name!==undefined&&(typeof n.name!=='string'||n.name.length>80))throw Error('Name block not valid');
+   if(n?.enabled&&n.kind==='effect'&&studioSpecs[n.effect?.type]?.temporal&&++budget.temporal>4)throw Error('Maximum 4 active temporal effects');
+   if(!n||typeof n.id!=='string'||!n.id.length||n.id.length>100||['source','output','__proto__','constructor','prototype'].includes(n.id)||n.id.startsWith('mask:')||ids.has(n.id)||typeof n.enabled!=='boolean'||!Number.isFinite(n.opacity)||n.opacity<0||n.opacity>100)throw Error('Non-valid block');ids.add(n.id);checkRef(n.maskRef);
+   if(n.kind==='group'){if(!input.graph||!n.settings?.graph||!n.settings?.nodes||typeof n.layer!=='boolean'||!blendModes.includes(n.blend))throw Error('Invalid group');return {...n,settings:validateSettings({...n.settings,masks:s.masks},depth+1,budget)};}
+   if(n.kind==='composition'){if(!input.graph)throw Error('Required Graph');if(n.layer&&(specs[n.type]?.inputs||!blendModes.includes(n.blend)))throw Error('Invalid layer');const extra=sourceExtras[n.type];
+    const node=extra?{...n,params:{...Object.fromEntries(Object.entries(extra).map(([key,field])=>[key,field[1]])),...n.params}}:{...n,params:n.params?{...n.params}:n.params};
     checkParams(node);return node;}
-   if(n.kind==='mix'){if(!input.graph||!Number.isFinite(n.mix)||n.mix<0||n.mix>100||!blendModes.includes(n.blend))throw Error('Mix non valido');return {...n};}
-   if(n.kind==='pattern'){if(!n.settings||n.settings.nodes!==undefined)throw Error('Retino non valido');const p=validateSettings({...n.settings,effects:[],overlays:[],masks:[],retinoMaskRef:null});return {...n,settings:p};}
+   if(n.kind==='mix'){if(!input.graph||!Number.isFinite(n.mix)||n.mix<0||n.mix>100||!blendModes.includes(n.blend))throw Error('Mix not valid');return {...n};}
+   if(n.kind==='pattern'){if(!n.settings||n.settings.nodes!==undefined)throw Error('Invalid screen');const p=validateSettings({...n.settings,effects:[],overlays:[],masks:[],retinoMaskRef:null});return {...n,settings:p};}
    if(n.kind==='effect'){const p=validateSettings({...defaults,masks:s.masks,effects:[n.effect]});return {...n,effect:p.effects[0]};}
-   if(n.kind==='adjustment'&&Object.hasOwn(adjustmentSpecs,n.type)){for(const [k,[,lo,hi]]of Object.entries(adjustmentSpecs[n.type].params))if(!Number.isFinite(n.params?.[k])||n.params[k]<lo||n.params[k]>hi)throw Error('Regolazione non valida');return {...n,params:{...n.params}};}
-   throw Error('Tipo blocco non valido');
+   if(n.kind==='adjustment'&&Object.hasOwn(adjustmentSpecs,n.type)){for(const [k,[,lo,hi]]of Object.entries(adjustmentSpecs[n.type].params))if(!Number.isFinite(n.params?.[k])||n.params[k]<lo||n.params[k]>hi)throw Error('Invalid adjustment');return {...n,params:{...n.params}};}
+   throw Error('Type block not valid');
   });
-  if(s.nodes.filter(n=>n.enabled&&n.kind==='effect'&&studioSpecs[n.effect.type]?.temporal).length>4)throw Error('Massimo 4 effetti temporali attivi');
+  if(s.nodes.filter(n=>n.enabled&&n.kind==='effect'&&studioSpecs[n.effect.type]?.temporal).length>4)throw Error('Maximum 4 active temporal effects');
  }
  validateGraph(s);
  return s;
@@ -149,7 +149,7 @@ export function applyEffects(data,w,h,effects=[],seed=42,ratio=1,context={}){
   }
   out=blendFrames(out,fx,e.opacity??100,e.blend??'normal',e.mask??'all',context.mask,w,h);continue;
  }
- const fx=e.type==='grain'&&e.params?.profile&&e.params.profile!=='Classica'?filmFrame(out,w,h,e,seed,ratio,context.time):studioSpecs[e.type]?.temporal&&context.temporal?temporalFrame(out,w,h,e,context.temporal):['rgb','glitch','scanlines','grain','glow','invert'].includes(e.type)?legacyEffects(out,w,h,[e],seed,ratio):materialFrame(out,w,h,{...e,renderRatio:ratio,renderTime:context.time??0},seed,ratio);
+ const fx=e.type==='grain'&&e.params?.profile&&e.params.profile!=='Classic'?filmFrame(out,w,h,e,seed,ratio,context.time):studioSpecs[e.type]?.temporal&&context.temporal?temporalFrame(out,w,h,e,context.temporal):['rgb','glitch','scanlines','grain','glow','invert'].includes(e.type)?legacyEffects(out,w,h,[e],seed,ratio):materialFrame(out,w,h,{...e,renderRatio:ratio,renderTime:context.time??0},seed,ratio);
  out=(e.opacity??100)===100&&(e.blend??'normal')==='normal'&&(e.mask??'all')==='all'&&!context.mask?fx:blendFrames(out,fx,e.opacity??100,e.blend??'normal',e.mask??'all',context.mask,w,h);
  }return out;
 }

@@ -1,15 +1,15 @@
-# Colore
+# Color
 
-[← Catalogo effetti](effetti.md) · [Guida](README.md)
+[← Effect catalog](effetti.md) · [Guide](README.md)
 
-![1: Gradient map; 2: LUT .cube; 3: Inversione; 4: Mappa bicromatica; 5: Posterizzazione](assets/colore.png)
+![1: Gradient map; 2: LUT .cube; 3: Inversion; 4: Bichromatic map; 5: Posterize](assets/colore.png)
 
 ## 1. Gradient map
 
-Ricolora in base alla luminosità usando un gradiente da 2 a 8 stop. Gli stop a sinistra controllano le ombre, quelli a destra le luci; Reverse inverte la mappa. È diversa dal retino: cambia i colori senza creare una trama di punti.
+Map brightness to a sequence of color stops. Slide the stops to control where colors meet.
 
 <details>
-<summary>Valori dell’esempio</summary>
+<summary>Example settings</summary>
 
 ```json
 {
@@ -35,29 +35,29 @@ Ricolora in base alla luminosità usando un gradiente da 2 a 8 stop. Gli stop a 
 
 ## 2. LUT .cube
 
-Applica una LUT 3D in formato .cube, utile per trasformazioni cromatiche ripetibili. Carica il file prima di valutare l’effetto: senza LUT l’immagine resta invariata. Supporta cubi da 2 a 65 campioni per asse; una LUT non sostituisce una gestione colore ICC.
+Load a 3D .cube lookup table. Place it before dithering to grade the source or after to recolor the print.
 
 <details>
-<summary>Valori dell’esempio</summary>
+<summary>Example settings</summary>
 
 ```json
 {
-  "cube": "LUT dimostrativa 2×2×2 (manifest)"
+  "cube": "Demo LUT 2×2×2 (manifest)"
 }
 ```
 
 </details>
 
-## 3. Inversione
+## 3. Inversion
 
-Inverte i canali RGB, trasformando chiari in scuri e colori nei complementari. Usalo per negativi grafici o per invertire l’aspetto di un retino. Per dosare un’inversione completa usa l’opacità del blocco.
+Reverse the colors. Try it before dithering to exchange the roles of light and dark.
 
-## 4. Mappa bicromatica
+## 4. Bichromatic map
 
-Rimappa la luminosità in una bicromia predefinita dal blu scuro al tono caldo. Per colori completamente personalizzati usa Gradient map. Non limita l’immagine a due soli valori: mantiene le gradazioni fra gli estremi.
+Replace the tonal range with two colors. Choose contrasting endpoints to retain legibility.
 
-## 5. Posterizzazione
+## 5. Posterize
 
-Riduce i livelli per canale creando campiture più nette. Intensità maggiore significa meno livelli. Utile prima del retino per semplificare il tono; Colore pieno nel retino permette invece di scegliere esplicitamente i livelli RGB.
+Reduce the number of tonal steps. Smooth gradients reveal the resulting bands most clearly.
 
-[↑ Catalogo effetti](effetti.md)
+[↑ Effect catalog](effetti.md)

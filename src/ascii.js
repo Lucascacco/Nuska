@@ -5,20 +5,20 @@ export const shapeNames=['circle','square','diamond','cross','line','triangle','
 export function splitCharset(text){return typeof Intl.Segmenter==='function'?[...new Intl.Segmenter(undefined,{granularity:'grapheme'}).segment(text)].map(s=>s.segment):Array.from(text);}
 export function validateAscii(input={}){
  const a={...structuredClone(asciiDefaults),...input};
- for(const[k,min,max]of [['jitter',0,100],['angleJitter',0,180],['reveal',0,100],['columns',8,400],['aspect',.5,3],['size',10,180],['rotation',-180,180],['gap',0,70]])if(!Number.isFinite(a[k])||a[k]<min||a[k]>max)throw Error('Parametro ASCII non valido: '+k);
- for(const k of ['invert','autoSort','transparent','bold'])if(typeof a[k]!=='boolean')throw Error('Opzione ASCII non valida');
- if(!['source','mono','original'].includes(a.colorMode)||!['monospace','serif','sans-serif'].includes(a.font))throw Error('Colore/font ASCII non valido');
- for(const k of ['foreground','background'])if(!/^#[a-f0-9]{6}$/i.test(a[k]))throw Error('Colore ASCII non valido');
- if(!Array.isArray(a.entries)||a.entries.length<1||a.entries.length>64)throw Error('La sequenza ASCII deve contenere da 1 a 64 elementi');
+ for(const[k,min,max]of [['jitter',0,100],['angleJitter',0,180],['reveal',0,100],['columns',8,400],['aspect',.5,3],['size',10,180],['rotation',-180,180],['gap',0,70]])if(!Number.isFinite(a[k])||a[k]<min||a[k]>max)throw Error('ASCII parameter not valid: '+k);
+ for(const k of ['invert','autoSort','transparent','bold'])if(typeof a[k]!=='boolean')throw Error('ASCII option not valid');
+ if(!['source','mono','original'].includes(a.colorMode)||!['monospace','serif','sans-serif'].includes(a.font))throw Error('Color/font ASCII invalid');
+ for(const k of ['foreground','background'])if(!/^#[a-f0-9]{6}$/i.test(a[k]))throw Error('ASCII color not valid');
+ if(!Array.isArray(a.entries)||a.entries.length<1||a.entries.length>64)throw Error('ASCII sequence must contain 1 to 64 elements');
  let bytes=0;
- a.entries=a.entries.map(e=>{if(!e||!['char','shape','image'].includes(e.kind)||typeof e.value!=='string')throw Error('Elemento ASCII non valido');
- if(e.kind==='char'&&(splitCharset(e.value).length!==1||/[\r\n\t]/.test(e.value)))throw Error('Inserisci un solo carattere per cella');
- if(e.kind==='shape'&&!shapeNames.includes(e.value))throw Error('Forma ASCII non valida');
- if(e.kind==='image'){if(e.value.length>2000000||!/^data:image\/(png|webp|jpeg);base64,[A-Za-z0-9+/=]+$/.test(e.value))throw Error('Timbro non valido o troppo grande');bytes+=e.value.length;}
+ a.entries=a.entries.map(e=>{if(!e||!['char','shape','image'].includes(e.kind)||typeof e.value!=='string')throw Error('ASCII element not valid');
+ if(e.kind==='char'&&(splitCharset(e.value).length!==1||/[\r\n\t]/.test(e.value)))throw Error('Enter one character per cell');
+ if(e.kind==='shape'&&!shapeNames.includes(e.value))throw Error('ASCII form not valid');
+ if(e.kind==='image'){if(e.value.length>2000000||!/^data:image\/(png|webp|jpeg);base64,[A-Za-z0-9+/=]+$/.test(e.value))throw Error('Invalid or oversized stamp');bytes+=e.value.length;}
  return {...e};});
- if(bytes>16000000)throw Error('La libreria timbri supera 16 MB');return a;
+ if(bytes>16000000)throw Error('Stamp library exceeds 16 MB');return a;
 }
-export function asciiGrid(w,h,a){const columns=Math.round(a.columns),rows=Math.max(1,Math.round(h/w*columns/a.aspect));if(columns*rows>160000||rows>2000)throw Error('Griglia ASCII troppo densa: riduci le colonne o aumenta il rapporto della cella');return {columns,rows,cellWidth:w/columns,cellHeight:h/rows};}
+export function asciiGrid(w,h,a){const columns=Math.round(a.columns),rows=Math.max(1,Math.round(h/w*columns/a.aspect));if(columns*rows>160000||rows>2000)throw Error('ASCII grid too dense: reduce columns or increase cell ratio');return {columns,rows,cellWidth:w/columns,cellHeight:h/rows};}
 export function toneIndex(luminance,length,invert=false){const density=invert?luminance:1-luminance;return Math.max(0,Math.min(length-1,Math.round(density*(length-1))));}
 function shape(ctx,kind){ctx.beginPath();if(kind==='circle'||kind==='ring')ctx.arc(0,0,.43,0,Math.PI*2);if(kind==='square')ctx.rect(-.43,-.43,.86,.86);if(kind==='diamond'){ctx.moveTo(0,-.48);ctx.lineTo(.48,0);ctx.lineTo(0,.48);ctx.lineTo(-.48,0);ctx.closePath();}if(kind==='triangle'){ctx.moveTo(0,-.48);ctx.lineTo(.48,.4);ctx.lineTo(-.48,.4);ctx.closePath();}if(kind==='star'){for(let i=0;i<10;i++){const r=i%2?.2:.48,angle=i*Math.PI/5-Math.PI/2;i?ctx.lineTo(Math.cos(angle)*r,Math.sin(angle)*r):ctx.moveTo(Math.cos(angle)*r,Math.sin(angle)*r);}ctx.closePath();}if(kind==='cross'){ctx.rect(-.12,-.43,.24,.86);ctx.rect(-.43,-.12,.86,.24);}if(kind==='line')ctx.rect(-.43,-.07,.86,.14);if(kind==='ring'){ctx.lineWidth=.1;ctx.stroke();}else ctx.fill();}
 async function tile(entry,a){const c=new OffscreenCanvas(96,96),ctx=c.getContext('2d',{willReadFrequently:true});ctx.fillStyle=ctx.strokeStyle='#ffffff';

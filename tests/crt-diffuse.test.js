@@ -8,10 +8,10 @@ function fixture(hidden){
  s.fill(255,center,center+4);s.set([...hidden,0],center+8);return s;
 }
 const draw=(s,p,amt=100)=>studioFrame(s,w,h,{type:'crt',amount:amt,params:{curve:0,...p}});
-test('Legacy CRT does not spread light; Luce diffusa gives a neutral halo controlled by bloom',()=>{
+test('Legacy CRT does not spread light; Diffused light gives a neutral halo controlled by bloom',()=>{
  const s=fixture([236,70,120]);
  for(const bloom of [0,100])equal(draw(s,{bloom})[near],0);
- const fx={profile:'Luce diffusa',phosphor:0,bloom:100};
+ const fx={profile:'Diffused light',phosphor:0,bloom:100};
  equal(draw(s,{...fx,bloom:0})[near],0);
  const a=draw(s,fx);ok(a[near]>0);equal(a[near],a[near+1]);equal(a[near],a[near+2]);
  deepEqual(draw(s,fx,0),s);ok(draw(s,fx,40)[near]<a[near]);
@@ -20,21 +20,21 @@ test('Legacy CRT does not spread light; Luce diffusa gives a neutral halo contro
  for(let i=0;i<s.length;i+=4)if(s[i+3])deepEqual(a.slice(i,i+4),b.slice(i,i+4));
 });
 test('Phosphor mask is independent of light bloom and resolves only at measurable pitch',()=>{
- const s=fixture([0,0,0]),p={profile:'Luce diffusa',bloom:0};
+ const s=fixture([0,0,0]),p={profile:'Diffused light',bloom:0};
  deepEqual(draw(s,{...p,phosphor:0}),draw(s,{...p,phosphor:100}));
  const a=draw(s,{...p,density:40,phosphor:0}),b=draw(s,{...p,density:40,phosphor:100});
  ok(a[center]!==b[center]||a[center+1]!==b[center+1]);equal(b[near],0);
 });
-test('Sferica warps the outer grid without moving the centre and bends the cutout with it',()=>{
+test('Spherical warps the outer grid without moving the centre and bends the cutout with it',()=>{
  const w=181,h=141,s=new Uint8ClampedArray(w*h*4);
  for(let y=0;y<h;y++)for(let x=0;x<w;x++){
   const i=(y*w+x)*4,v=(x%25===15||y%20===10)?220:30;
   s.set([v,v,v,x>=135&&y>=91?0:255],i);
  }
- const fx=(screen,curve,profile='Luce diffusa')=>studioFrame(s,w,h,{type:'crt',amount:100,params:{profile,screen,curve,bloom:0,phosphor:0}});
- deepEqual(fx('Originale',0),fx('Sferica',0));
- deepEqual(fx('Originale',70,'Classico'),fx('Sferica',70,'Classico'));
- const orig=fx('Originale',65),sph=fx('Sferica',65);
+ const fx=(screen,curve,profile='Diffused light')=>studioFrame(s,w,h,{type:'crt',amount:100,params:{profile,screen,curve,bloom:0,phosphor:0}});
+ deepEqual(fx('Original',0),fx('Spherical',0));
+ deepEqual(fx('Original',70,'Classic'),fx('Spherical',70,'Classic'));
+ const orig=fx('Original',65),sph=fx('Spherical',65);
  const m=(70*w+90)*4;deepEqual(orig.slice(m,m+4),sph.slice(m,m+4));
  ok(orig.some((p,i)=>i%4!==3&&p!==sph[i]));
  ok(sph.some((v,i)=>i%4===3&&v!==s[i]));
@@ -46,7 +46,7 @@ test('Peripheral wear preserves the center and alpha while removing fine edge de
   const i=(y*w+x)*4,v=x%2?215:25;
   s.set([v,v,v,x>=253&&y>=145?0:255],i);
  }
- const fx=(peripheral,phosphor=0)=>studioFrame(s,w,h,{type:'crt',amount:100,params:{profile:'Luce diffusa',curve:0,bloom:0,phosphor,peripheral,density:40}});
+ const fx=(peripheral,phosphor=0)=>studioFrame(s,w,h,{type:'crt',amount:100,params:{profile:'Diffused light',curve:0,bloom:0,phosphor,peripheral,density:40}});
  const orig=fx(0),aged=fx(100),mask=fx(100,50);
  const idx=(x,y)=>(y*w+x)*4;
  deepEqual(orig.slice(idx(115,100),idx(145,100)),aged.slice(idx(115,100),idx(145,100)));
@@ -60,9 +60,9 @@ test('Peripheral wear preserves the center and alpha while removing fine edge de
 });
 test('Spherical CRT follows the same projection for scanline and phosphor phase',()=>{
  const w=301,h=201,s=new Uint8ClampedArray(w*h*4).fill(255),density=55,period=w/density;
- const render=(curve,screen)=>studioFrame(s,w,h,{type:'crt',amount:100,params:{profile:'Luce diffusa',curve,screen,density,bloom:0,peripheral:0,phosphor:100}});
- deepEqual(render(0,'Sferica'),render(0,'Originale'));
- const image=render(78,'Sferica'),aspect=h/w;
+ const render=(curve,screen)=>studioFrame(s,w,h,{type:'crt',amount:100,params:{profile:'Diffused light',curve,screen,density,bloom:0,peripheral:0,phosphor:100}});
+ deepEqual(render(0,'Spherical'),render(0,'Original'));
+ const image=render(78,'Spherical'),aspect=h/w;
  for(const [x,y] of [[150,100],[35,43],[232,27],[245,145]]){
   const X=(x+.5)/w*2-1,Y=(y+.5)/h*2-1;
   const r2=(X*X+(Y*aspect)**2)/(1+aspect*aspect);

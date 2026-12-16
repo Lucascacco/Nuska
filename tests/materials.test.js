@@ -14,15 +14,15 @@ test('film profiles preserve classic grain and give repeatable static and moving
  const {filmProfiles,filmParams}=await import('../src/film-grain.js');
  const base={type:'grain',amount:65,enabled:true};
  const frame=(params,time)=>applyEffects(src,w,h,[{...base,params}],42,1,{time});
- assert.deepEqual(frame({profile:'Classica'},1),applyEffects(src,w,h,[base]));
+ assert.deepEqual(frame({profile:'Classic'},1),applyEffects(src,w,h,[base]));
  const distinct=new Set();
  for(const profile of Object.keys(filmProfiles)){
   const params=filmParams(profile),a=frame(params,0);distinct.add(Buffer.from(a).toString('base64'));
   assert.deepEqual(frame(params,1),a);
-  params.motion='Per fotogramma';assert.notDeepEqual(frame(params,.04),a);assert.deepEqual(frame(params,.04),frame(params,.04));
+  params.motion='Per frame';assert.notDeepEqual(frame(params,.04),a);assert.deepEqual(frame(params,.04),frame(params,.04));
  }
  assert.deepEqual(Object.keys(filmProfiles).sort(),[
-  'Argento fine','Bianco e nero 400','Bianco e nero tirato','Colore 400','Colore 50','Colore 800'
+  'Black and white 400','Color 400','Color 50','Color 800','Pushed B&W','Silver'
  ]);
  assert.equal(distinct.size,Object.keys(filmProfiles).length);
 });

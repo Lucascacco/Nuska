@@ -7,7 +7,7 @@
   "effects": {
     "analogError": {
       "name": "Analog Error",
-      "group": "Analogico",
+      "group": "Analog",
       "effect": {
         "type": "analogError",
         "amount": 70,
@@ -28,14 +28,14 @@
       "frames": 1
     },
     "damagedVHS": {
-      "name": "VHS rovinata",
-      "group": "Analogico",
+      "name": "Damaged VHS",
+      "group": "Analog",
       "effect": {
         "type": "damagedVHS",
         "amount": 70,
         "enabled": true,
         "params": {
-          "profile": "Classico",
+          "profile": "Classic",
           "tracking": 55,
           "bleed": 65,
           "dropout": 45,
@@ -51,8 +51,8 @@
       "frames": 1
     },
     "tvStatic": {
-      "name": "Statica TV",
-      "group": "Analogico",
+      "name": "TV static",
+      "group": "Analog",
       "effect": {
         "type": "tvStatic",
         "amount": 70,
@@ -74,7 +74,7 @@
     },
     "jpegGlitch": {
       "name": "JPEG glitch · byte corruption",
-      "group": "Digitale",
+      "group": "Digital",
       "effect": {
         "type": "jpegGlitch",
         "amount": 70,
@@ -92,14 +92,14 @@
       "frames": 1
     },
     "composite": {
-      "name": "Segnale composito · NTSC / PAL",
-      "group": "Analogico",
+      "name": "Composite signal · NTSC / PAL",
+      "group": "Analog",
       "effect": {
         "type": "composite",
         "amount": 70,
         "enabled": true,
         "params": {
-          "profile": "Classico",
+          "profile": "Classic",
           "standard": "NTSC",
           "bandwidth": 60,
           "delay": 0.6,
@@ -117,8 +117,8 @@
       "frames": 1
     },
     "fmSignal": {
-      "name": "FM · sintetizzatore video",
-      "group": "Analogico",
+      "name": "FM · video synthesizer",
+      "group": "Analog",
       "effect": {
         "type": "fmSignal",
         "amount": 70,
@@ -141,7 +141,7 @@
     },
     "trackingRoll": {
       "name": "Tracking / vertical hold",
-      "group": "Analogico",
+      "group": "Analog",
       "effect": {
         "type": "trackingRoll",
         "amount": 70,
@@ -163,8 +163,8 @@
       "frames": 1
     },
     "filmTransport": {
-      "name": "Pellicola · polvere e trascinamento",
-      "group": "Analogico",
+      "name": "Film · dust and transport",
+      "group": "Analog",
       "effect": {
         "type": "filmTransport",
         "amount": 70,
@@ -185,14 +185,14 @@
       "frames": 1
     },
     "filmColor": {
-      "name": "Pellicola · risposta colore",
-      "group": "Analogico",
+      "name": "Film · color response",
+      "group": "Analog",
       "effect": {
         "type": "filmColor",
         "amount": 70,
         "enabled": true,
         "params": {
-          "profile": "Negativo caldo",
+          "profile": "Hot Negative",
           "contrast": 40,
           "fade": 12,
           "warmth": 25
@@ -205,8 +205,8 @@
       "frames": 1
     },
     "barrelBlur": {
-      "name": "Lente · morbidezza periferica",
-      "group": "Luce",
+      "name": "Lens · peripheral softness",
+      "group": "Light",
       "effect": {
         "type": "barrelBlur",
         "amount": 70,
@@ -226,8 +226,8 @@
       "frames": 1
     },
     "edgeWarp": {
-      "name": "Edge Warp · deformazione contorni",
-      "group": "Distorsione",
+      "name": "Edge Warp · outline deformation",
+      "group": "Distortion",
       "effect": {
         "type": "edgeWarp",
         "amount": 70,
@@ -235,7 +235,7 @@
         "params": {
           "distance": 8,
           "scale": 1,
-          "direction": "Normale",
+          "direction": "Normal",
           "edge": "clamp"
         },
         "opacity": 100,
@@ -246,14 +246,14 @@
       "frames": 1
     },
     "thermalPrint": {
-      "name": "Stampa termica / fax",
-      "group": "Stampa",
+      "name": "Thermal printing / fax",
+      "group": "Print",
       "effect": {
         "type": "thermalPrint",
         "amount": 70,
         "enabled": true,
         "params": {
-          "profile": "Classico",
+          "profile": "Classic",
           "threshold": 55,
           "spread": 45,
           "wear": 30,
@@ -268,8 +268,8 @@
       "frames": 1
     },
     "selectiveGlow": {
-      "name": "Glow selettivo · colore sorgente",
-      "group": "Luce",
+      "name": "Selective Glow · source color",
+      "group": "Light",
       "effect": {
         "type": "selectiveGlow",
         "amount": 70,
@@ -287,8 +287,8 @@
       "frames": 1
     },
     "jpegDamage": {
-      "name": "JPEG · compressione e blocchi",
-      "group": "Digitale",
+      "name": "JPEG · compression and blocks",
+      "group": "Digital",
       "effect": {
         "type": "jpegDamage",
         "amount": 70,
@@ -306,8 +306,8 @@
       "frames": 1
     },
     "radialFringe": {
-      "name": "Aberrazione cromatica radiale",
-      "group": "Luce",
+      "name": "Radial chromatic aberration",
+      "group": "Light",
       "effect": {
         "type": "radialFringe",
         "amount": 70,
@@ -325,8 +325,8 @@
       "frames": 1
     },
     "gaussianSoft": {
-      "name": "Sfocatura gaussiana",
-      "group": "Luce",
+      "name": "Gaussian blur",
+      "group": "Light",
       "effect": {
         "type": "gaussianSoft",
         "amount": 70,
@@ -342,8 +342,8 @@
       "frames": 1
     },
     "directionalSoft": {
-      "name": "Sfocatura direzionale",
-      "group": "Luce",
+      "name": "Directional blur",
+      "group": "Light",
       "effect": {
         "type": "directionalSoft",
         "amount": 70,
@@ -360,8 +360,8 @@
       "frames": 1
     },
     "textureSoft": {
-      "name": "Sfocatura di superficie",
-      "group": "Luce",
+      "name": "Surface embossing",
+      "group": "Light",
       "effect": {
         "type": "textureSoft",
         "amount": 70,
@@ -380,8 +380,8 @@
       "frames": 1
     },
     "vellum": {
-      "name": "Lucido · velatura",
-      "group": "Stampa",
+      "name": "Tracing paper · haze",
+      "group": "Print",
       "effect": {
         "type": "vellum",
         "amount": 70,
@@ -402,8 +402,8 @@
       "frames": 1
     },
     "paperSurface": {
-      "name": "Carta · superficie e deformazione",
-      "group": "Stampa",
+      "name": "Paper · surface and deformation",
+      "group": "Print",
       "effect": {
         "type": "paperSurface",
         "amount": 70,
@@ -414,7 +414,7 @@
           "warp": 0.2,
           "grain": 35,
           "warmth": 25,
-          "profile": "Ondulata",
+          "profile": "Undulating",
           "seed": 42
         },
         "opacity": 100,
@@ -425,8 +425,8 @@
       "frames": 1
     },
     "fadedToner": {
-      "name": "Toner sbiadito",
-      "group": "Stampa",
+      "name": "Faded toner",
+      "group": "Print",
       "effect": {
         "type": "fadedToner",
         "amount": 70,
@@ -447,8 +447,8 @@
       "frames": 1
     },
     "scanSmear": {
-      "name": "Scansione · trascinamento",
-      "group": "Stampa",
+      "name": "Scan · drag",
+      "group": "Print",
       "effect": {
         "type": "scanSmear",
         "amount": 70,
@@ -459,7 +459,7 @@
           "position": 35,
           "width": 65,
           "irregularity": 65,
-          "profile": "Morbido",
+          "profile": "Soft",
           "angle": 0,
           "seed": 42
         },
@@ -471,22 +471,22 @@
       "frames": 1
     },
     "risoPlates": {
-      "name": "Risograph · tre inchiostri",
-      "group": "Stampa",
+      "name": "Risograph · three inks",
+      "group": "Print",
       "effect": {
         "type": "risoPlates",
         "amount": 70,
         "enabled": true,
         "params": {
           "paperColor": "#f3ead4",
-          "plateView": "Composita",
+          "plateView": "Composite",
           "shadowsColor": "#253962",
           "shadows": 94,
           "warmColor": "#df543a",
           "warm": 78,
           "midColor": "#deb050",
           "mid": 64,
-          "texture": "Regolare",
+          "texture": "Regular",
           "grain": 62,
           "screen": 0.95,
           "registration": 0.38,
@@ -500,8 +500,8 @@
       "frames": 1
     },
     "gridSplit": {
-      "name": "Griglia sfasata / Grid Split",
-      "group": "Distorsione",
+      "name": "Grid / Grid Split",
+      "group": "Distortion",
       "effect": {
         "type": "gridSplit",
         "amount": 70,
@@ -511,9 +511,9 @@
           "rows": 5,
           "offsetX": 25,
           "offsetY": 12,
-          "order": "Per fasce",
+          "order": "Bands",
           "gap": 5,
-          "finish": "Colore",
+          "finish": "Color",
           "tint": "#171a20"
         },
         "opacity": 100,
@@ -524,8 +524,8 @@
       "frames": 1
     },
     "acidGradient": {
-      "name": "Gradiente acido / Acid Gradient",
-      "group": "Luce",
+      "name": "Acid Gradient",
+      "group": "Light",
       "effect": {
         "type": "acidGradient",
         "amount": 70,
@@ -549,13 +549,13 @@
     },
     "neonSplit": {
       "name": "Neon Split",
-      "group": "Luce",
+      "group": "Light",
       "effect": {
         "type": "neonSplit",
         "amount": 70,
         "enabled": true,
         "params": {
-          "mode": "Direzionale",
+          "mode": "Directional",
           "cyan": "#16eaff",
           "pink": "#ff2a92",
           "angle": 30,
@@ -574,8 +574,8 @@
       "frames": 1
     },
     "reededGlass": {
-      "name": "Vetro rigato",
-      "group": "Distorsione",
+      "name": "Reeded glass",
+      "group": "Distortion",
       "effect": {
         "type": "reededGlass",
         "amount": 70,
@@ -601,8 +601,8 @@
       "frames": 1
     },
     "scaleXY": {
-      "name": "Scala X / Y",
-      "group": "Distorsione",
+      "name": "Scale X / Y",
+      "group": "Distortion",
       "effect": {
         "type": "scaleXY",
         "amount": 70,
@@ -623,8 +623,8 @@
       "frames": 1
     },
     "skew": {
-      "name": "Inclinazione / Shear",
-      "group": "Distorsione",
+      "name": "Inclination / Shear",
+      "group": "Distortion",
       "effect": {
         "type": "skew",
         "amount": 70,
@@ -645,8 +645,8 @@
       "frames": 1
     },
     "lensWarp": {
-      "name": "Lente / Bulge e Pinch",
-      "group": "Distorsione",
+      "name": "Lens / Bulge and Pinch",
+      "group": "Distortion",
       "effect": {
         "type": "lensWarp",
         "amount": 70,
@@ -668,7 +668,7 @@
     },
     "waveWarp": {
       "name": "Wave Warp",
-      "group": "Distorsione",
+      "group": "Distortion",
       "effect": {
         "type": "waveWarp",
         "amount": 70,
@@ -690,7 +690,7 @@
     },
     "lumamesh": {
       "name": "Luma Mesh / Rutt-Etra",
-      "group": "Superfici",
+      "group": "Surfaces",
       "effect": {
         "type": "lumamesh",
         "amount": 70,
@@ -710,8 +710,8 @@
       "frames": 1
     },
     "relief": {
-      "name": "Bassorilievo / luce",
-      "group": "Superfici",
+      "name": "Bas-relief/light",
+      "group": "Surfaces",
       "effect": {
         "type": "relief",
         "amount": 70,
@@ -731,7 +731,7 @@
     },
     "reaction": {
       "name": "Reaction diffusion",
-      "group": "Organico",
+      "group": "Organic",
       "effect": {
         "type": "reaction",
         "amount": 70,
@@ -751,8 +751,8 @@
       "frames": 1
     },
     "automata": {
-      "name": "Automi cellulari",
-      "group": "Organico",
+      "name": "Cellular automata",
+      "group": "Organic",
       "effect": {
         "type": "automata",
         "amount": 70,
@@ -773,7 +773,7 @@
     },
     "stretch": {
       "name": "Pixel stretch",
-      "group": "Distorsione",
+      "group": "Distortion",
       "effect": {
         "type": "stretch",
         "amount": 70,
@@ -795,7 +795,7 @@
     },
     "displace": {
       "name": "Displacement map",
-      "group": "Distorsione",
+      "group": "Distortion",
       "effect": {
         "type": "displace",
         "amount": 70,
@@ -817,7 +817,7 @@
     },
     "kaleido": {
       "name": "Kaleidoscope",
-      "group": "Composizione",
+      "group": "Composition",
       "effect": {
         "type": "kaleido",
         "amount": 70,
@@ -839,8 +839,8 @@
       "frames": 1
     },
     "stained": {
-      "name": "Vetrata / mosaico irregolare",
-      "group": "Superfici",
+      "name": "Stained glass / irregular mosaic",
+      "group": "Surfaces",
       "effect": {
         "type": "stained",
         "amount": 70,
@@ -858,8 +858,8 @@
       "frames": 1
     },
     "stitch": {
-      "name": "Ricamo / cross-stitch",
-      "group": "Segno",
+      "name": "Embroidery / cross-stitch",
+      "group": "Mark",
       "effect": {
         "type": "stitch",
         "amount": 70,
@@ -878,13 +878,13 @@
     },
     "halation": {
       "name": "Halation",
-      "group": "Luce",
+      "group": "Light",
       "effect": {
         "type": "halation",
         "amount": 70,
         "enabled": true,
         "params": {
-          "profile": "Classico",
+          "profile": "Classic",
           "threshold": 70,
           "radius": 2,
           "warmth": 85
@@ -898,7 +898,7 @@
     },
     "streak": {
       "name": "Anamorphic streaks",
-      "group": "Luce",
+      "group": "Light",
       "effect": {
         "type": "streak",
         "amount": 70,
@@ -916,15 +916,15 @@
       "frames": 1
     },
     "crt": {
-      "name": "CRT / fosfori",
-      "group": "Digitale",
+      "name": "CRT / phosphors",
+      "group": "Digital",
       "effect": {
         "type": "crt",
         "amount": 70,
         "enabled": true,
         "params": {
-          "profile": "Classico",
-          "screen": "Originale",
+          "profile": "Classic",
+          "screen": "Original",
           "phosphor": 45,
           "peripheral": 0,
           "density": 90,
@@ -939,8 +939,8 @@
       "frames": 1
     },
     "slitscan": {
-      "name": "Slit-scan temporale",
-      "group": "Video / tempo",
+      "name": "Time Slit-scan",
+      "group": "Video / time",
       "effect": {
         "type": "slitscan",
         "amount": 70,
@@ -957,8 +957,8 @@
       "frames": 16
     },
     "echo": {
-      "name": "Time echo / scie",
-      "group": "Video / tempo",
+      "name": "Time echo / trails",
+      "group": "Video / time",
       "effect": {
         "type": "echo",
         "amount": 70,
@@ -976,7 +976,7 @@
     },
     "feedback": {
       "name": "Feedback / tunnel",
-      "group": "Video / tempo",
+      "group": "Video / time",
       "effect": {
         "type": "feedback",
         "amount": 70,
@@ -995,7 +995,7 @@
     },
     "motion": {
       "name": "Motion extraction",
-      "group": "Video / tempo",
+      "group": "Video / time",
       "effect": {
         "type": "motion",
         "amount": 70,
@@ -1012,8 +1012,8 @@
       "frames": 16
     },
     "flow": {
-      "name": "Optical-flow melting · blocchi",
-      "group": "Video / tempo",
+      "name": "Optical-flow melting · blocks",
+      "group": "Video / time",
       "effect": {
         "type": "flow",
         "amount": 70,
@@ -1032,7 +1032,7 @@
     },
     "edges": {
       "name": "Edge detection / extraction",
-      "group": "Segno",
+      "group": "Mark",
       "effect": {
         "type": "edges",
         "amount": 70,
@@ -1055,7 +1055,7 @@
     },
     "gradientmap": {
       "name": "Gradient map",
-      "group": "Colore",
+      "group": "Color",
       "effect": {
         "type": "gradientmap",
         "amount": 70,
@@ -1086,7 +1086,7 @@
     },
     "repeater": {
       "name": "Repeater",
-      "group": "Composizione",
+      "group": "Composition",
       "effect": {
         "type": "repeater",
         "amount": 70,
@@ -1113,8 +1113,8 @@
       "frames": 1
     },
     "fieldblur": {
-      "name": "Field blur · punti",
-      "group": "Luce",
+      "name": "Field blur · points",
+      "group": "Light",
       "effect": {
         "type": "fieldblur",
         "amount": 70,
@@ -1137,8 +1137,8 @@
       "frames": 1
     },
     "fresnel": {
-      "name": "Fresnel · rifrazione",
-      "group": "Distorsione",
+      "name": "Fresnel · refraction",
+      "group": "Distortion",
       "effect": {
         "type": "fresnel",
         "amount": 70,
@@ -1157,8 +1157,8 @@
       "frames": 1
     },
     "liquid": {
-      "name": "Liquido / melting",
-      "group": "Distorsione",
+      "name": "Liquid / melting",
+      "group": "Distortion",
       "effect": {
         "type": "liquid",
         "amount": 70,
@@ -1176,8 +1176,8 @@
       "frames": 1
     },
     "sorting": {
-      "name": "Pixel sorting",
-      "group": "Digitale",
+      "name": "Pixel Sorting",
+      "group": "Digital",
       "effect": {
         "type": "sorting",
         "amount": 70,
@@ -1197,7 +1197,7 @@
     },
     "rotting": {
       "name": "Image rotting",
-      "group": "Digitale",
+      "group": "Digital",
       "effect": {
         "type": "rotting",
         "amount": 70,
@@ -1215,7 +1215,7 @@
     },
     "lut": {
       "name": "LUT .cube",
-      "group": "Colore",
+      "group": "Color",
       "effect": {
         "type": "lut",
         "amount": 70,
@@ -1269,8 +1269,8 @@
       "frames": 1
     },
     "rgb": {
-      "name": "Separazione RGB",
-      "group": "Digitale",
+      "name": "RGB separation",
+      "group": "Digital",
       "effect": {
         "type": "rgb",
         "amount": 70,
@@ -1283,8 +1283,8 @@
       "frames": 1
     },
     "glitch": {
-      "name": "Spostamento bande",
-      "group": "Digitale",
+      "name": "Band shift",
+      "group": "Digital",
       "effect": {
         "type": "glitch",
         "amount": 70,
@@ -1298,7 +1298,7 @@
     },
     "scanlines": {
       "name": "Scanlines",
-      "group": "Digitale",
+      "group": "Digital",
       "effect": {
         "type": "scanlines",
         "amount": 70,
@@ -1311,14 +1311,14 @@
       "frames": 1
     },
     "noiseFx": {
-      "name": "Rumore procedurale",
-      "group": "Digitale",
+      "name": "Procedural noise",
+      "group": "Digital",
       "effect": {
         "type": "noiseFx",
         "amount": 70,
         "enabled": true,
         "params": {
-          "type": "Uniforme",
+          "type": "Uniform",
           "channels": "Mono",
           "scale": 8,
           "octaves": 3,
@@ -1332,15 +1332,15 @@
       "frames": 1
     },
     "grain": {
-      "name": "Grana",
-      "group": "Digitale",
+      "name": "Grain",
+      "group": "Digital",
       "effect": {
         "type": "grain",
         "amount": 70,
         "enabled": true,
         "params": {
-          "profile": "Colore 400",
-          "motion": "Fissa",
+          "profile": "Color 400",
+          "motion": "Fixed",
           "size": 1.4,
           "soft": 28,
           "rough": 32,
@@ -1358,7 +1358,7 @@
     },
     "glow": {
       "name": "Glow",
-      "group": "Luce",
+      "group": "Light",
       "effect": {
         "type": "glow",
         "amount": 70,
@@ -1371,8 +1371,8 @@
       "frames": 1
     },
     "invert": {
-      "name": "Inversione",
-      "group": "Colore",
+      "name": "Inversion",
+      "group": "Color",
       "effect": {
         "type": "invert",
         "amount": 70,
@@ -1385,8 +1385,8 @@
       "frames": 1
     },
     "paper": {
-      "name": "Carta e fibre",
-      "group": "Stampa",
+      "name": "Paper and fibers",
+      "group": "Print",
       "effect": {
         "type": "paper",
         "amount": 70,
@@ -1399,8 +1399,8 @@
       "frames": 1
     },
     "ink": {
-      "name": "Espansione inchiostro",
-      "group": "Stampa",
+      "name": "Ink expansion",
+      "group": "Print",
       "effect": {
         "type": "ink",
         "amount": 70,
@@ -1414,7 +1414,7 @@
     },
     "toner": {
       "name": "Toner / Xerox",
-      "group": "Stampa",
+      "group": "Print",
       "effect": {
         "type": "toner",
         "amount": 70,
@@ -1427,8 +1427,8 @@
       "frames": 1
     },
     "riso": {
-      "name": "Risograph · fuori registro",
-      "group": "Stampa",
+      "name": "Risograph · misregistration",
+      "group": "Print",
       "effect": {
         "type": "riso",
         "amount": 70,
@@ -1441,8 +1441,8 @@
       "frames": 1
     },
     "offset": {
-      "name": "Retino offset RGB",
-      "group": "Stampa",
+      "name": "Offset print",
+      "group": "Print",
       "effect": {
         "type": "offset",
         "amount": 70,
@@ -1455,8 +1455,8 @@
       "frames": 1
     },
     "woodcut": {
-      "name": "Incisione su legno",
-      "group": "Stampa",
+      "name": "Engraving on wood",
+      "group": "Print",
       "effect": {
         "type": "woodcut",
         "amount": 70,
@@ -1469,8 +1469,8 @@
       "frames": 1
     },
     "cyanotype": {
-      "name": "Cianotipia",
-      "group": "Stampa",
+      "name": "Cyanotype",
+      "group": "Print",
       "effect": {
         "type": "cyanotype",
         "amount": 70,
@@ -1483,8 +1483,8 @@
       "frames": 1
     },
     "litho": {
-      "name": "Grana litografica",
-      "group": "Stampa",
+      "name": "Lithographic grain",
+      "group": "Print",
       "effect": {
         "type": "litho",
         "amount": 70,
@@ -1497,8 +1497,8 @@
       "frames": 1
     },
     "glass": {
-      "name": "Vetro scanalato",
-      "group": "Distorsione",
+      "name": "Ribbed glass",
+      "group": "Distortion",
       "effect": {
         "type": "glass",
         "amount": 70,
@@ -1511,8 +1511,8 @@
       "frames": 1
     },
     "ripple": {
-      "name": "Rifrazione a onde",
-      "group": "Distorsione",
+      "name": "Refraction of waves",
+      "group": "Distortion",
       "effect": {
         "type": "ripple",
         "amount": 70,
@@ -1525,8 +1525,8 @@
       "frames": 1
     },
     "swirl": {
-      "name": "Vortice",
-      "group": "Distorsione",
+      "name": "Vortex",
+      "group": "Distortion",
       "effect": {
         "type": "swirl",
         "amount": 70,
@@ -1539,8 +1539,8 @@
       "frames": 1
     },
     "pixelate": {
-      "name": "Mosaico",
-      "group": "Distorsione",
+      "name": "Mosaic",
+      "group": "Distortion",
       "effect": {
         "type": "pixelate",
         "amount": 70,
@@ -1553,8 +1553,8 @@
       "frames": 1
     },
     "sobel": {
-      "name": "Contorni Sobel",
-      "group": "Segno",
+      "name": "Sobel contours",
+      "group": "Mark",
       "effect": {
         "type": "sobel",
         "amount": 70,
@@ -1567,8 +1567,8 @@
       "frames": 1
     },
     "emboss": {
-      "name": "Rilievo",
-      "group": "Segno",
+      "name": "Relief",
+      "group": "Mark",
       "effect": {
         "type": "emboss",
         "amount": 70,
@@ -1581,8 +1581,8 @@
       "frames": 1
     },
     "blur": {
-      "name": "Sfocatura",
-      "group": "Luce",
+      "name": "Blur",
+      "group": "Light",
       "effect": {
         "type": "blur",
         "amount": 70,
@@ -1595,8 +1595,8 @@
       "frames": 1
     },
     "duotone": {
-      "name": "Mappa bicromatica",
-      "group": "Colore",
+      "name": "Bichromatic map",
+      "group": "Color",
       "effect": {
         "type": "duotone",
         "amount": 70,
@@ -1609,8 +1609,8 @@
       "frames": 1
     },
     "posterize": {
-      "name": "Posterizzazione",
-      "group": "Colore",
+      "name": "Posterize",
+      "group": "Color",
       "effect": {
         "type": "posterize",
         "amount": 70,
@@ -1623,8 +1623,8 @@
       "frames": 1
     },
     "vignette": {
-      "name": "Vignettatura",
-      "group": "Luce",
+      "name": "Vignette",
+      "group": "Light",
       "effect": {
         "type": "vignette",
         "amount": 70,
@@ -1639,7 +1639,7 @@
   },
   "patterns": {
     "ascii": {
-      "name": "ASCII / simboli",
+      "name": "ASCII / symbols",
       "settings": {
         "printSoftness": 0,
         "paperColor": "#ffffff",
@@ -1744,7 +1744,7 @@
       }
     },
     "none": {
-      "name": "Immagine continua",
+      "name": "Continuous tone",
       "settings": {
         "printSoftness": 0,
         "paperColor": "#ffffff",
@@ -2479,7 +2479,7 @@
       }
     },
     "lines": {
-      "name": "Linee",
+      "name": "Lines",
       "settings": {
         "printSoftness": 0,
         "paperColor": "#ffffff",
@@ -2584,7 +2584,7 @@
       }
     },
     "crosshatch": {
-      "name": "Tratteggio",
+      "name": "Crosshatch",
       "settings": {
         "printSoftness": 0,
         "paperColor": "#ffffff",
@@ -2689,7 +2689,7 @@
       }
     },
     "diamond": {
-      "name": "Rombi",
+      "name": "Diamonds",
       "settings": {
         "printSoftness": 0,
         "paperColor": "#ffffff",
@@ -2794,7 +2794,7 @@
       }
     },
     "rings": {
-      "name": "Anelli",
+      "name": "Rings",
       "settings": {
         "printSoftness": 0,
         "paperColor": "#ffffff",
@@ -2899,7 +2899,7 @@
       }
     },
     "wave": {
-      "name": "Onde",
+      "name": "Waves",
       "settings": {
         "printSoftness": 0,
         "paperColor": "#ffffff",
@@ -3004,7 +3004,7 @@
       }
     },
     "shapes": {
-      "name": "Forme per luminosità",
+      "name": "Shapes by brightness",
       "settings": {
         "printSoftness": 0,
         "paperColor": "#ffffff",
@@ -3949,7 +3949,7 @@
       }
     },
     "threshold": {
-      "name": "Soglia netta",
+      "name": "Hard threshold",
       "settings": {
         "printSoftness": 0,
         "paperColor": "#ffffff",
@@ -4054,7 +4054,7 @@
       }
     },
     "hex": {
-      "name": "Celle esagonali",
+      "name": "Hexagonal cells",
       "settings": {
         "printSoftness": 0,
         "paperColor": "#ffffff",
@@ -4159,7 +4159,7 @@
       }
     },
     "modulationX": {
-      "name": "Modulazione X",
+      "name": "Modulation X",
       "settings": {
         "printSoftness": 0,
         "paperColor": "#ffffff",
@@ -4264,7 +4264,7 @@
       }
     },
     "modulationY": {
-      "name": "Modulazione Y",
+      "name": "Modulation Y",
       "settings": {
         "printSoftness": 0,
         "paperColor": "#ffffff",
@@ -4369,7 +4369,7 @@
       }
     },
     "cmyk": {
-      "name": "Retino CMYK",
+      "name": "CMYK screen",
       "settings": {
         "printSoftness": 0,
         "paperColor": "#ffffff",

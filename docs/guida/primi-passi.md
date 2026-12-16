@@ -1,47 +1,20 @@
-# Primi passi
+# First steps
 
-[← Indice della guida](README.md) · [Successivo: uso quotidiano →](uso.md)
+[Guide](README.md) · [Everyday controls →](uso.md)
 
-## Avviare il programma
+## Start NUSKA
 
-1. Scarica lo ZIP del ramo aggiornato del repository e **estrailo interamente** in una cartella.
-2. Su Windows avvia `Avvia-NUSKA.bat`. Il launcher richiede Python 3; se manca, mostra le istruzioni per installarlo.
-3. Lascia aperta la finestra del server. Il browser apre `http://localhost:8080`.
-4. Se hai già un’altra versione avviata, chiudine prima il server: due server non possono usare contemporaneamente la stessa porta.
+1. Follow the [installation instructions](../../README.md#quick-start). Extract the entire ZIP before opening the launcher.
+2. On Windows, double-click `Avvia-NUSKA.bat`. On macOS or Linux, open a terminal in the folder containing `index.html` and run `python3 -m http.server 8080 --bind 127.0.0.1`.
+3. Keep the server running and visit [localhost:8080](http://localhost:8080). If another copy is running, stop it first. Opening the HTML file directly can prevent scripts and workers from loading.
 
-Su macOS o Linux, apri un terminale nella cartella contenente `index.html`, esegui `python3 -m http.server 8080 --bind 127.0.0.1`, quindi visita `http://localhost:8080`. Con Node.js e Python disponibili puoi usare anche `npm start`.
+## Make your first image
 
-> [!IMPORTANT]
-> Non aprire `index.html` con un doppio clic: worker e importazioni richiedono il server HTTP. Per export video e accesso diretto alle cartelle usa Chrome/Edge recente su localhost o HTTPS.
+1. Use the built-in demo or choose **Import image / video**. For a first test, choose a JPG, PNG or WebP with strong shadows and some smooth gradients.
+2. Select **Bayer** in the stack. Increase **Dot size** to 3. Larger cells preserve less detail and make the pattern easier to see.
+3. Choose **Two colors** and use a dark foreground and light background. Change **Contrast** to recover a missing edge or open up a shadow.
+4. Use **Add effect** and search for **Paper and fibers**. Move it below the pattern. Try intensity 20 and compare with the effect disabled.
+5. Compare the original with the processed image. Use **Fit** for composition and **100%** for individual marks. Press **F** to hide the panels and **Esc** to return.
+6. Choose **Export → Preview PNG** to keep the current preview. For a larger file, choose the output scale and check the final pixels first.
 
-## Un unico flusso Stack
-
-Il programma apre direttamente la demo. Gli effetti si applicano dall’alto verso il basso; gruppi e livelli permettono composizioni più articolate senza collegamenti manuali. Se compare **Riprendi sessione**, puoi recuperare l’ultimo lavoro salvato localmente.
-
-Un progetto ramificato viene rifiutato prima di sostituire quello attuale. I progetti lineari compatibili si aprono nello Stack.
-
-## Il primo risultato in cinque minuti
-
-1. All’avvio compare un’immagine demo con un retino Bayer: puoi sperimentare senza importare nulla.
-2. Premi **↗** nella colonna sinistra (**Importa immagine / video**) e scegli un JPG, PNG o WebP. Puoi anche trascinare il file nell’area di lavoro.
-3. Seleziona il blocco **Bayer** nella colonna sinistra. I suoi parametri compaiono nell’**Inspector** a destra.
-4. Prova **Dimensione punto** tra 2 e 4. Scegli la modalità **Due colori**, quindi imposta un colore scuro e uno chiaro. Attendi l’aggiornamento dopo ogni variazione.
-5. Premi **Aggiungi effetto**, cerca **Luminosità / Contrasto** e aggiungilo. Posizionalo prima del retino: il retino userà i nuovi toni per distribuire i punti.
-6. Aggiungi **Carta e fibre** dopo il retino. Parti con intensità 20. Disattiva e riattiva il blocco per capire il suo contributo.
-7. Apri **··· → Dettaglio 100%** per controllare la trama. Premi **Esporta**, scegli PNG e dimensioni originali, quindi **Esporta immagine**.
-8. Apri **Preset e progetti** e scegli **Salva progetto completo**. Il file `.dstudio` consente di riprendere il lavoro.
-
-Hai creato una sequenza: sorgente → regolazione → retino → materiale di stampa. L’ordine conta: carta prima del retino viene trasformata in punti; carta dopo il retino resta una texture applicata al risultato.
-
-## Orientarsi nell’interfaccia
-
-| Area | Cosa contiene |
-| --- | --- |
-| Barra sotto il canvas | Confronto, zoom, varianti, opzioni ed esportazione. |
-| Colonna sinistra | Stack, gruppi e livelli; Assets, preset/progetti, annulla e ripeti. |
-| Centro | Anteprima della composizione. |
-| Inspector | Parametri del blocco selezionato. Selezionare un altro blocco cambia i controlli visualizzati. |
-| Immagine / Video / Batch | Scelta dell’attività: modifica singola, clip/animazione o elaborazione di un lotto. |
-| Assets | Sorgenti, strumenti di composizione e maschere condivise. |
-
-Premi **F** fuori dai campi di modifica per passare alla vista Focus. **Esc** chiude il menu aperto o esce da Focus. Su finestre strette usa **Menu** per tornare allo Stack.
+Save a [full project](salvataggio.md) before closing the tab if you want to edit the stack later.

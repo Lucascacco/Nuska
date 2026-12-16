@@ -8,7 +8,7 @@ test('receipt fits every canvas and leaves space for print and type',()=>{
   const g=receiptGeometry(w,h,p);
   assert.ok(g.left>=0&&g.top>=0&&g.left+g.paperW<=w&&g.top+g.paperH<=h);
   assert.ok(g.innerW>0&&g.innerTop<g.innerBottom);
-  const bare=receiptGeometry(w,h,{...p,header:'Nascondi',footerText:' '});
+  const bare=receiptGeometry(w,h,{...p,header:'Hide',footerText:' '});
   assert.ok(bare.innerTop<g.innerTop&&bare.innerBottom>g.innerBottom);
  }
 });
@@ -16,7 +16,7 @@ test('torn edge is repeatable and isolated from straight cut',()=>{
  const edge=q=>receiptEdge(q,20,200,100,4);
  assert.deepEqual(edge(p),edge({...p}));assert.notDeepEqual(edge(p),edge({...p,seed:43}));
  assert.ok(edge(p).every(([x,y])=>x>=20&&x<=120&&y>=196&&y<=200));
- assert.deepEqual(edge({...p,edge:'Dritto'}),edge({...p,tear:0}));
+ assert.deepEqual(edge({...p,edge:'Straight'}),edge({...p,tear:0}));
 });
 test('receipt text, toggles, cut and paper controls validate',()=>{
  const valid=params=>checkParams({type:'receiptLayout',params});

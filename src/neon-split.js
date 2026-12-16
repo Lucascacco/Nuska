@@ -1,15 +1,15 @@
 const number=(label,value,min,max,step=1)=>({label,value,min,max,step});
 const color=(label,value)=>({label,value,color:true});
-export const neonSpecs={neonSplit:{name:'Neon Split',group:'Luce',params:{
- mode:{label:'Profilo Neon',value:'Direzionale',options:['Direzionale','Doppio contorno']},
- cyan:color('Colore A','#16eaff'),pink:color('Colore B','#ff2a92'),
- angle:number('Direzione neon °',30,-180,180),
- separation:number('Separazione %',1.2,0,8,.1),
- width:number('Spessore contorno %',.35,.1,2.4,.05),
- threshold:number('Soglia contorni',18,0,95),
- glow:number('Intensità alone %',55,0,100),
- radius:number('Raggio alone %',1.4,0,6,.1),
- darken:number('Oscuramento base %',63,0,100)
+export const neonSpecs={neonSplit:{name:'Neon Split',group:'Light',params:{
+ mode:{label:'Neon profile',value:'Directional',options:['Directional','Double outline']},
+ cyan:color('Color A','#16eaff'),pink:color('Color B','#ff2a92'),
+ angle:number('Direction °',30,-180,180),
+ separation:number('Separation %',1.2,0,8,.1),
+ width:number('Contour thickness %',.35,.1,2.4,.05),
+ threshold:number('Edge threshold',18,0,95),
+ glow:number('Glow intensity %',55,0,100),
+ radius:number('Halo radius %',1.4,0,6,.1),
+ darken:number('Base darkness %',63,0,100)
 }}};
 const saturate=x=>Math.max(0,Math.min(1,x));
 const limit=(v,n)=>Math.max(0,Math.min(n-1,v));
@@ -45,7 +45,7 @@ export function neonFrame(src,w,h,p,amount){
  if(!amount||!w||!h)return out;
  const pixels=w*h,light=new Uint8ClampedArray(pixels),a=new Uint8ClampedArray(pixels),b=new Uint8ClampedArray(pixels);
  const t=p.angle*Math.PI/180,cos=Math.cos(t),sin=Math.sin(t),short=Math.min(w,h);
- const step=Math.max(1,Math.round(short*p.width/200)),cut=p.threshold/100,doubled=p.mode==='Doppio contorno';
+ const step=Math.max(1,Math.round(short*p.width/200)),cut=p.threshold/100,doubled=p.mode==='Double outline';
  for(let i=0,j=0;i<pixels;i++,j+=4)
   light[i]=(.2126*src[j]+.7152*src[j+1]+.0722*src[j+2])*src[j+3]/255;
  for(let y=0;y<h;y++){

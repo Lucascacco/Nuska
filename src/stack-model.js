@@ -1,7 +1,7 @@
 import {defaults,validateSettings} from './engine.js?v=4.1.1';
 import {nodeBase,newId} from './flow.js?v=4.1.1';
 import {ensureGraph,rewireChain,isChain} from './graph.js?v=4.1.1';
-export function makeGroup(nodes=[],layer=false,name=layer?'Livello':'Gruppo'){
+export function makeGroup(nodes=[],layer=false,name=layer?'Layer':'Group'){
  const settings={...structuredClone(defaults),algorithm:'none',contrast:0,flowVersion:3,nodes};
  ensureGraph(settings);rewireChain(settings);
  return {...nodeBase('group'),name,layer,blend:'normal',settings};
@@ -12,20 +12,20 @@ export function cloneBlock(node){
  return copy;
 }
 export function groupRange(settings,first,last){
- if(!isChain(settings))throw Error('Il raggruppamento richiede uno stack lineare');
+ if(!isChain(settings))throw Error('Grouping requires a linear stack');
  const lo=Math.min(first,last),hi=Math.max(first,last);
- if(lo<0||hi>=settings.nodes.length)throw Error('Selezione non valida');
+ if(lo<0||hi>=settings.nodes.length)throw Error('Invalid selection');
  const group=makeGroup(settings.nodes.splice(lo,hi-lo+1));
  settings.nodes.splice(lo,0,group);delete settings.graph;ensureGraph(settings);rewireChain(settings);return group;
 }
 export function assertStack(settings){
- if(settings.graph&&!isChain(settings))throw Error('Questo progetto contiene collegamenti a Nodi. Aprilo nella versione Stack/Nodi. Nessuna modifica è stata applicata.');
+ if(settings.graph&&!isChain(settings))throw Error('This project contains links to Nodes. Open it in the Stack/Nodes version. No modification has been applied.');
  for(const n of settings.nodes||[])if(n.kind==='group')assertStack(n.settings);
  return settings;
 }
 export function parseGroup(text,masks=[]){
- if(text.length>24000000)throw Error('Preset gruppo oltre 24 MB');
- const data=JSON.parse(text);if(data.format!=='dither-group'||data.version!==1||data.node?.kind!=='group')throw Error('Preset gruppo non valido');
+ if(text.length>24000000)throw Error('Preset group over 24 MB');
+ const data=JSON.parse(text);if(data.format!=='dither-group'||data.version!==1||data.node?.kind!=='group')throw Error('Preset Group Not valid');
  const group=cloneBlock(data.node),s=makeGroup([group]).settings;s.masks=masks;
  const valid=validateSettings(s);assertStack(valid);return valid.nodes[0];
 }
@@ -35,9 +35,9 @@ export function serializeGroup(node,masks){
  return JSON.stringify({format:'dither-group',version:1,node:copy,masks:masks.filter(m=>refs.has(m.id))},null,2);
 }
 export function importGroup(text,root){
- if(text.length>24000000)throw Error('Preset gruppo oltre 24 MB');
+ if(text.length>24000000)throw Error('Preset group over 24 MB');
  const doc=JSON.parse(text),masks=doc.masks||[];
- if(!Array.isArray(masks)||root.masks.length+masks.length>16)throw Error('Massimo 16 maschere condivise');
+ if(!Array.isArray(masks)||root.masks.length+masks.length>16)throw Error('Maximum 16 shared masks');
  const mapping=new Map(masks.map(m=>[m.id,newId()]));
  const remap=JSON.parse(JSON.stringify(doc,(key,value)=>{
   if(key==='id'&&mapping.has(value))return mapping.get(value);

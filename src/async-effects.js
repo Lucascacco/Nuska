@@ -3,7 +3,7 @@ import {blendFrames} from './materials.js?v=4.1.1';
 import {hash} from './masks.js?v=4.1.1';
 // Parse JPEG segment lengths; never corrupt headers, tables, markers or byte stuffing.
 export function entropyPositions(bytes){
- if(bytes[0]!==255||bytes[1]!==216)throw Error('Il browser non ha prodotto un JPEG');
+ if(bytes[0]!==255||bytes[1]!==216)throw Error('The browser has not produced a JPEG');
  const positions=[];let i=2,scan=false;
  while(i<bytes.length-1){
   if(scan){if(bytes[i]!==255){positions.push(i++);continue;}
@@ -13,13 +13,13 @@ export function entropyPositions(bytes){
   while(bytes[i+1]===255)i++;
   const marker=bytes[i+1];if(marker===217)break;
   if(marker===216||marker===1||(marker>=208&&marker<=215)){i+=2;continue;}
-  const length=(bytes[i+2]<<8)|bytes[i+3];if(length<2||i+2+length>bytes.length)throw Error('JPEG non valido');
+  const length=(bytes[i+2]<<8)|bytes[i+3];if(length<2||i+2+length>bytes.length)throw Error('JPEG invalid');
   i+=2+length;scan=marker===218;
  }
  return positions;
 }
 export function corruptJpeg(bytes,count,seed){
- const positions=entropyPositions(bytes),out=bytes.slice();if(!positions.length)throw Error('JPEG senza dati compressi');
+ const positions=entropyPositions(bytes),out=bytes.slice();if(!positions.length)throw Error('JPEG without compressed data');
  for(let j=0;j<count;j++){const index=positions[Math.min(positions.length-1,Math.floor(hash(j,0,seed)*positions.length))];let value=out[index]^(1<<Math.floor(hash(j,1,seed)*7));if(value===255)value=254;out[index]=value;}
  return out;
 }
@@ -32,9 +32,9 @@ async function jpegFrame(src,w,h,e,context){
    bitmap=await createImageBitmap(new Blob([corruptJpeg(bytes,Math.max(1,count>>attempt),p.seed)],{type:'image/jpeg'}));
    ctx.clearRect(0,0,w,h);ctx.drawImage(bitmap,0,0,w,h);const out=ctx.getImageData(0,0,w,h).data;
    for(let i=3;i<out.length;i+=4)out[i]=src[i];
-   if(attempt)context.warnings?.push('JPEG glitch: danno ridotto per ottenere una copia decodificabile');
+   if(attempt)context.warnings?.push('JPEG glitch: Reduced damage to obtain a decoding copy');
    return out;
-  }catch(error){if(attempt===3){context.warnings?.push('JPEG glitch: copia non decodificabile, mantenuto il frame originale');return src.slice();}}
+  }catch(error){if(attempt===3){context.warnings?.push('JPEG glitch: undecoded copy, maintained the original frame');return src.slice();}}
   finally{bitmap?.close?.();}
  }
 }

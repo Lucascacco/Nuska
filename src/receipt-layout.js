@@ -1,27 +1,27 @@
 // Lay out incoming art without touching the upstream print settings.
 const choice=(label,value,options)=>[label,value,options];
 const number=(label,value,min,max)=>[label,value,min,max];
-const toggle=label=>choice(label,'Mostra',['Mostra','Nascondi']);
+const toggle=label=>choice(label,'Show',['Show','Hide']);
 export const receiptFields={
- width:number('Larghezza carta %',55,25,100),
- length:number('Altezza carta %',91,34,100),
- margin:number('Margine laterale %',8,3,22),
- edge:choice('Taglio carta','Strappato',['Dritto','Strappato']),
- tear:number('Irregolarità bordo %',42,0,100),
- seed:number('Seed bordo',42,0,65535),
- exterior:choice('Esterno','Trasparente',['Trasparente','Tinta unita']),
- background:['Colore esterno','#242322'],
- header:toggle('Intestazione'),
- headerText:['Testo intestazione','NUSKA / PRINT'],
- headerSize:number('Dimensione intestazione %',8,3,12),
- footer:toggle('Chiusura'),
- footerText:['Testo chiusura','PROVA DI STAMPA\nN. 0042  /  FINE RULLO'],
- footerSize:number('Dimensione chiusura %',4.5,2,9)
+ width:number('Paper width %',55,25,100),
+ length:number('Paper height %',91,34,100),
+ margin:number('Side Margin %',8,3,22),
+ edge:choice('Paper cutting','Torn',['Straight','Torn']),
+ tear:number('Irregularity edge %',42,0,100),
+ seed:number('Seed Edge',42,0,65535),
+ exterior:choice('External','Transparent',['Transparent','Solid color']),
+ background:['External color','#242322'],
+ header:toggle('Header'),
+ headerText:['Header text','NUSKA / PRINT'],
+ headerSize:number('Header size %',8,3,12),
+ footer:toggle('Footer'),
+ footerText:['Footer text','PRINT TEST\nN. 0042  /  END OF ROLL'],
+ footerSize:number('Footer size %',4.5,2,9)
 };
 export function receiptGeometry(w,h,p){
  const paperH=h*p.length/100,paperW=Math.min(w,paperH)*p.width/100;
  const left=(w-paperW)/2,top=(h-paperH)/2,margin=paperW*p.margin/100;
- const innerW=paperW-2*margin,head=p.header==='Mostra'&&p.headerText.trim()!=='',foot=p.footer==='Mostra'&&p.footerText.trim()!=='';
+ const innerW=paperW-2*margin,head=p.header==='Show'&&p.headerText.trim()!=='',foot=p.footer==='Show'&&p.footerText.trim()!=='';
  // Reserve text by height, not just width: safe even in panoramic work.
  const innerTop=top+paperH*(head ? .22 : .07),innerBottom=top+paperH*(foot ? .79 : .92);
  return {left,top,paperW,paperH,margin,innerW,innerTop,innerBottom,head,foot};
@@ -32,12 +32,12 @@ function random(index,seed){
  return ((x^(x>>>16))>>>0)/4294967296;
 }
 export function receiptEdge(p,left,y,width,maxDepth){
- if(p.edge!=='Strappato'||!p.tear)return [[left+width,y],[left,y]];
+ if(p.edge!=='Torn'||!p.tear)return [[left+width,y],[left,y]];
  return Array.from({length:65},(_,i)=>[left+width*(1-i/64),y-maxDepth*p.tear/100*(i%2 ? .55+.45*random(i,p.seed) : .20*random(i,p.seed))]);
 }
 export function drawReceipt(ctx,art,w,h,p){
  const g=receiptGeometry(w,h,p),{left,top,paperW:pw,paperH:ph,margin,innerW,innerTop,innerBottom}=g;
- if(p.exterior==='Tinta unita'){ctx.fillStyle=p.background;ctx.fillRect(0,0,w,h);}
+ if(p.exterior==='Solid color'){ctx.fillStyle=p.background;ctx.fillRect(0,0,w,h);}
  ctx.beginPath();ctx.moveTo(left,top);ctx.lineTo(left+pw,top);
  for(const [x,y] of receiptEdge(p,left,top+ph,pw,Math.min(pw*.025,ph*.026)))ctx.lineTo(x,y);
  ctx.closePath();ctx.save();ctx.clip();

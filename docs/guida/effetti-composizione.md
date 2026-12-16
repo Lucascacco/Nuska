@@ -1,17 +1,17 @@
-# Composizione
+# Composition
 
-[← Catalogo effetti](effetti.md) · [Guida](README.md)
+[← Effect catalog](effetti.md) · [Guide](README.md)
 
 ![1: Kaleidoscope; 2: Repeater](assets/composizione.png)
 
 ## 1. Kaleidoscope
 
-Ripiega il contenuto in settori radiali speculari. Settori stabilisce le ripetizioni, Centro sceglie la zona da campionare, Rotazione e Zoom rifiniscono la composizione. Funziona bene con soggetti decentrati e dettagli contrastati.
+Mirror a wedge around a center. Change the sector count and rotate the source for new symmetries.
 
-**Controlli disponibili:** Settori · Rotazione ° · Zoom · Centro X % · Centro Y % · Bordi · Campionamento.
+**Controls** Sectors · Rotation ° · Zoom · Center X % · Center Y % · Edges · Sampling.
 
 <details>
-<summary>Valori dell’esempio</summary>
+<summary>Example settings</summary>
 
 ```json
 {
@@ -29,10 +29,10 @@ Ripiega il contenuto in settori radiali speculari. Settori stabilisce le ripetiz
 
 ## 2. Repeater
 
-Ripete l’immagine in griglia, specchio, cerchi concentrici, rotazione, disposizione radiale o spirale. Regola righe/colonne o numero copie secondo la modalità; Scala, Angolo e Spaziatura definiscono il ritmo. Il fondo può essere trasparente.
+Layer repeated copies inside the canvas. Try a grid for regular layouts or a spiral for nested shapes.
 
 <details>
-<summary>Valori dell’esempio</summary>
+<summary>Example settings</summary>
 
 ```json
 {
@@ -53,4 +53,4 @@ Ripete l’immagine in griglia, specchio, cerchi concentrici, rotazione, disposi
 
 </details>
 
-[↑ Catalogo effetti](effetti.md)
+[↑ Effect catalog](effetti.md)

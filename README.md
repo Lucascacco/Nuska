@@ -1,63 +1,91 @@
 # NUSKA
 
-Editor locale nel browser per retini, immagini e video: Stack sequenziale con gruppi e livelli, sorgenti multiple, regolazioni, maschere, effetti analogici, materiali e animazione.
+**An open-source image and video editor for dithering, print textures and motion.**
 
-**4.2 Stack · beta** · [Primi passi](docs/guida/primi-passi.md)
+Turn a photograph into a two-color print, draw a scene with ASCII characters or make a video look like worn VHS tape. NUSKA runs in your browser and processes files on your computer.
 
-![Esempi di luce, sfocatura e colore elaborati da NUSKA](docs/guida/assets/luce.png)
+**4.2 Stack · Beta** &nbsp; · &nbsp; [Download ZIP](https://github.com/Lucascacco/Nuska/archive/refs/heads/main.zip) &nbsp; · &nbsp; [Quick start](#quick-start) &nbsp; · &nbsp; [User guide](docs/guida/README.md)
 
-## Novità della 4.2
+## Examples
 
-- Il canvas arriva al bordo superiore. Apri **Varianti** in basso per confrontare le prove oppure premi **F** per vedere solo il lavoro.
-- In **Esporta** scegli **PNG della preview** per conservare la trama attuale. Per la consegna scegli la scala, verifica i pixel finali ed esporta l’immagine.
-- Le regolazioni successive riutilizzano il worker della preview. Il recupero locale conserva il fotogramma video selezionato e il pulsante di annullamento copre anche la codifica PNG.
-- [Luce](docs/guida/effetti-luce.md), [Stampa](docs/guida/effetti-stampa.md) e [Distorsione](docs/guida/effetti-distorsione.md) includono ora esempi di Neon Split, Risograph a tre inchiostri, Vetro rigato e Grid Split.
+![Nine NUSKA variations on a punk portrait, a Doberman and orange lilies, using halftones, dithering, analog distortion and print effects](docs/assets/nuska-examples.png)
 
-I progetti con rami non vengono convertiti automaticamente.
+Three AI-generated images, nine variations made in NUSKA. The top row shows halftone dots, Bayer dithering and Floyd–Steinberg error diffusion. The next two rows combine effects.
 
-## Guida al programma
+[Explore 27 modes](docs/guida/retini-tavole.md) · [Browse the effects catalog](docs/guida/effetti.md)
 
-**[Apri la guida completa in italiano →](docs/guida/README.md)**
+## Features
 
-| Voglio… | Dove andare |
-| --- | --- |
-| Iniziare da zero | [Primi passi](docs/guida/primi-passi.md) |
-| Organizzare livelli e gruppi | [Uso quotidiano](docs/guida/uso.md) |
-| Sovrapporre immagini, testo o forme | [Composizione e maschere](docs/guida/composizione.md) |
-| Scegliere un retino | [27 modalità e ASCII](docs/guida/retini.md) · [Tavole visive](docs/guida/retini-tavole.md) |
-| Esplorare tutti gli effetti | [Catalogo illustrato: 82 effetti](docs/guida/effetti.md) |
-| Animare o elaborare più file | [Video, animazione e batch](docs/guida/video-batch.md) |
-| Salvare o esportare | [Formati, progetti e scorciatoie](docs/guida/salvataggio.md) |
-| Provare uno stile completo | [Tre ricette guidate](docs/guida/ricette.md) |
-| Risolvere un problema | [FAQ e glossario](docs/guida/problemi.md) |
+- **Dithering and halftones.** Choose from 27 modes, including ordered dithering, error diffusion, ASCII and simulated CMYK screens.
+- **82 effects.** Combine three-ink Risograph, film grain, reeded glass, CRT distortion and motion trails. [Browse the illustrated catalog](docs/guida/effetti.md).
+- **Layers and masks.** Stack images, text, gradients and shapes. Group effects and mask them to change just one area.
+- **Color.** Build palettes of up to 32 colors, import and export swatches, or apply a 3D LUT from a `.cube` file.
+- **Motion and batch processing.** Animate a still, process a video or apply a preset to a folder of images.
+- **Compare and export.** Save named variants, inspect the result at 100% and export PNG, JPG, SVG or WebM. Batch output is PNG.
 
-## Avvio rapido
+## Quick start
 
-Estrai tutto lo ZIP. Su Windows avvia **Avvia-NUSKA.bat** (richiede Python 3) e lascia aperta la finestra del server. Il browser apre `http://localhost:8080`.
+You need [Python 3](https://www.python.org/downloads/) and a modern browser. Use a recent version of Chrome or Edge for video export and direct folder access. No build step or npm install is required to run the editor.
 
-Su macOS/Linux, nella cartella del progetto:
+[Download the source ZIP](https://github.com/Lucascacco/Nuska/archive/refs/heads/main.zip) and extract the entire folder, or clone the repository.
+
+```sh
+git clone https://github.com/Lucascacco/Nuska.git
+cd Nuska
+```
+
+### Windows
+
+Double-click `Avvia-NUSKA.bat` in the extracted or cloned folder. The launcher starts a local server and opens the editor in your browser.
+
+### macOS and Linux
+
+Run this command in the folder containing `index.html`.
 
 ```sh
 python3 -m http.server 8080 --bind 127.0.0.1
 ```
 
-Apri `http://localhost:8080`, importa JPG, PNG, WebP o un video supportato dal browser. Non aprire direttamente `index.html`: il motore usa moduli e worker. Per export video e selezione diretta delle cartelle usa Chrome/Edge recente su localhost o HTTPS.
+Open [localhost:8080](http://localhost:8080). If you already have Node.js and Python 3, `npm start` runs the same command.
 
-L’elaborazione avviene localmente. Salva un progetto `.dstudio` per conservare la lavorazione; i preset nel browser non sostituiscono un backup.
+> Keep the terminal open while you work. Opening `index.html` directly prevents modules and workers from loading correctly. Press **Ctrl+C** in the terminal to stop the server.
 
-## Funzioni principali
+## Make your first print
 
-- Retini ordinati, diffusione d’errore, geometrici, CMYK simulato, ASCII, forme e timbri.
-- 82 effetti, fra cui analog error, VHS, grana, glow, deformazioni, stampa e filtri temporali.
-- Regolazioni colore, palette fino a 32 colori, import/export palette, LUT 3D `.cube`.
-- Stack, gruppi annidati, livelli con effetti locali, immagini multiple, testo, forme, gradienti, rumore e maschere.
-- PNG, JPG, SVG a colori o solo nero; WebM; elaborazione batch in PNG.
-- Progetti con varianti nominate, recupero automatico locale, preset di gruppo, annulla/ripeti per gesto e randomizzatore.
-- Verifica esplicita dei pixel finali, ispezione al 100%, browser contestuale e look pronti.
+Try a two-color print with the built-in demo.
 
-I limiti e le differenze fra anteprima ed export sono descritti nella guida. Il retino CMYK non è un export di separazioni tipografiche. I profili pellicola e gli effetti analogici sono interpretazioni artistiche.
+1. Start with the built-in demo. Select **Bayer** in the stack and set **Dot size** to **3**.
+2. Choose **Two colors** and pick a dark ink and a light paper color.
+3. Click **Add effect**. Place **Paper and fibers** below Bayer and set its intensity to **20**.
+4. Toggle the paper effect off and on. Then move it above Bayer to see how the texture changes the placement of the dots.
+5. Choose **Export → Preview PNG** to keep the pattern you see. For a larger print, check the final pixel dimensions and inspect the pattern at 100% before exporting.
 
-## Sviluppo e verifica
+**Save your work.** Choose **Project → Save full project** to download a `.dstudio` file. Keep the original video separately. A video project saves the selected frame only.
+
+## Guides
+
+[Full user guide](docs/guida/README.md) · [Three step-by-step recipes](docs/guida/ricette.md)
+
+| Learn how to | Guide |
+| --- | --- |
+| Start a project and organize the stack | [First steps](docs/guida/primi-passi.md) · [Everyday controls](docs/guida/uso.md) |
+| Combine images and apply masks | [Composition and masks](docs/guida/composizione.md) |
+| Choose a pattern or effect | [Dithering and ASCII](docs/guida/retini.md) · [Effects](docs/guida/effetti.md) |
+| Animate a still or process a folder | [Video and batch processing](docs/guida/video-batch.md) |
+| Save, export or recover work | [Formats and shortcuts](docs/guida/salvataggio.md) · [Troubleshooting](docs/guida/problemi.md) |
+
+**Output limits.** CMYK screens simulate print texture. They do not produce press separations. SVG export represents pixel runs as rectangles. Older projects with branching node graphs cannot be converted automatically. [Stack migration notes](docs/guida/stack-4.md)
+
+## Feedback and contributions
+
+[Open an issue](https://github.com/Lucascacco/Nuska/issues) with your browser version, operating system, steps to reproduce and expected result. If possible, use the built-in demo so others can reproduce the problem without your private files.
+
+For pull requests, describe the change and how you tested it. For rendering changes, include a before-and-after comparison using the same input and settings.
+
+<details>
+<summary><strong>Developer setup and tests</strong></summary>
+
+Use Node.js 22 or later. Install FFmpeg and make sure both `ffmpeg` and `ffprobe` are on your PATH for the WebM tests.
 
 ```sh
 npm install --no-save --package-lock=false @napi-rs/canvas playwright
@@ -67,30 +95,21 @@ npm run test:ui
 node docs/tools/check-guide.mjs
 ```
 
-Usa Node.js 22 o successivo. Per la verifica del mux WebM con pacchetti reali servono anche `ffmpeg` e `ffprobe` nel PATH. Controlla il conteggio dei test saltati.
+Check the skipped-test count. To use existing installations, set `DITHER_CANVAS_MODULE`, `DITHER_PLAYWRIGHT_MODULE` or `DITHER_BROWSER_PATH` as needed. [Rebuild the illustrated guide](docs/tools/README.md).
 
-I test Canvas richiedono `@napi-rs/canvas` (oppure `DITHER_CANVAS_MODULE`); i test browser richiedono Playwright e Chromium (`DITHER_PLAYWRIGHT_MODULE`, `DITHER_BROWSER_PATH` opzionali). I test di immagini della guida si rigenerano con [queste istruzioni](docs/tools/README.md).
+</details>
 
-[Come segnalare un problema](docs/guida/problemi.md#come-segnalare-un-problema)
+## Author and licenses
 
-## Novità e verifiche della versione Stack
+Luca Scacchetti developed NUSKA with AI assistance for programming and testing.
 
-[Guida alle novità 4.0](docs/guida/stack-4.md)
+**[MIT](LICENSE)** covers the code, including the SVG interface icons, and the written documentation.
 
+**[CC0 1.0 Universal](https://creativecommons.org/publicdomain/zero/1.0/)** applies only to the demo materials listed below. To the extent of his rights, Luca Scacchetti dedicates these materials to the public domain.
 
-[Guida pratica a superfici e scansione](docs/guida/superfici-4.1.1.md)
+- The 15 PNG images in [the guide assets](docs/guida/assets/) and the synthetic image shown at startup.
+- [The demo video and its audio](examples/video-demo.webm).
+- The 12 example presets in [Mask Studio](examples/Mask-Studio-presets.json) and [Stack Studio](examples/Stack-Studio-3-presets.json).
+- The [Identity](examples/Identity.cube) and [Invert](examples/Invert.cube) example LUTs.
 
-## Sviluppo e licenza
-
-Luca Scacchetti ha sviluppato NUSKA con l’aiuto di strumenti di intelligenza artificiale per la programmazione e i test.
-
-Il codice, comprese le icone SVG dell’interfaccia, e la documentazione testuale sono distribuiti con [licenza MIT](LICENSE).
-
-Luca Scacchetti dedica al pubblico dominio con [CC0 1.0 Universale](https://creativecommons.org/publicdomain/zero/1.0/deed.it) esclusivamente i seguenti materiali dimostrativi, nei limiti dei diritti di cui dispone.
-
-- Le 15 immagini PNG in `docs/guida/assets/`, rigenerabili con `node docs/tools/build-guide.mjs`, e l’immagine sintetica mostrata all’avvio.
-- La clip con audio `examples/video-demo.webm`, generata con `docs/tools/demo.sh`.
-- I 12 preset di esempio in `examples/Mask-Studio-presets.json` e `examples/Stack-Studio-3-presets.json`.
-- Le due LUT di esempio `examples/Identity.cube` e `examples/Invert.cube`.
-
-La dedica riguarda i materiali generati. Gli script che li producono restano sotto licenza MIT. Nessuna delle due licenze concede diritti sul nome o sul marchio NUSKA.
+The [guide generator](docs/tools/build-guide.mjs) and [video generator](docs/tools/demo.sh) remain under MIT. Neither license grants rights to the NUSKA name or trademark.

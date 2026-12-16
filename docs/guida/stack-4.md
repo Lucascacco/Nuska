@@ -1,38 +1,19 @@
-# Stack 4.0 · novità
+# Stack 4 and project compatibility
 
-[← Indice](README.md)
+[Guide](README.md) · [Everyday controls](uso.md)
 
-Questa versione si concentra sullo Stack. Il programma apre direttamente la demo.
+## Build a stack
 
-## Una lavorazione completa
+Start with a source, adjust its tones, add a pattern and finish with a print texture. The editor processes each block in order. Select a block to edit it, drag it to reorder it or hold the bypass control to compare. Use Shift-click to select a range and group it. Open a group to edit its contents without flattening the result.
 
-1. Importa la foto principale e aggiungi regolazioni prima del retino.
-2. Inserisci un livello **Testo**. Apri **Modifica contenuto**, seleziona la sorgente Testo e scrivi il titolo.
-3. Aggiungi una deformazione dentro il livello: modifica soltanto il titolo. Torna allo Stack principale per regolare fusione e opacità.
-4. Seleziona un intervallo con Maiusc + clic e scegli **Raggruppa selezione**. Opacità e maschera del gruppo controllano insieme quei blocchi.
-5. Cattura una variante, assegnale un nome e sperimenta un **Look pronto** o il dado del randomizzatore.
-6. Controlla con **Verifica pixel finali** e **Dettaglio 100%**, poi esporta e salva il `.dstudio`.
+Use a layer for an independent source. Place its transform, pattern or texture inside the layer, then adjust the layer blend mode or mask from its parent. You can export a group preset and reuse it in another stack.
 
-## Cosa cambia
+## Opening older work
 
-| Area | Novità |
-| --- | --- |
-| Stack | Nomi personalizzati, inserimenti intermedi, gruppi annidati, effetti locali ai livelli, preset di gruppo con maschere. |
-| Inspector | Valori numerici, ritorno al valore di apertura, reset dei parametri, confronto tenendo premuto un pulsante. |
-| Browser | Miniature sulla composizione attuale, retini e quattro look modificabili; preferiti e ricerca. |
-| Anteprima | Bozza distinta dai pixel finali; verifica esplicita, nessun cambio automatico di passaggio, dimensioni visive stabili. |
-| Stampa | Carta e quattro inchiostri del CMYK personalizzabili, morbidezza dei bordi per i retini geometrici. |
-| Deformazioni | Bordi estesi, ripetuti, specchiati o trasparenti; bilineare con alpha premoltiplicato oppure pixel netti. |
-| Luce e grana | Glow selettivo in luce lineare con compressione delle alte luci; distribuzione della grana dei profili più vicina a una gaussiana. |
-| Precisione | Le regolazioni consecutive conservano valori frazionari prima di rasterizzare o applicare altri tipi di effetto. |
-| Salvataggio | Recupero automatico locale, indicatore delle modifiche, otto varianti nominate nel progetto; un gesto slider = un passo Undo. |
+Linear projects can open in Stack. A legacy graph with branching connections is rejected before the current image changes. Open that file in the earlier version that created it. Groups use project format 5, which older versions cannot open. Keep a copy of the original project before resaving.
 
-## Compatibilità
+Local recovery omits the original video and undo history. Keep your saved project and original footage together.
 
-Apri i progetti precedenti normalmente. Le catene lineari sono compatibili. Un progetto con collegamenti ramificati viene rifiutato prima di cambiare l’immagine corrente: aprilo nella versione precedente. I gruppi introducono il formato progetto 5; la vecchia versione non può aprirlo.
+## Limits
 
-Il recupero locale non contiene il video originale né la cronologia Undo e non è un backup trasferibile. Conserva il `.dstudio` e i filmati originali.
-
-## Limiti attuali
-
-32 blocchi per contenitore, 128 totali, 6 livelli di gruppi, 4 effetti temporali attivi. Rimangono i limiti di 24 MP e 16.384 pixel per lato. Il motore non è interamente HDR/16 bit: la precisione frazionaria riguarda le catene di regolazioni, mentre effetti e Canvas hanno ancora confini a 8 bit. Le miniature e la bozza non garantiscono la stessa trama del render finale; controllala al 100%.
+Each container supports 32 blocks. A project supports 128 blocks in total, six levels of groups and four active temporal effects. Output is limited to 24 MP and 16,384 pixels per side. Adjustment chains can retain fractional precision, but effects and Canvas still have 8-bit boundaries. Check the final pixels at 100% before export.

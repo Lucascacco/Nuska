@@ -1,17 +1,17 @@
-# Analogico
+# Analog
 
-[← Catalogo effetti](effetti.md) · [Guida](README.md)
+[← Effect catalog](effetti.md) · [Guide](README.md)
 
-![1: Analog Error; 2: VHS rovinata; 3: Statica TV; 4: Segnale composito · NTSC / PAL; 5: FM · sintetizzatore video; 6: Tracking / vertical hold; 7: Pellicola · polvere e trascinamento; 8: Pellicola · risposta colore](assets/analogico.png)
+![1: Analog Error; 2: Damaged VHS; 3: TV static; 4: Composite signal · NTSC / PAL; 5: FM · video synthesizer; 6: Tracking / vertical hold; 7: Film · dust and transport; 8: Film · color response](assets/analogico.png)
 
 ## 1. Analog Error
 
-Simula perdita di sincronismo analogico: contorni ondulati, canali separati e bande instabili. Parti da intensità 30–50; aumenta Perdita sincronismo per deformare la geometria, Separazione colore per le frange. Velocità agisce nel video o nell’animazione.
+Break horizontal sync to bend outlines. Raise color separation for fringes and adjust speed for motion.
 
-**Controlli disponibili:** Perdita sincronismo · Separazione colore · Bande di disturbo · Rumore · Velocità · Seed.
+**Controls** Sync loss · Color separation · Noise bands · Noise · Speed · Seed.
 
 <details>
-<summary>Valori dell’esempio</summary>
+<summary>Example settings</summary>
 
 ```json
 {
@@ -26,18 +26,18 @@ Simula perdita di sincronismo analogico: contorni ondulati, canali separati e ba
 
 </details>
 
-## 2. VHS rovinata
+## 2. Damaged VHS
 
-Ricrea tracking instabile, sbavature cromatiche e interruzioni del nastro. Parti da intensità 40; Tracking sposta le righe, Usura nastro introduce dropout e Sbavatura colore riduce la precisione cromatica. Non è un codec VHS reale.
+Choose Worn tape for stronger tracking errors. Increase color bleed, then add tape wear to break up edges.
 
-**Controlli disponibili:** Profilo VHS · Tracking · Sbavatura colore · Usura nastro · Rumore · Velocità · Seed.
+**Controls** VHS profile · Tracking · Color bleed · Tape wear · Noise · Speed · Seed.
 
 <details>
-<summary>Valori dell’esempio</summary>
+<summary>Example settings</summary>
 
 ```json
 {
-  "profile": "Classico",
+  "profile": "Classic",
   "tracking": 55,
   "bleed": 65,
   "dropout": 45,
@@ -49,14 +49,14 @@ Ricrea tracking instabile, sbavature cromatiche e interruzioni del nastro. Parti
 
 </details>
 
-## 3. Statica TV
+## 3. TV static
 
-Aggiunge disturbo televisivo mono o RGB all’immagine. Densità controlla la presenza del disturbo, Dimensione grana ne cambia la scala e Interferenze aggiunge bande. Per un segnale quasi perso aumenta intensità; per una texture leggera abbassala.
+Mix static into the signal. Use Mono for common noise across channels or RGB for colored speckles.
 
-**Controlli disponibili:** Densità · Dimensione grana · Interferenze · Colore · Velocità · Seed.
+**Controls** Density · Grain size · Interference · Color · Speed · Seed.
 
 <details>
-<summary>Valori dell’esempio</summary>
+<summary>Example settings</summary>
 
 ```json
 {
@@ -71,18 +71,18 @@ Aggiunge disturbo televisivo mono o RGB all’immagine. Densità controlla la pr
 
 </details>
 
-## 4. Segnale composito · NTSC / PAL
+## 4. Composite signal · NTSC / PAL
 
-Modella separatamente luminanza e crominanza in uno spazio YIQ. Perdita banda colore allarga la sbavatura orizzontale; Ritardo colore la sposta; Diafonia crea interferenze sui bordi. PAL alterna la fase e attenua la diafonia. È una simulazione artistica, non un encoder conforme agli standard TV. Parti da Broadcast pulito; aggiungi VHS rovinata dopo per simulare la registrazione su nastro.
+Select NTSC or PAL. Reduce color bandwidth for softer edges and adjust delay to shift color relative to brightness.
 
-**Controlli disponibili:** Profilo segnale · Standard · Perdita banda colore · Ritardo colore % · Diafonia luma / croma · Errore fase ° · Ringing dei contorni · Velocità · Seed.
+**Controls** Signal profile · Standard · Color bandwidth loss · Color delay % · Luma/chroma crosstalk · Phase error · Edge ringing · Speed · Seed.
 
 <details>
-<summary>Valori dell’esempio</summary>
+<summary>Example settings</summary>
 
 ```json
 {
-  "profile": "Classico",
+  "profile": "Classic",
   "standard": "NTSC",
   "bandwidth": 60,
   "delay": 0.6,
@@ -96,14 +96,14 @@ Modella separatamente luminanza e crominanza in uno spazio YIQ. Perdita banda co
 
 </details>
 
-## 5. FM · sintetizzatore video
+## 5. FM · video synthesizer
 
-Integra la luminanza lungo righe o colonne per modulare una portante. Deviazione FM ne altera la frequenza e il contrasto locale; Cicli portante stabilisce la densità delle bande. Diverso dai retini Modulazione X/Y: la struttura dipende dall’accumulo del segnale dell’immagine. Controlla sempre a pixel finali/100%: le portanti fitte possono aliasare nelle anteprime ridotte.
+Modulate a carrier with image brightness. Change carrier cycles for line spacing and deviation for relief.
 
-**Controlli disponibili:** Cicli portante · Deviazione FM · Fase ° · Scansione · Colore · Velocità · Seed.
+**Controls** Carrier cycles · FM Deviation · Phase ° · Scanning · Color · Speed · Seed.
 
 <details>
-<summary>Valori dell’esempio</summary>
+<summary>Example settings</summary>
 
 ```json
 {
@@ -121,12 +121,12 @@ Integra la luminanza lungo righe o colonne per modulare una portante. Deviazione
 
 ## 6. Tracking / vertical hold
 
-Sposta l’immagine con scorrimento verticale ripetuto, jitter delle righe e uno strappo localizzato. Posizione e Altezza strappo scelgono la fascia; Spostamento ne decide la deformazione. Velocità zero blocca il movimento; i bordi vengono ripetuti. Funziona anche su immagini ferme.
+Place the torn band with the position control. Increase its shift or add vertical drift for a slipping picture.
 
-**Controlli disponibili:** Posizione strappo % · Altezza strappo % · Spostamento strappo % · Scorrimento verticale % · Instabilità righe · Velocità · Seed.
+**Controls** Tear position % · Tear height % · Tear shift % · Vertical flow % · Line jitter · Speed · Seed.
 
 <details>
-<summary>Valori dell’esempio</summary>
+<summary>Example settings</summary>
 
 ```json
 {
@@ -142,14 +142,14 @@ Sposta l’immagine con scorrimento verticale ripetuto, jitter delle righe e uno
 
 </details>
 
-## 7. Pellicola · polvere e trascinamento
+## 7. Film · dust and transport
 
-Simula il trascinamento meccanico della pellicola: spostamenti del fotogramma, esposizione variabile, granelli di polvere e graffi. Il seed determina la disposizione; Nuovo seed la cambia senza alterare gli altri parametri. È separato dalla grana e dal colore film. Nel video Velocità anima difetti e instabilità; a zero li congela.
+Add gate movement, dust, scratches and exposure flicker. Preview several frames to see transport instability.
 
-**Controlli disponibili:** Instabilità fotogramma · Sfarfallio esposizione · Polvere · Graffi verticali · Velocità · Seed.
+**Controls** Frame instability · Exposure flicker · Dust · Vertical scratches · Speed · Seed.
 
 <details>
-<summary>Valori dell’esempio</summary>
+<summary>Example settings</summary>
 
 ```json
 {
@@ -164,18 +164,18 @@ Simula il trascinamento meccanico della pellicola: spostamenti del fotogramma, e
 
 </details>
 
-## 8. Pellicola · risposta colore
+## 8. Film · color response
 
-Quattro risposte cromatiche artistiche: Negativo caldo, Diapositiva, Sbiadita, Cross process. Intensità interviene sulla curva di densità, sul nero e sulle dominanti, non sulla trasparenza di un livello. Non sono profili di pellicole commerciali né trasformazioni colorimetriche calibrate. Applica prima di halation, grana e difetti meccanici.
+Choose a film response and adjust lifted blacks and highlight warmth. Compare against the original before adding grain.
 
-**Controlli disponibili:** Risposta · Contrasto curva · Nero sollevato · Calore luci.
+**Controls** Response · Contrast curve · Lifted blacks · Highlight warmth.
 
 <details>
-<summary>Valori dell’esempio</summary>
+<summary>Example settings</summary>
 
 ```json
 {
-  "profile": "Negativo caldo",
+  "profile": "Hot Negative",
   "contrast": 40,
   "fade": 12,
   "warmth": 25
@@ -184,4 +184,4 @@ Quattro risposte cromatiche artistiche: Negativo caldo, Diapositiva, Sbiadita, C
 
 </details>
 
-[↑ Catalogo effetti](effetti.md)
+[↑ Effect catalog](effetti.md)

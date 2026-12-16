@@ -1,42 +1,23 @@
-# Tre ricette guidate
+# Three recipes
 
-[← Indice](README.md) · [Problemi frequenti →](problemi.md)
+[Guide](README.md) · [Effect catalog](effetti.md)
 
-I valori sono punti di partenza: ogni foto richiede aggiustamenti. Salva il progetto prima di sperimentare.
+## Two-color print
 
-## Stampa a due colori
+1. Choose Bayer and try a dot size of 3. Set two contrasting ink and paper colors.
+2. Adjust brightness until detail returns to the shadows. Add **Paper and fibers** after the pattern at intensity 20.
+3. For heavier marks, add **Ink expansion** at 10–20. Inspect at 100%, export PNG and save a preset.
 
-**Modalità:** Stack. **Sorgente:** una foto con luci e ombre leggibili.
+## Luminous digital screen
 
-1. Aggiungi Luminosità / Contrasto prima del retino. Parti con contrasto +15; aumenta la luminosità se le ombre occupano tutto il frame.
-2. Scegli Halftone, Dimensione punto 2 e Passo cella 6–8.
-3. Usa Due colori: blu molto scuro e carta crema.
-4. Dopo il retino aggiungi Carta e fibre, intensità 20.
-5. Aggiungi Espansione inchiostro, intensità 10–20, soltanto se i punti devono apparire meno puliti.
-6. Controlla al 100% ed esporta PNG. Salva un preset per provare lo stesso stile su altre foto.
+1. Choose **Modulation X** with dot size 1–2 and cell pitch 6. Pick a dark palette with a bright accent.
+2. Add **Selective Glow** after the pattern. Try intensity 50, threshold 55, radius 3% and energy 2.
+3. Add **RGB separation** at 10–20. Set vertical scrolling to 2 cells per second.
+4. Choose **Assets → Animate image · 6 s** and preview three seconds before exporting WebM.
 
-Se i dettagli si chiudono, riduci dimensione punto o espansione inchiostro. Non risolvere ogni problema abbassando l’opacità: in quel caso riapparirebbe anche la fotografia continua.
+## Two treatments on one image
 
-## Retino luminoso digitale
-
-**Modalità:** Stack. **Sorgente:** soggetto chiaro su fondo scuro.
-
-1. Scegli Modulazione X; prova punto 1–2 e cella 6.
-2. Scegli una palette con ombre scure e un colore chiaro saturo, per esempio Notte elettrica.
-3. Aggiungi Glow selettivo dopo il retino: intensità 50, soglia 55, raggio 3%, energia 2.
-4. Aggiungi Separazione RGB a intensità 10–20.
-5. Per animare, imposta Scorrimento Y a 2 celle/s nel retino, poi Assets → Anima immagine.
-6. Prova una clip di tre secondi; esporta WebM se il movimento è corretto.
-
-Se il glow non appare, abbassa la soglia o schiarisci il colore più luminoso della palette. Se tutto diventa lattiginoso, alza la soglia o riduci energia/raggio.
-
-## Due trattamenti della stessa foto
-
-**Modalità:** Stack. **Obiettivo:** un lato retinato e uno continuo.
-
-1. Importa la foto e aggiungi il retino desiderato.
-2. Crea una maschera condivisa con componente Gradiente lineare.
-3. Assegna la maschera al retino: il lato nero conserva la foto, quello bianco applica il retino.
-4. Regola orientamento e sfumatura della maschera.
-5. Per includere altre regolazioni nello stesso trattamento, raggruppale con il retino e assegna la maschera al gruppo.
-6. Verifica i pixel finali, cattura due varianti nominate e salva il progetto.
+1. Import a photo and add a pattern. Create a linear gradient in a shared mask.
+2. Assign the mask to the pattern. Black keeps the photo, white applies the pattern. Rotate and feather the transition.
+3. To include other adjustments, group them with the pattern and assign the mask to the group instead.
+4. Check final pixels, capture two named variants and save the project.

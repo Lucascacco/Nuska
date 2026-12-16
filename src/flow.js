@@ -1,10 +1,10 @@
 import {defaults} from './engine.js?v=4.1.1';
 export const adjustmentSpecs={
- tone:{name:'Luminosità / Contrasto',params:{brightness:[0,-100,100],contrast:[0,-100,100]}},
- curves:{name:'Curve',params:{black:[0,0,255],shadows:[64,0,255],midtones:[128,0,255],highlights:[192,0,255],white:[255,0,255]}},
- saturation:{name:'Saturazione',params:{saturation:[0,-100,100]}},
- balance:{name:'Bilanciamento colore',params:{red:[0,-100,100],green:[0,-100,100],blue:[0,-100,100]}},
- exposure:{name:'Esposizione',params:{exposure:[0,-4,4,.1],gamma:[1,.2,3,.05]}}
+ tone:{name:'Brightness / Contrast',params:{brightness:[0,-100,100],contrast:[0,-100,100]}},
+ curves:{name:'Curves',params:{black:[0,0,255],shadows:[64,0,255],midtones:[128,0,255],highlights:[192,0,255],white:[255,0,255]}},
+ saturation:{name:'Saturation',params:{saturation:[0,-100,100]}},
+ balance:{name:'Color balance',params:{red:[0,-100,100],green:[0,-100,100],blue:[0,-100,100]}},
+ exposure:{name:'Exposure',params:{exposure:[0,-4,4,.1],gamma:[1,.2,3,.05]}}
 };
 export const patternKeys=['printSoftness','paperColor','inkColors','motionX','motionY','revealSpeed','levels','algorithm','dot','scale','contrast','brightness','gamma','intensity','mode','palette','seed','angle','cell','shapeSize','spacing','wave','bands','ascii'];
 let serial=0;

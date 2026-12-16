@@ -12,42 +12,44 @@ import {clamp,hash,mapSample,blurScalar,validateMap} from './masks.js?v=4.1.1';
 // Shared descriptors drive validation and controls; bounds cap iterative workloads.
 const n=(label,value,min,max,step=1)=>({label,value,min,max,step});
 const choice=(label,value,options)=>({label,value,options});
-const pivot={x:n('Perno X %',50,0,100),y:n('Perno Y %',50,0,100)};
+const pivot={x:n('Pivot X %',50,0,100),y:n('Pivot Y %',50,0,100)};
 export const studioSpecs={
  ...analogSpecs,...signalSpecs,...printSpecs,...surfaceSpecs,...risoSpecs,...gridSpecs,...acidSpecs,...neonSpecs,...glassSpecs,
- scaleXY:{name:'Scala X / Y',group:'Distorsione',params:{...pivot,horizontal:n('Scala X %',125,5,400),vertical:n('Scala Y %',85,5,400)}},
- skew:{name:'Inclinazione / Shear',group:'Distorsione',params:{...pivot,angle:n('Inclinazione °',20,-75,75),axis:choice('Asse','X',['X','Y'])}},
- lensWarp:{name:'Lente / Bulge e Pinch',group:'Distorsione',params:{...pivot,radius:n('Raggio % del lato corto',50,1,150),strength:n('Rigonfiamento',65,-100,100)}},
- waveWarp:{name:'Wave Warp',group:'Distorsione',params:{amplitude:n('Ampiezza %',8,0,50),cycles:n('Cicli',3,.25,20,.25),phase:n('Fase °',0,-180,180),axis:choice('Asse','X',['X','Y'])}},
- lumamesh:{name:'Luma Mesh / Rutt-Etra',group:'Superfici',params:{mode:choice('Disegno','lines',['lines','points','mesh']),density:n('Densità',70,12,160),height:n('Rilievo %',25,0,70),tilt:n('Inclinazione',35,0,80),color:choice('Colore','source',['source','white','green'])}},
- relief:{name:'Bassorilievo / luce',group:'Superfici',params:{depth:n('Profondità',5,0,20,.1),angle:n('Luce °',-45,-180,180),softness:n('Morbidezza',2,0,10),finish:choice('Finitura','source',['plaster','paper','metal','source'])}},
- reaction:{name:'Reaction diffusion',group:'Organico',params:{iterations:n('Iterazioni',500,1,600),scale:n('Risoluzione simulazione',180,48,320),feed:n('Feed',.036,.01,.09,.001),kill:n('Kill',.058,.03,.08,.001),color:choice('Colori','source',['source','mono'])}},
- automata:{name:'Automi cellulari',group:'Organico',params:{cells:n('Celle sul lato lungo',120,20,240),steps:n('Generazioni',8,0,80),threshold:n('Soglia',50,0,100),rule:choice('Regola','life',['life','seeds','majority']),color:choice('Colori','source',['source','mono'])}},
- stretch:{name:'Pixel stretch',group:'Distorsione',params:{angle:n('Direzione °',0,-180,180),position:n('Linea campionamento %',50,0,100),width:n('Fascia campionata %',1,0,100),reach:n('Estensione %',100,0,100)}},
- displace:{name:'Displacement map',group:'Distorsione',params:{x:n('Spostamento X %',8,-40,40),y:n('Spostamento Y %',8,-40,40),scale:n('Ripetizione mappa',1,.25,10,.25),edge:choice('Bordi','clamp',['clamp','repeat','mirror']),maskData:{value:null,asset:true}}},
- kaleido:{name:'Kaleidoscope',group:'Composizione',params:{sectors:n('Settori',6,2,24),angle:n('Rotazione °',0,-180,180),zoom:n('Zoom',1,.2,4,.1),x:n('Centro X %',50,0,100),y:n('Centro Y %',50,0,100)}},
- stained:{name:'Vetrata / mosaico irregolare',group:'Superfici',params:{density:n('Tessere sul lato lungo',35,5,100),jitter:n('Irregolarità',80,0,100),border:n('Fuga %',10,0,40)}},
- stitch:{name:'Ricamo / cross-stitch',group:'Segno',params:{density:n('Punti sul lato lungo',80,10,200),width:n('Spessore filo %',18,4,45),levels:n('Livelli colore',6,2,16)}},
- halation:{name:'Halation',group:'Luce',params:{profile:choice('Profilo alone','Classico',['Classico','Bordo pellicola']),threshold:n('Soglia luci',70,0,100),radius:n('Raggio %',2,.1,10,.1),warmth:n('Calore',85,0,100)}},
- streak:{name:'Anamorphic streaks',group:'Luce',params:{threshold:n('Soglia luci',75,0,100),length:n('Lunghezza %',15,1,50),angle:n('Angolo °',0,-180,180)}},
- crt:{name:'CRT / fosfori',group:'Digitale',params:{profile:choice('Profilo CRT','Classico',['Classico','Luce diffusa']),screen:choice('Geometria CRT','Originale',['Originale','Sferica']),phosphor:n('Maschera fosfori (Diffuso)',45,0,100),peripheral:n('Usura ai bordi',0,0,100),density:n('Righe sul lato lungo',280,40,700),curve:n('Curvatura',20,0,100),bloom:n('Diffusione luce',25,0,100)}},
- slitscan:{name:'Slit-scan temporale',group:'Video / tempo',temporal:true,params:{frames:n('Memoria in frame',12,2,24),angle:n('Direzione °',90,-180,180)}},
- echo:{name:'Time echo / scie',group:'Video / tempo',temporal:true,params:{frames:n('Memoria in frame',8,2,24),decay:n('Persistenza',70,0,95)}},
- feedback:{name:'Feedback / tunnel',group:'Video / tempo',temporal:true,params:{decay:n('Persistenza',80,0,98),zoom:n('Zoom per frame %',102,90,110,.1),angle:n('Rotazione per frame °',1,-10,10,.1)}},
- motion:{name:'Motion extraction',group:'Video / tempo',temporal:true,params:{threshold:n('Soglia movimento',10,0,100),gain:n('Amplificazione',4,1,20)}},
- flow:{name:'Optical-flow melting · blocchi',group:'Video / tempo',temporal:true,params:{block:n('Blocchi sul lato lungo',45,12,100),distance:n('Ricerca movimento px',4,1,8),decay:n('Persistenza',85,0,98)}}
+ scaleXY:{name:'Scale X / Y',group:'Distortion',params:{...pivot,horizontal:n('Scale X %',125,5,400),vertical:n('Scale Y %',85,5,400)}},
+ skew:{name:'Inclination / Shear',group:'Distortion',params:{...pivot,angle:n('Inclination °',20,-75,75),axis:choice('Axis','X',['X','Y'])}},
+ lensWarp:{name:'Lens / Bulge and Pinch',group:'Distortion',params:{...pivot,radius:n('Radius (% of short edge)',50,1,150),strength:n('Bulge',65,-100,100)}},
+ waveWarp:{name:'Wave Warp',group:'Distortion',params:{amplitude:n('Amplitude %',8,0,50),cycles:n('Cycle',3,.25,20,.25),phase:n('Phase °',0,-180,180),axis:choice('Axis','X',['X','Y'])}},
+ lumamesh:{name:'Luma Mesh / Rutt-Etra',group:'Surfaces',params:{mode:choice('Drawing','lines',['lines','points','mesh']),density:n('Density',70,12,160),height:n('Relief %',25,0,70),tilt:n('Inclination',35,0,80),color:choice('Color','source',['source','white','green'])}},
+ relief:{name:'Bas-relief/light',group:'Surfaces',params:{depth:n('Depth',5,0,20,.1),angle:n('Light °',-45,-180,180),softness:n('Softness',2,0,10),finish:choice('Finish','source',['plaster','paper','metal','source'])}},
+ reaction:{name:'Reaction diffusion',group:'Organic',params:{iterations:n('Iterations',500,1,600),scale:n('Simulation resolution',180,48,320),feed:n('Feed',.036,.01,.09,.001),kill:n('Kill',.058,.03,.08,.001),color:choice('Colors','source',['source','mono'])}},
+ automata:{name:'Cellular automata',group:'Organic',params:{cells:n('Cells on the long side',120,20,240),steps:n('Generations',8,0,80),threshold:n('Threshold',50,0,100),rule:choice('Rule','life',['life','seeds','majority']),color:choice('Colors','source',['source','mono'])}},
+ stretch:{name:'Pixel stretch',group:'Distortion',params:{angle:n('Direction °',0,-180,180),position:n('Sample line %',50,0,100),width:n('Sample band %',1,0,100),reach:n('Extension %',100,0,100)}},
+ displace:{name:'Displacement map',group:'Distortion',params:{x:n('Shift X %',8,-40,40),y:n('Shift Y %',8,-40,40),scale:n('Map repetition',1,.25,10,.25),edge:choice('Edges','clamp',['clamp','repeat','mirror']),maskData:{value:null,asset:true}}},
+ kaleido:{name:'Kaleidoscope',group:'Composition',params:{sectors:n('Sectors',6,2,24),angle:n('Rotation °',0,-180,180),zoom:n('Zoom',1,.2,4,.1),x:n('Center X %',50,0,100),y:n('Center Y %',50,0,100)}},
+ stained:{name:'Stained glass / irregular mosaic',group:'Surfaces',params:{density:n('Tiles on long edge',35,5,100),jitter:n('Irregularity',80,0,100),border:n('Gap %',10,0,40)}},
+ stitch:{name:'Embroidery / cross-stitch',group:'Mark',params:{density:n('Stitches on long edge',80,10,200),width:n('Thread thickness %',18,4,45),levels:n('Color levels',6,2,16)}},
+ halation:{name:'Halation',group:'Light',params:{profile:choice('Halo profile','Classic',['Classic','Film Edge']),threshold:n('Highlight threshold',70,0,100),radius:n('Radius %',2,.1,10,.1),warmth:n('Warmth',85,0,100)}},
+ streak:{name:'Anamorphic streaks',group:'Light',params:{threshold:n('Highlight threshold',75,0,100),length:n('Length %',15,1,50),angle:n('Angle °',0,-180,180)}},
+ crt:{name:'CRT / phosphors',group:'Digital',params:{profile:choice('CRT profile','Classic',['Classic','Diffused light']),screen:choice('CRT geometry','Original',['Original','Spherical']),phosphor:n('Phosphor mask (Diffuse)',45,0,100),peripheral:n('Edge wear',0,0,100),density:n('Rows on the long side',280,40,700),curve:n('Curve',20,0,100),bloom:n('Light diffusion',25,0,100)}},
+ slitscan:{name:'Time Slit-scan',group:'Video / time',temporal:true,params:{frames:n('Frame history',12,2,24),angle:n('Direction °',90,-180,180)}},
+ echo:{name:'Time echo / trails',group:'Video / time',temporal:true,params:{frames:n('Frame history',8,2,24),decay:n('Persistence',70,0,95)}},
+ feedback:{name:'Feedback / tunnel',group:'Video / time',temporal:true,params:{decay:n('Persistence',80,0,98),zoom:n('Zoom per frame %',102,90,110,.1),angle:n('Rotation per frame °',1,-10,10,.1)}},
+ motion:{name:'Motion extraction',group:'Video / time',temporal:true,params:{threshold:n('Motion threshold',10,0,100),gain:n('Amplification',4,1,20)}},
+ flow:{name:'Optical-flow melting · blocks',group:'Video / time',temporal:true,params:{block:n('Blocks on long edge',45,12,100),distance:n('Motion search px',4,1,8),decay:n('Persistence',85,0,98)}}
 };
-for(const type of ['scaleXY','skew','lensWarp','waveWarp','stretch','displace','kaleido'])Object.assign(studioSpecs[type].params,{edge:choice('Bordi','clamp',['clamp','repeat','mirror','transparent']),sampling:choice('Campionamento','linear',['linear','nearest'])});
+for(const type of ['scaleXY','skew','lensWarp','waveWarp','stretch','displace','kaleido'])Object.assign(studioSpecs[type].params,{edge:choice('Edges','clamp',['clamp','repeat','mirror','transparent']),sampling:choice('Sampling','linear',['linear','nearest'])});
 export const studioCatalog=Object.fromEntries(Object.entries(studioSpecs).map(([k,v])=>[k,{name:v.name,group:v.group}]));
 export const studioDefaults=Object.fromEntries(Object.entries(studioSpecs).map(([k,v])=>[k,Object.fromEntries(Object.entries(v.params).map(([key,s])=>[key,s.value]))]));
-export function validateStudio(e){const p={...studioDefaults[e.type],...e.params};for(const[k,d]of Object.entries(studioSpecs[e.type].params)){if(d.asset){validateMap(p[k]);continue;}if(d.color){if(typeof p[k]!=='string'||!/^#[0-9a-f]{6}$/i.test(p[k]))throw Error('Colore non valido: '+k);p[k]=p[k].toLowerCase();continue;}if(d.options?!d.options.includes(p[k]):!Number.isFinite(p[k])||p[k]<d.min||p[k]>d.max)throw Error('Parametro '+k+' non valido');}return {...e,params:p};}
+// Accept option labels stored by the original Italian release.
+const legacyOptions={"Classico": "Classic", "Nastro consumato": "Worn tape", "Ricezione morbida": "Soft reception", "Negativo caldo": "Hot Negative", "Diapositiva": "Slide", "Sbiadita": "Faded", "Cross process": "Cross-process", "Istantanea": "Instant", "Normale": "Normal", "Tangente": "Tangent", "Testina": "Print head", "Ondulata": "Undulating", "Carta fine": "Fine paper", "Morbido": "Soft", "A scatti": "Stepped", "Composita": "Composite", "Solo ombre": "Only shadows", "Solo toni caldi": "Only warm tones", "Solo mezzitoni": "Midtones only", "Regolare": "Regular", "Porosa": "Porous", "Per fasce": "Bands", "A scacchiera": "Chessboard", "Colore": "Color", "Trasparente": "Transparent", "Direzionale": "Directional", "Doppio contorno": "Double outline", "Bordo pellicola": "Film Edge", "Luce diffusa": "Diffused light", "Originale": "Original", "Sferica": "Spherical"};
+export function validateStudio(e){const p={...studioDefaults[e.type],...e.params};for(const[k,d]of Object.entries(studioSpecs[e.type].params)){if(d.asset){validateMap(p[k]);continue;}if(d.color){if(typeof p[k]!=='string'||!/^#[0-9a-f]{6}$/i.test(p[k]))throw Error('Invalid color: '+k);p[k]=p[k].toLowerCase();continue;}if(d.options && Object.hasOwn(legacyOptions,p[k]) && d.options.includes(legacyOptions[p[k]]))p[k]=legacyOptions[p[k]];if(d.options?!d.options.includes(p[k]):!Number.isFinite(p[k])||p[k]<d.min||p[k]>d.max)throw Error('Parameter '+k+' invalid');}return {...e,params:p};}
 const lum=(s,i)=>(s[i]*.2126+s[i+1]*.7152+s[i+2]*.0722)/255;
 const sample=sampleChannel;
 // Keep display glow neutral and independent of the RGB phosphor mask.
 function diffuseCRT(src,out,w,h,p,a){
  const period=Math.max(w,h)/p.density,short=Math.min(w,h),mask=a*p.phosphor/100*clamp((period-2.4)/2.6);
  const scanStrength=a*.22*clamp((period-1.6)/1.8);
- const curvature=p.curve/100*a,sphere=p.screen==='Sferica';
+ const curvature=p.curve/100*a,sphere=p.screen==='Spherical';
  const wear=p.peripheral/100*a;
  const stretch=.89*curvature,aspect=w>=h?[1,h/w]:[w/h,1],maxR2=aspect[0]**2+aspect[1]**2;
  const energy=p.bloom/100*a,emission=energy?new Float32Array(w*h):null;
@@ -116,7 +118,7 @@ export function studioFrame(src,w,h,e,seed=42){if(risoSpecs[e.type])return print
  if(e.type==='stained'||e.type==='stitch')p.density=long/(1+(long/p.density-1)*a);
  if(e.type==='stained')p.border*=a;
  if(e.type==='stitch'){p.width*=a;p.levels=Math.round(256+(p.levels-256)*a);}
- if(e.type==='crt'){if(p.profile==='Luce diffusa')return diffuseCRT(src,out,w,h,p,a);p.curve*=a;p.bloom*=a;}
+ if(e.type==='crt'){if(p.profile==='Diffused light')return diffuseCRT(src,out,w,h,p,a);p.curve*=a;p.bloom*=a;}
 
  if(['scaleXY','skew','lensWarp','waveWarp'].includes(e.type)){
   const cx=(w-1)*p.x/100,cy=(h-1)*p.y/100;
@@ -168,7 +170,7 @@ export function studioFrame(src,w,h,e,seed=42){if(risoSpecs[e.type])return print
   }
  }else if(e.type==='lumamesh'){
  const canvas=new OffscreenCanvas(w,h),ctx=canvas.getContext('2d');ctx.fillStyle='#080a10';ctx.fillRect(0,0,w,h);const dx=long/p.density,dy=dx*1.4;ctx.lineWidth=Math.max(.6,long/1000);for(let y=0;y<h;y+=dy){let previous=null;for(let x=0;x<w;x+=dx){const l=lum(src,(Math.floor(y)*w+Math.floor(x))*4),xx=w/2+(x-w/2)*(1-p.tilt/150),yy=h*.08+y*(1-p.tilt/130)-l*h*p.height/100+h*p.height/200,i=(Math.floor(y)*w+Math.floor(x))*4;ctx.strokeStyle=ctx.fillStyle=p.color==='white'?'#ffffff':p.color==='green'?'#9dffba':`rgb(${src[i]},${src[i+1]},${src[i+2]})`;if(p.mode==='points')ctx.fillRect(xx,yy,Math.max(1,dx*.2),Math.max(1,dx*.2));else if(previous){ctx.beginPath();ctx.moveTo(...previous);ctx.lineTo(xx,yy);ctx.stroke();}if(p.mode==='mesh'&&y>=dy){const ly=lum(src,(Math.floor(y-dy)*w+Math.floor(x))*4),py=h*.08+(y-dy)*(1-p.tilt/130)-ly*h*p.height/100+h*p.height/200;ctx.beginPath();ctx.moveTo(xx,py);ctx.lineTo(xx,yy);ctx.stroke();}previous=[xx,yy];}}out.set(ctx.getImageData(0,0,w,h).data);
- }else if(e.type==='halation'&&p.profile==='Bordo pellicola'){
+ }else if(e.type==='halation'&&p.profile==='Film Edge'){
   // Two diffusion scales, using only above-threshold, visible source pixels.
   const source=new Float32Array(w*h),threshold=p.threshold/100;
   const radius=Math.max(1,Math.round(short*p.radius/100));
