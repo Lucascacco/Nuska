@@ -8,6 +8,7 @@ import {initAsciiUI} from './ascii-ui.js?v=4.1.1';
 import {fitSize,isResizeObserverWarning} from './viewport.js?v=4.1.1';
 import {WorkerTask} from './worker-task.js?v=4.1.1';
 import {initLab,renderEffectStack} from './lab.js?v=4.2.0';
+import {outputLimit,maximum,fits} from './output-limit.js';
 import {defaults,validateSettings,dimensions} from './engine.js?v=4.1.1';
 const $=s=>document.querySelector(s),canvas=$('#original'),result=$('#result'),status=$('#status');
 const editListeners=[],syncListeners=[],sourceListeners=[],renderListeners=[];let lastRendered=-1;
@@ -105,8 +106,8 @@ divider.onpointerdown=e=>{if(e.button!==0)return;e.preventDefault();divider.setP
 divider.onpointermove=e=>{if(divider.hasPointerCapture(e.pointerId))dragComparison(e);};
 let historyTimer,comparePath=null;
  const finalButton=document.createElement('button');finalButton.id='finalPreview';finalButton.textContent='Check final pixels';$('#previewQuality').after(finalButton);finalButton.onclick=async()=>{if(!source||bulkBusy||videoBusy)return;const scale=Number($('#exportSize').value);
- if(source.width*source.height*scale*scale>24000000||Math.max(source.width,source.height)*scale>16384){
-  status.textContent='Export scale over the limit · choose a lower scale';return;
+ const limit=outputLimit(source.width,source.height,scale);if(limit){
+  status.textContent=limit;return;
  }
  clearTimeout(previewTimer);previewWorker?.cancel();releaseDraft();revision++;finalButton.disabled=true;status.textContent='Calculation of final pixels...';try{await render(true);}finally{finalButton.disabled=false;}};
  const inspectButton=document.createElement('button');inspectButton.id='inspectPixels';inspectButton.textContent='100% detail';finalButton.after(inspectButton);inspectButton.onclick=async()=>{await finalButton.onclick();if(finalRevision===revision){$('#zoom').value='1';fit();}};
@@ -117,7 +118,7 @@ async function render(exact=false){
  const maxEdge=+$('#previewQuality').value;
  const factor=Number($('#exportSize').value);
  const size=exact?[source.width*factor,source.height*factor]:dimensions(source.width,source.height,maxEdge);
- if(exact&&(size[0]*size[1]>24000000||Math.max(...size)>16384)){status.textContent+=' · Scale export beyond the limit';return;}
+ if(exact){const limit=outputLimit(source.width,source.height,factor);if(limit){status.textContent=limit;return;}}
  // Downsample before copying; never duplicate the full source for a preview.
  if(exact){bitmap=await createImageBitmap(source);}else{const preview=new OffscreenCanvas(size[0],size[1]),previewContext=preview.getContext('2d');
  previewContext.imageSmoothingEnabled=true;previewContext.imageSmoothingQuality='high';previewContext.drawImage(source,0,0,...size);
@@ -149,26 +150,54 @@ async function render(exact=false){
 }
 
 function previewSettings(){if(!comparePath)return settings;const copy=structuredClone(settings);let scope=copy;for(const id of comparePath.slice(0,-1)){scope=scope.nodes?.find(n=>n.id===id)?.settings;if(!scope)return settings;}const n=scope.nodes?.find(n=>n.id===comparePath.at(-1));if(n)n.enabled=false;return copy;}
-function outputInfo(){if(!source)return;const f=+$('#exportSize').value;$('#outputInfo').textContent=`${source.width*f} × ${source.height*f} px ${exportFormat.value==='png'?'PNG RGBA':exportFormat.value==='jpg'?'JPG · white background':'Vector SVG'}`;}
+function outputInfo(){
+ if(!source)return;
+ const f=+$('#exportSize').value,format=exportFormat.value;
+ const limit=outputLimit(source.width,source.height,f);
+ const label=format==='png'?'PNG RGBA':format==='jpg'?'JPG · white background':'SVG · up to 150,000 segments';
+ $('#outputInfo').textContent=(limit||`${source.width*f} × ${source.height*f} px`)+' '+label;
+ maxButton.hidden=!limit;
+ maxButton.disabled=exporting||!limit;
+ maxButton.onclick=null;
+ if(limit){
+  const original=source,best=maximum(source.width,source.height);
+  maxButton.textContent=`Export at maximum size · ${best.w} × ${best.h} px · ${format==='black'?'Black SVG':format.toUpperCase()}`;
+  maxButton.onclick=()=>{
+   if(original!==source||format!==exportFormat.value||f!==+$('#exportSize').value){outputInfo();return;}
+   return exportImage(best);
+  };
+ }
+}
 async function installSource(bitmap,name,options={}){if(videoBusy&&!options.videoFrame){bitmap.close();throw Error('Wait or cancel the video rendering');}importVersion++;revision++;previewWorker?.cancel();releaseDraft();source?.close();source=bitmap;if(!options.demo&&document.body.classList.contains('opening-demo')){document.body.classList.remove('opening-demo');view='processed';updateView();}sourceTime=options.videoFrame?options.time:undefined;sourceName=options.videoFrame?name:name.replace(/\.[^.]+$/,'');const [w,h]=dimensions(source.width,source.height,1400);canvas.width=w;canvas.height=h;result.width=w;result.height=h;canvas.getContext('2d').drawImage(source,0,0,w,h);result.getContext('2d').clearRect(0,0,w,h);$('#fileInfo').textContent=`${name} · ${source.width} × ${source.height} px`;fit();outputInfo();sourceListeners.forEach(fn=>fn(options));schedule();}
 async function importFile(file){if(!file)return;if(videoBusy||videoTools?.isLoading()){status.textContent='Wait or cancel the video operation';return;}const version=++importVersion;if(file.type.startsWith('video/')||/\.(mp4|webm|mov|m4v)$/i.test(file.name)){try{await videoTools.load(file);}catch(e){status.textContent=e.message;}return;}if(!['image/jpeg','image/png','image/webp'].includes(file.type)){status.textContent='Unsupported format. Use JPG, PNG or WebP.';return;}if(file.size>100*1024*1024){status.textContent='Files over 100 MB: reduce the source.';return;}try{const bitmap=await createImageBitmap(file);if(version!==importVersion){bitmap.close();return;}if(bitmap.width*bitmap.height>80000000){bitmap.close();throw Error('Source over 80 megapixels. Reduce the image.');}await installSource(bitmap,file.name);}catch(e){if(version===importVersion)status.textContent='Import: '+e.message;}}
 $('#open').onclick=$('#drop').onclick=()=>$('#file').click();$('#file').onchange=e=>{importFile(e.target.files[0]);e.target.value='';};document.addEventListener('dragover',e=>{if(!e.dataTransfer?.types.includes('Files'))return;e.preventDefault();$('#stage').classList.add('dragging');});document.addEventListener('dragleave',e=>{if(!e.relatedTarget)$('#stage').classList.remove('dragging');});document.addEventListener('drop',e=>{if(!e.dataTransfer?.types.includes('Files'))return;e.preventDefault();$('#stage').classList.remove('dragging');importFile(e.dataTransfer.files[0]);});
 function download(blob,name){const u=URL.createObjectURL(blob),a=document.createElement('a');a.href=u;a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(u),10000);}
 $('#exportSize').onchange=()=>{outputInfo();schedule();};
 const exportFormat=document.createElement('select');exportFormat.ariaLabel='Export format';for(const [v,label]of [['png','PNG · transparency'],['jpg','JPG · 95% quality'],['svg','SVG · all colors'],['black','SVG · only black on transparent']])exportFormat.add(new Option(label,v));$('#export').before(exportFormat);$('#export').textContent='Export image ↗';exportFormat.onchange=outputInfo;
+const maxButton=document.createElement('button');
+maxButton.id='exportMaximum';
+maxButton.hidden=true;
+// The toolbar cancel action is outside the modal dialog.
+const cancelInPanel=document.createElement('button');
+cancelInPanel.id='cancelInPanel';
+cancelInPanel.textContent='Cancel export';
+cancelInPanel.hidden=true;
+$('#outputInfo').after(maxButton,cancelInPanel);
 let exportTask,exportController;
-$('#cancelExport').onclick=()=>{
+cancelInPanel.onclick=$('#cancelExport').onclick=()=>{
  exportController?.abort();
  exportTask?.cancel();
 };
-$('#export').onclick=async()=>{
+$('#export').onclick=()=>exportImage();
+async function exportImage(proposal){
  if(!source||exporting||bulkBusy||videoBusy)return;
- const factor=+$('#exportSize').value,w=source.width*factor,h=source.height*factor;
- if(w*h>24000000||w>16384||h>16384){status.textContent='Maximum export: 24 MP and 16384 px per side. Choose a lower scale.';return;}
+ const scale=+$('#exportSize').value;
+ const {factor,w,h}=proposal??{factor:scale,w:source.width*scale,h:source.height*scale};
+ if(!fits(w,h)){outputInfo();status.textContent=outputLimit(source.width,source.height,scale);return;}
  const snapshot=structuredClone(settings),name=sourceName,time=sourceTime,format=exportFormat.value,ext=['black','svg'].includes(format)?'svg':format;let bitmap;
  exportController=new AbortController();
  const {signal}=exportController;
- exporting=true;$('#export').disabled=true;$('#cancelExport').hidden=false;$('#export').textContent='Export...';
+ exporting=true;maxButton.disabled=true;$('#export').disabled=true;cancelInPanel.hidden=$('#cancelExport').hidden=false;$('#export').textContent='Export...';
  try{
  if(format==='png'&&finalRevision===revision&&result.width===w&&result.height===h){
   const blob=await new Promise(resolve=>result.toBlob(resolve,'image/png'));
@@ -183,7 +212,7 @@ $('#export').onclick=async()=>{
  if(!m.blob)throw Error('No file returned by the engine');
  download(m.blob,name+'-nuska.'+ext);status.textContent=`${ext.toUpperCase()} exported · ${w} × ${h} px${m.warnings?.length?' · '+m.warnings.join(' / '):''}`;
  }catch(e){status.textContent=e.name==='AbortError'?'Export cancelled':'Export interrupted: '+e.message;}
- finally{try{bitmap?.close();}catch{}exportTask?.cancel();exportTask=null;exportController=null;exporting=false;$('#export').disabled=false;$('#cancelExport').hidden=true;$('#export').textContent='Export image ↗';}
+ finally{try{bitmap?.close();}catch{}exportTask?.cancel();exportTask=null;exportController=null;exporting=false;outputInfo();$('#export').disabled=false;cancelInPanel.hidden=$('#cancelExport').hidden=true;$('#export').textContent='Export image ↗';}
 };
 
 const storageKey='dither-studio-presets-v4';let presets=[];try{presets=JSON.parse(localStorage.getItem(storageKey)??localStorage.getItem('dither-studio-presets-v3')??localStorage.getItem('dither-studio-presets-v1')??'[]');if(!Array.isArray(presets))presets=[];presets=presets.filter(p=>{try{validateSettings(p.settings);return typeof p.name==='string';}catch{return false;}});}catch{status.textContent='Preset Archives not available';}
