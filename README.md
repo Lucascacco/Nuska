@@ -10,7 +10,7 @@ Turn a photograph into a two-color print, draw a scene with ASCII characters or 
 
 ![Nine NUSKA variations on a punk portrait, a Doberman and orange lilies, using halftones, dithering, analog distortion and print effects](docs/assets/nuska-examples.png)
 
-Three AI-generated images, nine variations made in NUSKA. The top row shows halftone dots, Bayer dithering and Floyd–Steinberg error diffusion. The next two rows combine effects.
+All nine examples were processed with NUSKA. The top row shows halftone dots, Bayer dithering and Floyd–Steinberg error diffusion. The next two rows combine effects.
 
 [Explore 27 modes](docs/guida/retini-tavole.md) · [Browse the effects catalog](docs/guida/effetti.md)
 
@@ -100,6 +100,8 @@ Check the skipped-test count. To use existing installations, set `DITHER_CANVAS_
 </details>
 
 ## Author and licenses
+
+The [example grid](docs/assets/nuska-examples.png) uses three AI-generated source images. NUSKA was used to apply the effects shown.
 
 Luca Scacchetti developed NUSKA with AI assistance for programming and testing.
 
