@@ -115,3 +115,5 @@ Luca Scacchetti developed NUSKA with AI assistance for programming and testing.
 - The [Identity](examples/Identity.cube) and [Invert](examples/Invert.cube) example LUTs.
 
 The [guide generator](docs/tools/build-guide.mjs) and [video generator](docs/tools/demo.sh) remain under MIT. The NUSKA name, [logo](docs/assets/nuska.svg) and trademarks are excluded from these licenses.
+
+Bundled fonts retain their [individual licenses](fonts/README.md). Local font files are never included in the download.

@@ -9,6 +9,11 @@ import {renderAscii} from './ascii.js?v=4.1.1';
 import {processFrame,validateSettings,applyEffects} from './engine.js?v=4.1.1';
 import {effectCatalog} from './materials.js?v=4.1.1';
 function overlays(ctx,items,w,h){for(const o of items){if(!o.enabled)continue;ctx.save();ctx.globalAlpha=o.opacity/100;ctx.translate(o.x/100*w,o.y/100*h);ctx.rotate(o.rotation*Math.PI/180);ctx.fillStyle=ctx.strokeStyle=o.color;const size=o.size/100*Math.min(w,h);if(o.kind==='text'){ctx.font=`700 ${size}px Arial, sans-serif`;ctx.textBaseline='middle';ctx.fillText(o.text,0,0,w*2);}if(o.kind==='circle'){ctx.beginPath();ctx.arc(0,0,size/2,0,Math.PI*2);ctx.fill();}if(o.kind==='rectangle')ctx.fillRect(-size/2,-size/4,size,size/2);if(o.kind==='line'){ctx.lineWidth=Math.max(1,size/30);ctx.beginPath();ctx.moveTo(-size/2,0);ctx.lineTo(size/2,0);ctx.stroke();}ctx.restore();}}
+// Wrap existing RGBA bytes directly where the canvas implementation permits it.
+function frameFor(ctx,data,w,h){
+ if(typeof ImageData==='function'&&data instanceof Uint8ClampedArray)return new ImageData(data,w,h);
+ const frame=ctx.createImageData(w,h);frame.data.set(data);return frame;
+}
 export async function renderPipeline(m,videoState=null){
  const s=validateSettings(m.settings),[w,h]=m.size,warnings=[];
  if(!Number.isInteger(w)||!Number.isInteger(h)||w<1||h<1||w*h>24000000||w>16384||h>16384)throw Error('Size render invalid');
@@ -16,7 +21,7 @@ export async function renderPipeline(m,videoState=null){
  const maps=new Map(m.maskMaps||[]);
  const runStage=async(data,effects)=>{let out=data;for(const e of effects){try{if(!e.enabled)continue;if(studioSpecs[e.type]?.temporal&&!videoState){warnings.push(studioSpecs[e.type].name+': visible in the video preview and in the export, not on the single frame');continue;}const key=s.effects.indexOf(e);if(videoState&&!videoState.has(key))videoState.set(key,{});out=await applyEffectsAsync(out,w,h,[e],s.seed,m.ratio,{warnings,mask:maps.get(e.maskRef),temporal:videoState?.get(key),time:m.time});}catch(error){warnings.push((effectCatalog[e.type]?.name||e.type)+': effect skipped ('+error.message+')');}}return out;};
  const full=new OffscreenCanvas(w,h),ctx=full.getContext('2d',{willReadFrequently:true});ctx.drawImage(m.bitmap,0,0,w,h);m.bitmap.close();overlays(ctx,s.overlays,w,h);
- const sourceData=ctx.getImageData(0,0,w,h).data;const used=new Set([s.retinoMaskRef,...s.effects.filter(e=>e.enabled).map(e=>e.maskRef)]);for(const mask of s.masks)if(used.has(mask.id)){try{maps.set(mask.id,buildMask(mask,sourceData,w,h));}catch(error){warnings.push(mask.name+': '+error.message+'. Masked effect skipped');maps.set(mask.id,{width:1,height:1,data:[0]});}}
+ const sourceData=(s.graph||s.masks.length)?ctx.getImageData(0,0,w,h).data:null;const used=new Set([s.retinoMaskRef,...s.effects.filter(e=>e.enabled).map(e=>e.maskRef)]);for(const mask of s.masks)if(used.has(mask.id)){try{maps.set(mask.id,buildMask(mask,sourceData,w,h));}catch(error){warnings.push(mask.name+': '+error.message+'. Masked effect skipped');maps.set(mask.id,{width:1,height:1,data:[0]});}}
  if(s.nodes){
   // All masks use the same source coordinates, independent of node order.
   for(const mask of s.masks)if(!maps.has(mask.id))maps.set(mask.id,buildMask(mask,sourceData,w,h));
@@ -27,10 +32,10 @@ export async function renderPipeline(m,videoState=null){
    const dependencies=id=>{const n=byId.get(id);if(!n)return[];const p=g.inputs[id];return n.enabled?[p.a,...(Object.hasOwn(p,'b')?[p.b]:[]),p.mask]:[p.a];};
    function collect(id){uses.set(id,(uses.get(id)||0)+1);if(active.has(id)||!byId.has(id))return;active.add(id);for(const ref of dependencies(id))collect(ref);}
    collect(g.output);
-   const empty=new Uint8ClampedArray(w*h*4);
+   let empty;
    async function take(id){const value=await evaluate(id);uses.set(id,uses.get(id)-1);if(!uses.get(id))cache.delete(id);return value;}
    async function evaluate(id){
-    if(id==null)return{data:empty,ascii:null};if(id==='source')return{data:sourceData,ascii:null};
+    if(id==null)return{data:empty??=new Uint8ClampedArray(w*h*4),ascii:null};if(id==='source')return{data:sourceData,ascii:null};
     if(id.startsWith('mask:')){
      const mask=maps.get(id.slice(5));return {mask,get data(){
       const out=new Uint8ClampedArray(w*h*4);
@@ -39,34 +44,38 @@ export async function renderPipeline(m,videoState=null){
      }};
     }
     if(cache.has(id))return cache.get(id);
-    const n=byId.get(id),p=g.inputs[id],input=await take(p.a),base=n.kind==='adjustment'?input.data:new Uint8ClampedArray(input.data);let result=base,ascii=input.ascii;
+    const n=byId.get(id),p=g.inputs[id],input=await take(p.a),pixels=input.data;
+    // Keep adjustment precision but preserve the old byte conversion at other boundaries.
+    const readOnly=!n.enabled||n.kind==='pattern'||n.kind==='group';
+    const base=n.kind==='adjustment'||(readOnly&&pixels instanceof Uint8ClampedArray)?pixels:new Uint8ClampedArray(pixels);
+    let result=base,ascii=input.ascii;
     if(n.enabled){
      if(n.kind==='group'){
-      const copy=new OffscreenCanvas(w,h),cx=copy.getContext('2d'),f=cx.createImageData(w,h);
-      if(!n.layer){f.data.set(base);cx.putImageData(f,0,0);}copy.close=()=>{};
+      const copy=new OffscreenCanvas(w,h),cx=copy.getContext('2d'),f=frameFor(cx,base,w,h);
+      if(!n.layer){cx.putImageData(f,0,0);}copy.close=()=>{};
       let childState=null;if(videoState){if(!videoState.has(n.id))videoState.set(n.id,new Map());childState=videoState.get(n.id);}
       const rendered=await renderPipeline({...m,bitmap:copy,settings:{...n.settings,masks:s.masks},maskMaps:maps},childState);
-      if(n.layer){f.data.set(base);cx.putImageData(f,0,0);cx.globalCompositeOperation=n.blend==='normal'?'source-over':n.blend;cx.drawImage(rendered.canvas,0,0);result=cx.getImageData(0,0,w,h).data;}
+      if(n.layer){cx.putImageData(f,0,0);cx.globalCompositeOperation=n.blend==='normal'?'source-over':n.blend;cx.drawImage(rendered.canvas,0,0);result=cx.getImageData(0,0,w,h).data;}
       else result=rendered.canvas.getContext('2d').getImageData(0,0,w,h).data;
       warnings.push(...rendered.warnings);ascii=null;
      }else if(n.kind==='composition'){const b=Object.hasOwn(p,'b')?await take(p.b):null;result=await compositionFrame(n,base,b?.data,w,h,m.ratio);ascii=null;}
      else if(n.kind==='mix'){const b=await take(p.b);result=blendFrames(base,new Uint8ClampedArray(b.data),n.mix,n.blend,'all',null,w,h);ascii=null;}
      else if(n.kind==='adjustment'){result=adjustmentFrame(base,n.type,n.params,true);ascii=null;}
      else if(n.kind==='pattern'){
-      const copy=new OffscreenCanvas(w,h),cx=copy.getContext('2d'),f=cx.createImageData(w,h);f.data.set(base);cx.putImageData(f,0,0);copy.close=()=>{};
+      const copy=new OffscreenCanvas(w,h),cx=copy.getContext('2d'),f=frameFor(cx,base,w,h);cx.putImageData(f,0,0);copy.close=()=>{};
       const rendered=await renderPipeline({...m,bitmap:copy,settings:{...n.settings,effects:[],overlays:[],masks:[],retinoMaskRef:null}},null);
       result=rendered.canvas.getContext('2d').getImageData(0,0,w,h).data;ascii=rendered.ascii;warnings.push(...rendered.warnings);
      }else{
       const e=n.effect;if(studioSpecs[e.type]?.temporal&&!videoState)warnings.push(effectCatalog[e.type].name+': requires video preview');
       else{if(videoState&&!videoState.has(n.id))videoState.set(n.id,{});result=await applyEffectsAsync(base,w,h,[{...e,enabled:true}],s.seed,m.ratio,{warnings,mask:maps.get(e.maskRef),temporal:videoState?.get(n.id),time:m.time});ascii=null;}
      }
-     const maskValue=await take(p.mask),mask=p.mask?(maskValue.mask||imageMask(maskValue.data,w,h)):null;
+     const maskValue=p.mask?await take(p.mask):null,mask=p.mask?(maskValue.mask||imageMask(maskValue.data,w,h)):null;
      if(n.opacity!==100||mask)result=blendFrames(base,result,n.opacity,'normal','all',mask,w,h);
      if(p.mask||n.opacity!==100)ascii=null;
     }
     const value={data:result,ascii};cache.set(id,value);return value;
    }
-   const result=await take(g.output),frame=ctx.createImageData(w,h);frame.data.set(result.data);ctx.putImageData(frame,0,0);
+   const result=await take(g.output),frame=frameFor(ctx,result.data,w,h);ctx.putImageData(frame,0,0);
    return{canvas:full,warnings,ascii:result.ascii};
   }
   let asciiResult=null;

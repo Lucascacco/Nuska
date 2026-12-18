@@ -59,15 +59,59 @@ const matrices={bayer2:bayer(2),bayer4:bayer(4),bayer16:bayer(16)};
 const matrix=bayer(8),cluster=[[12,5,6,13],[4,0,1,7],[11,3,2,8],[15,10,9,14]];
 /** Pure RGBA frame stage: browser/worker independent; reusable for timed video frames. */
 export function processFrame(data,w,h,input){
- const s=validateSettings(input),p=(s.mode==='mono'?['#000000','#ffffff']:s.mode==='duotone'?s.palette.slice(0,2):s.palette).map(rgb),out=new Uint8ClampedArray(data.length),work=new Float32Array(w*h*3),strength=s.intensity/100;
+ const s=validateSettings(input),p=(s.mode==='mono'?['#000000','#ffffff']:s.mode==='duotone'?s.palette.slice(0,2):s.palette).map(rgb),out=new Uint8ClampedArray(data.length),strength=s.intensity/100;
  const paper=rgb(s.paperColor),printInks=s.inkColors.map(rgb);
  const theta=s.angle*Math.PI/180,co=Math.cos(theta),si=Math.sin(theta),period=s.cell*s.spacing/100;
  const c=Math.pow((s.contrast+100)/100,2);
- for(let i=0;i<w*h;i++)for(let k=0;k<3;k++)work[i*3+k]=clamp((Math.pow(data[i*4+k]/255,1/s.gamma)*255-127.5)*c+127.5+s.brightness*2.55);
+ // Preserve Float32 rounding and scan order. Only rows reached by the
+ // current error kernel must coexist; recycle each row after its last read.
+ const taps=kernels[s.algorithm]||[];
+ const depth=Math.min(h,1+Math.max(0,...taps.map(t=>t[1])));
+ const rows=Array.from({length:depth},()=>new Float32Array(3*w));
+ const tone=new Float32Array(256);
+ for(let v=0;v<256;v++)tone[v]=clamp((Math.pow(v/255,1/s.gamma)*255-127.5)*c+127.5+s.brightness*2.55);
+ function loadRow(y){
+  const row=rows[y%depth];
+  for(let x=0,i=y*w*4;x<w;x++,i+=4){
+   row[3*x]=tone[data[i]];row[3*x+1]=tone[data[i+1]];row[3*x+2]=tone[data[i+2]];
+  }
+ }
+ for(let y=0;y<depth;y++)loadRow(y);
+ // Common two-ink diffusion: keep the original squared distances,
+ // tie handling and per-tap rounding, without per-pixel array allocation.
+ if((s.mode==='mono'||s.mode==='duotone')&&(s.algorithm==='atkinson'||s.algorithm==='floyd')){
+  const atkinson=s.algorithm==='atkinson',lo=p[0],hi=p[1];
+  for(let y=0;y<h;y++){
+   const row=rows[y%depth],next=y+1<h?rows[(y+1)%depth]:null,far=atkinson&&y+2<h?rows[(y+2)%depth]:null;
+   for(let x=0,x3=0,i=y*w*4;x<w;x++,x3+=3,i+=4){
+    const r=clamp(row[x3]),g=clamp(row[x3+1]),b=clamp(row[x3+2]);
+    const d0=(r-lo[0])**2+(g-lo[1])**2+(b-lo[2])**2;
+    const d1=(r-hi[0])**2+(g-hi[1])**2+(b-hi[2])**2;
+    const v=d1<d0?hi:lo;
+    out[i]=v[0];out[i+1]=v[1];out[i+2]=v[2];out[i+3]=data[i+3];
+    for(let j=x3;j<x3+3;j++){
+     const e=row[j]-v[j-x3];
+     if(atkinson){
+      const d=e*(1/8)*strength;
+      if(x+1<w)row[j+3]+=d;
+      if(x+2<w)row[j+6]+=d;
+      if(next){if(x)next[j-3]+=d;next[j]+=d;if(x+1<w)next[j+3]+=d;}
+      if(far)far[j]+=d;
+     }else{
+      if(x+1<w)row[j+3]+=e*(7/16)*strength;
+      if(next){if(x)next[j-3]+=e*(3/16)*strength;next[j]+=e*(5/16)*strength;if(x+1<w)next[j+3]+=e*(1/16)*strength;}
+     }
+    }
+   }
+   if(y+depth<h)loadRow(y+depth);
+  }
+  return applyEffects(out,w,h,s.effects,s.seed);
+ }
  let seed=s.seed|0;const rand=()=>{seed=(Math.imul(seed,1664525)+1013904223)|0;return(seed>>>0)/4294967296;};
- const diffuse=(x,y,k,e,weight)=>{if(x>=0&&x<w&&y<h)work[(y*w+x)*3+k]+=e*weight*strength;};
- for(let y=0;y<h;y++)for(let x=0;x<w;x++){
- const i=y*w+x,base=[work[i*3],work[i*3+1],work[i*3+2]];
+ for(let y=0;y<h;y++){
+ const row=rows[y%depth];
+ for(let x=0;x<w;x++){
+ const i=y*w+x,base=[row[x*3],row[x*3+1],row[x*3+2]];
  let t=0;
  if(s.algorithm==='bayer')t=((matrix[y%8][x%8]+.5)/64-.5)*255;
  if(matrices[s.algorithm]){const m=matrices[s.algorithm],n=m.length;t=((m[y%n][x%n]+.5)/(n*n)-.5)*255;}
@@ -99,16 +143,21 @@ export function processFrame(data,w,h,input){
  if(s.mode==='color')best=base.map(v=>Math.round(clamp(v+t*strength)/255*(s.levels-1))*255/(s.levels-1));
  for(let k=0;k<3;k++){
  out[i*4+k]=best[k];const e=base[k]-best[k];
- if(s.algorithm==='floyd'){diffuse(x+1,y,k,e,7/16);diffuse(x-1,y+1,k,e,3/16);diffuse(x,y+1,k,e,5/16);diffuse(x+1,y+1,k,e,1/16);}
- if(kernels[s.algorithm])for(const [dx,dy,weight] of kernels[s.algorithm])diffuse(x+dx,y+dy,k,e,weight);
- if(s.algorithm==='atkinson')for(const [dx,dy]of [[1,0],[2,0],[-1,1],[0,1],[1,1],[0,2]])diffuse(x+dx,y+dy,k,e,1/8);
+ for(let a=0;a<taps.length;a++){
+  const tap=taps[a],tx=x+tap[0],ty=y+tap[1];
+  if(tx>=0&&tx<w&&ty<h)rows[ty%depth][tx*3+k]+=e*tap[2]*strength;
+ }
  }out[i*4+3]=data[i*4+3];
+ }
+ if(y+depth<h)loadRow(y+depth);
  }return applyEffects(out,w,h,s.effects,s.seed);
 }
 export function dimensions(width,height,maxEdge){const ratio=Math.min(1,maxEdge/Math.max(width,height));return [Math.max(1,Math.round(width*ratio)),Math.max(1,Math.round(height*ratio))];}
 
 const kernel=(rows,divisor)=>rows.flatMap((row,y)=>row.map((n,x)=>[x-2,y,n/divisor]).filter(([x,y,n])=>n&&(y>0||x>0)));
 const kernels={
+ floyd:[[1,0,7/16],[-1,1,3/16],[0,1,5/16],[1,1,1/16]],
+ atkinson:[[1,0],[2,0],[-1,1],[0,1],[1,1],[0,2]].map(([x,y])=>[x,y,1/8]),
  jarvis:kernel([[0,0,0,7,5],[3,5,7,5,3],[1,3,5,3,1]],48),
  stucki:kernel([[0,0,0,8,4],[2,4,8,4,2],[1,2,4,2,1]],42),
  burkes:kernel([[0,0,0,8,4],[2,4,8,4,2]],32),

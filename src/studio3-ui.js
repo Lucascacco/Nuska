@@ -1,3 +1,5 @@
+import {localPicker} from './local-fonts.js';
+import {googleFamilies,neededFonts,prepareFonts} from './google-fonts.js';
 import {initCanvasEdge} from './canvas-edge.js?v=4.2-opening';
 import {validateSettings} from './engine.js?v=4.1.1';
 import {paletteControls} from './palette-tools.js?v=4.1.1';
@@ -150,6 +152,30 @@ export function initStudio3(api){
     const p=n.params, group=key.startsWith('header')?'header':key.startsWith('footer')?'footer':['exterior','background'].includes(key)?'exterior':'paper';
     const host=controlGroups.get(group)||content;
     if(typeof initial==='number')range(label,p,key,lo,hi,key.endsWith('Size')&&n.type==='receiptLayout'?.5:1,host);
+    else if(key==='family'&&n.type==='text'){
+     const wrap=el('label','field','Font'),select=el('select'),search=el('input');
+     select.ariaLabel='Text font';
+     search.type='search';search.placeholder='Search Google Fonts';search.ariaLabel=search.placeholder;
+     const hint=el('p','hint','Google Fonts · Optimized 4 · Search, then select a family below. Normal 400 / Bold 700.');
+     function list(){
+      select.replaceChildren();
+      for(const label of ['Offline','Google Fonts']){
+       const group=el('optgroup');group.label=label;
+       for(const name of lo){
+        if(name==='Local fonts')continue;
+        if(googleFamilies.includes(name)!==(label==='Google Fonts'))continue;
+        if(label==='Google Fonts'&&name!==p.family&&!name.toLowerCase().includes(search.value.trim().toLowerCase()))continue;
+        group.append(new Option(name,name));
+       }
+       select.append(group);
+      }
+      if(p.family==='Local fonts')select.add(new Option('Local · '+p.localFace.family+' · '+p.localFace.style,'Local fonts'));
+      select.value=p.family;
+     }
+     select.onchange=()=>{p.family=select.value;delete p.localFace;change(true);};
+     search.oninput=list;list();wrap.append(select);host.append(hint,search,wrap);localPicker(host,p,change);
+    }
+    else if(key==='weight'&&p.family==='Local fonts')continue;
     else if(Array.isArray(lo))choice(label,p,key,lo.map(v=>[v,v]),false,host);
     else {const isText=['text','headerText','footerText'].includes(key),wrap=el('label','field',label),input=el(isText?'textarea':'input');wrap.append(input);host.append(wrap);
      if(key==='asset'){input.type='file';input.accept='image/png,image/jpeg,image/webp';input.onchange=async()=>{const file=input.files[0];if(!file)return;if(file.size>23000000){$('#status').textContent='Image over 23 MB';return;}const reader=new FileReader();reader.onload=()=>{p.asset=reader.result;change(true);};reader.readAsDataURL(file);};}
@@ -250,21 +276,35 @@ export function initStudio3(api){
   try{insertNode(s,node,editorMode==='stack'?(after||s.graph.output):ports(node).includes('a')?after:null);if(options?.from){const ref=options.from.id;connect(s,node.id,ref.startsWith('mask:')?'mask':'a',ref);if(ref.startsWith('mask:'))connect(s,node.id,'a','source');}if(options?.to){const dest=options.to;const prior=dest.id==='output'?before.output:before.inputs[dest.id][dest.port];if(ports(node).includes('a')&&!prior?.startsWith('mask:'))connect(s,node.id,'a',prior);connect(s,dest.id,dest.port,node.id);}if(options?.position)s.graph.positions[node.id]={x:Math.max(0,Math.min(12000,options.position.x)),y:Math.max(0,Math.min(12000,options.position.y))};else if(!after&&nodeView)nodeView.place(node.id);
   }catch(e){s.graph=before;s.nodes=oldNodes;throw e;}selected=node.id;reveal();change(true);if(node.kind==='composition'&&!specs[node.type].inputs)nodeView?.showSourcePreview(node.id);nodeView?.focusNode(node.id);return node.id;
  }
- let previewWorker=null;
- const thumbs=new Map(),pending=new Set();
+ let previewWorker=null,galleryReady;
+ const thumbs=new Map(),pending=new Set(),visible=new Map();
+ // Keep at most one running job and one queued job. Scrolling removes
+ // offscreen requests before they consume worker time.
+ function pumpGallery(){
+  const worker=previewWorker;
+  if(!worker)return;
+  for(const [id,target] of visible){
+   if(pending.size>=2)break;
+   visible.delete(id);
+   if(!target.isConnected||pending.has(id))continue;
+   pending.add(id);
+   galleryReady.then(ready=>{
+    if(ready&&previewWorker===worker)worker.postMessage({id,node:entries.find(entry=>entry.id===id).create()});
+   });
+  }
+ }
  const observer=new IntersectionObserver(records=>{
   for(const {target,isIntersecting} of records){
-   if(!isIntersecting||!previewWorker)continue;
-   observer.unobserve(target);
+   if(!previewWorker||!target.isConnected)continue;
    const id=target.dataset.preview;
-   if(thumbs.has(id)){paintThumb(target,thumbs.get(id));continue;}
-   if(!pending.has(id)){
-    pending.add(id);
-    previewWorker.postMessage({id,node:entries.find(entry=>entry.id===id).create()});
-   }
+   if(!isIntersecting){visible.delete(id);continue;}
+   if(thumbs.has(id)){observer.unobserve(target);paintThumb(target,thumbs.get(id));continue;}
+   if(!pending.has(id))visible.set(id,target);
   }
+  pumpGallery();
  },{root:results});
- function paintThumb(canvas,image){const c=el('canvas');c.width=image.width;c.height=image.height;c.getContext('2d').putImageData(image,0,0);const ctx=canvas.getContext('2d');ctx.clearRect(0,0,120,80);ctx.drawImage(c,(120-image.width)/2,(80-image.height)/2);}
+ const scratch=el('canvas');
+ function paintThumb(canvas,image){const c=scratch;if(c.width!==image.width||c.height!==image.height){c.width=image.width;c.height=image.height;}c.getContext('2d').putImageData(image,0,0);const ctx=canvas.getContext('2d');ctx.clearRect(0,0,120,80);ctx.drawImage(c,(120-image.width)/2,(80-image.height)/2);}
  function startGallery(){
   const sample=el('canvas'),src=api.getSource(),q=src?Math.min(120/src.width,80/src.height):1;sample.width=src?Math.max(1,Math.round(src.width*q)):120;sample.height=src?Math.max(1,Math.round(src.height*q)):80;
   const ctx=sample.getContext('2d'),source=api.getSource();
@@ -274,18 +314,31 @@ export function initStudio3(api){
    const g=ctx.createLinearGradient(0,0,120,80);g.addColorStop(0,'#182444');g.addColorStop(1,'#eca16a');
    ctx.fillStyle=g;ctx.fillRect(0,0,120,80);ctx.fillStyle='#e8dbbc';ctx.beginPath();ctx.arc(48,40,23,0,2*Math.PI);ctx.fill();
   }
-  previewWorker=new Worker(new URL('./gallery-worker.js?v=4.1.1',import.meta.url),{type:'module'});
-  previewWorker.onmessage=({data:{id,image}})=>{
+  previewWorker=new Worker(new URL('./gallery-worker.js?v=perf4',import.meta.url),{type:'module'});
+  const worker=previewWorker;
+  worker.onmessage=({data:{id,image,fontError}})=>{
+   if(worker!==previewWorker)return;
+   if(fontError){notice.textContent=fontError;return;}
    pending.delete(id);
    if(image)thumbs.set(id,image);
    const thumb=results.querySelector('canvas[data-preview="'+CSS.escape(id)+'"]');
+   if(thumb)observer.unobserve(thumb);
+   pumpGallery();
    if(thumb&&image)paintThumb(thumb,image);
    else if(thumb)thumb.replaceWith(el('small','','Unavailable Preview'));
   };
-  previewWorker.postMessage({frame:ctx.getImageData(0,0,sample.width,sample.height),settings:structuredClone(api.getSettings()),path:groupPath.slice(),after:libraryContext?.after||selected,ratio:source?sample.width/source.width:1});
+  const init={frame:ctx.getImageData(0,0,sample.width,sample.height),settings:structuredClone(api.getSettings()),path:groupPath.slice(),after:libraryContext?.after||selected,ratio:source?sample.width/source.width:1};
+  galleryReady=prepareFonts(neededFonts(init.settings)).then(fonts=>{
+   if(worker!==previewWorker)return false;
+   worker.postMessage({...init,fonts},[init.frame.data.buffer]);
+   return true;
+  }).catch(error=>{
+   if(worker===previewWorker)notice.textContent=error.message;
+   return false;
+  });
  }
- library.addEventListener('close',()=>{observer.disconnect();previewWorker?.terminate();previewWorker=null;thumbs.clear();pending.clear();});
- function list(){observer.disconnect();results.replaceChildren();for(const b of categories.children){b.hidden=false;b.setAttribute('aria-pressed',category===b.dataset.category);}for(const entry of entries){if(entry.category==='composition'&&!['comp:transform','comp:receiptLayout'].includes(entry.id))continue;if(category==='favorites'?!favorites.has(entry.id):['analog','print','light','digital'].includes(category)?!({analog:['Analog'],print:['Print','Materials'],light:['Light'],digital:['Digital']}[category].includes(effectCatalog[entry.id]?.group)):category==='warps'?effectCatalog[entry.id]?.group!=='Distortion'&&entry.id!=='comp:transform':category!=='all'&&entry.category!==category)continue;if(![entry.name,studioSpecs[entry.id]?.description,effectCatalog[entry.id]?.group].filter(Boolean).join(' ').toLocaleLowerCase().includes(search.value.toLocaleLowerCase()))continue;const row=el('div'),add=btn((entry.temporal?'◷ ':'')+entry.name,()=>{try{addEntry(entry.id,libraryContext);library.close();}catch(e){notice.textContent=e.message;}});const star=btn(favorites.has(entry.id)?'★':'☆',()=>{favorites.has(entry.id)?favorites.delete(entry.id):favorites.add(entry.id);try{localStorage.setItem('dither-favorites-v3',JSON.stringify([...favorites]));}catch{}list();},'Favorite: '+entry.name);star.setAttribute('aria-pressed',favorites.has(entry.id));row.dataset.category=entry.category;add.classList.add('category-title');if(['effect','adjustment','pattern','looks'].includes(entry.category)){
+ library.addEventListener('close',()=>{observer.disconnect();visible.clear();previewWorker?.terminate();previewWorker=null;thumbs.clear();pending.clear();});
+ function list(){observer.disconnect();visible.clear();results.replaceChildren();for(const b of categories.children){b.hidden=false;b.setAttribute('aria-pressed',category===b.dataset.category);}for(const entry of entries){if(entry.category==='composition'&&!['comp:transform','comp:receiptLayout'].includes(entry.id))continue;if(category==='favorites'?!favorites.has(entry.id):['analog','print','light','digital'].includes(category)?!({analog:['Analog'],print:['Print','Materials'],light:['Light'],digital:['Digital']}[category].includes(effectCatalog[entry.id]?.group)):category==='warps'?effectCatalog[entry.id]?.group!=='Distortion'&&entry.id!=='comp:transform':category!=='all'&&entry.category!==category)continue;if(![entry.name,studioSpecs[entry.id]?.description,effectCatalog[entry.id]?.group].filter(Boolean).join(' ').toLocaleLowerCase().includes(search.value.toLocaleLowerCase()))continue;const row=el('div'),add=btn((entry.temporal?'◷ ':'')+entry.name,()=>{try{addEntry(entry.id,libraryContext);library.close();}catch(e){notice.textContent=e.message;}});const star=btn(favorites.has(entry.id)?'★':'☆',()=>{favorites.has(entry.id)?favorites.delete(entry.id):favorites.add(entry.id);try{localStorage.setItem('dither-favorites-v3',JSON.stringify([...favorites]));}catch{}list();},'Favorite: '+entry.name);star.setAttribute('aria-pressed',favorites.has(entry.id));row.dataset.category=entry.category;add.classList.add('category-title');if(['effect','adjustment','pattern','looks'].includes(entry.category)){
    if(entry.temporal)add.prepend(el('small','video-thumb','Video only'));
    else{const thumb=el('canvas');thumb.width=120;thumb.height=80;thumb.dataset.preview=entry.id;thumb.setAttribute('aria-hidden','true');add.prepend(thumb);observer.observe(thumb);}
   }if(studioSpecs[entry.id]?.description)add.append(el('small','effect-description',studioSpecs[entry.id].description));if(entry.category==='looks'){const recipe=entry.create().settings.nodes.map(n=>n.kind==='effect'?effectCatalog[n.effect.type]?.name:n.kind==='composition'?specs[n.type]?.name:patternNames[n.settings?.algorithm]).filter(Boolean).join(' → ');add.append(el('small','effect-description',recipe));}row.append(add,star);results.append(row);}notice.textContent=results.children.length+' results';}

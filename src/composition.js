@@ -1,9 +1,11 @@
+import {localKey} from './local-fonts.js';
+import {googleFamilies,canvasFamily} from './google-fonts.js';
 import {receiptFields,drawReceipt} from './receipt-layout.js';
 const color=['Color','#ffffff'], end=['Final color','#000000'];
 const size=['Size %',35,1,200], angle=['Angle',0,-180,180];
 const placement={x:['Position X %',50,-100,200],y:['Position Y %',50,-100,200],angle,outline:['Edge','#000000'],stroke:['Edge thickness (% of the short side)',0,0,15]};
 export const sourceExtras={
- text:{...placement,family:['Character','sans-serif',['sans-serif','serif','monospace']],weight:['Weight','bold',['normal','bold']],align:['Alignment','center',['left','center','right']],leading:['Line spacing %',115,50,250]},
+ text:{...placement,family:['Character','sans-serif',['sans-serif','serif','monospace',...googleFamilies,'Local fonts']],weight:['Weight','bold',['normal','bold']],align:['Alignment','center',['left','center','right']],leading:['Line spacing %',115,50,250]},
  shape:{...placement,aspect:['Relative width %',100,5,400]}
 };
 export const specs={
@@ -26,6 +28,7 @@ const legacyChoices={
  Mostra:'Show',Nascondi:'Hide',Unione:'Union',Intersezione:'Intersection',Sottrazione:'Subtract'
 };
 export function checkParams(n){
+ if(n.type==='text'&&n.params?.family==='Local fonts')localKey(n.params.localFace);
  const fields=Object.hasOwn(specs,n.type)?specs[n.type].fields:null;
  if(!fields||!n.params)throw Error('Node composition not valid');
  for(const [key,[,initial,lo,hi]] of Object.entries(fields)){
@@ -124,7 +127,7 @@ async function sourceFrame(n,a,b,w,h,ratio){
    ctx.fill();
    if(p.stroke)ctx.stroke();
   }else{
-   ctx.font=(p.weight??'bold')+' '+size+'px '+(p.family??'sans-serif');
+   ctx.font=(p.weight??'bold')+' '+size+'px '+canvasFamily(p);
    ctx.textBaseline='middle';
    ctx.textAlign=p.align??'center';
    const lines=p.text.split(/\r?\n/),spacing=size*(p.leading??115)/100;
