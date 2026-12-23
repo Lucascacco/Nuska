@@ -2,7 +2,9 @@
 
 [← Effect catalog](effetti.md) · [Guide](README.md)
 
-![1: JPEG glitch · byte corruption; 2: JPEG · compression and blocks; 3: CRT / phosphors; 4: Pixel Sorting; 5: Image rotting; 6: RGB separation; 7: Band shift; 8: Scanlines; 9: Procedural noise; 10: Grain](assets/digitale.png)
+![1: JPEG glitch · byte corruption; 2: JPEG · compression and blocks; 3: CRT / phosphors; 4: Pixel Sorting; 5: Image rotting; 6: RGB separation](assets/lilies-43-digitale-0.png)
+
+![7: Band shift; 8: Scanlines; 9: Procedural noise; 10: Grain](assets/lilies-43-digitale-1.png)
 
 ## 1. JPEG glitch · byte corruption
 

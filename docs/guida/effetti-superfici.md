@@ -2,7 +2,7 @@
 
 [← Effect catalog](effetti.md) · [Guide](README.md)
 
-![1: Luma Mesh / Rutt-Etra; 2: Bas-relief/light; 3: Stained glass / irregular mosaic](assets/superfici.png)
+![1: Luma Mesh / Rutt-Etra; 2: Bas-relief/light; 3: Stained glass / irregular mosaic](assets/lilies-43-superfici.png)
 
 ## 1. Luma Mesh / Rutt-Etra
 

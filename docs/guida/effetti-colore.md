@@ -2,7 +2,7 @@
 
 [← Effect catalog](effetti.md) · [Guide](README.md)
 
-![1: Gradient map; 2: LUT .cube; 3: Inversion; 4: Bichromatic map; 5: Posterize](assets/colore.png)
+![1: Gradient map; 2: LUT .cube; 3: Inversion; 4: Bichromatic map; 5: Posterize](assets/lilies-43-colore.png)
 
 ## 1. Gradient map
 

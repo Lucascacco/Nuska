@@ -2,7 +2,9 @@
 
 [← Effect catalog](effetti.md) · [Guide](README.md)
 
-![1: Kaleidoscope; 2: Repeater](assets/composizione.png)
+![1: Kaleidoscope; 2: Repeater](assets/lilies-43-composizione.png)
+
+For editable pages, see [Contact sheet, Zine cover, Specimen card, Fax and Archival composition](layouts.md).
 
 ## 1. Kaleidoscope
 

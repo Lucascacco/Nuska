@@ -2,7 +2,9 @@
 
 [← Effect catalog](effetti.md) · [Guide](README.md)
 
-![1: Analog Error; 2: Damaged VHS; 3: TV static; 4: Composite signal · NTSC / PAL; 5: FM · video synthesizer; 6: Tracking / vertical hold; 7: Film · dust and transport; 8: Film · color response](assets/analogico.png)
+![1: Analog Error; 2: Damaged VHS; 3: TV static; 4: Composite signal · NTSC / PAL; 5: FM · video synthesizer; 6: Tracking / vertical hold](assets/lilies-43-analogico-0.png)
+
+![7: Film · dust and transport; 8: Film · color response](assets/lilies-43-analogico-1.png)
 
 ## 1. Analog Error
 

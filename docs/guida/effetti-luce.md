@@ -2,7 +2,11 @@
 
 [← Effect catalog](effetti.md) · [Guide](README.md)
 
-![1: Lens · peripheral softness; 2: Selective Glow · source color; 3: Radial chromatic aberration; 4: Gaussian blur; 5: Directional blur; 6: Surface embossing; 7: Acid Gradient; 8: Neon Split; 9: Halation; 10: Anamorphic streaks; 11: Field blur · points; 12: Glow; 13: Blur; 14: Vignette](assets/luce.png)
+![1: Lens · peripheral softness; 2: Selective Glow · source color; 3: Radial chromatic aberration; 4: Gaussian blur; 5: Directional blur; 6: Surface embossing](assets/lilies-43-luce-0.png)
+
+![7: Acid Gradient; 8: Neon Split; 9: Halation; 10: Anamorphic streaks; 11: Field blur · points; 12: Glow](assets/lilies-43-luce-1.png)
+
+![13: Blur; 14: Vignette](assets/lilies-43-luce-2.png)
 
 ## 1. Lens · peripheral softness
 

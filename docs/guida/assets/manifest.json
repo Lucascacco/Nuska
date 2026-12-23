@@ -1,5 +1,9 @@
 {
   "source": {
+    "file": "examples/lilies.jpg",
+    "crop": [0, 243, 1038, 692],
+    "temporalStepY": 10,
+    "fps": 12,
     "width": 240,
     "height": 160,
     "seed": 42

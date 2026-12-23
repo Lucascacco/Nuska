@@ -2,7 +2,11 @@
 
 [← Effect catalog](effetti.md) · [Guide](README.md)
 
-![1: Edge Warp · outline deformation; 2: Grid / Grid Split; 3: Reeded glass; 4: Scale X / Y; 5: Inclination / Shear; 6: Lens / Bulge and Pinch; 7: Wave Warp; 8: Pixel stretch; 9: Displacement map; 10: Fresnel · refraction; 11: Liquid / melting; 12: Ribbed glass; 13: Refraction of waves; 14: Vortex; 15: Mosaic](assets/distorsione.png)
+![1: Edge Warp · outline deformation; 2: Grid / Grid Split; 3: Reeded glass; 4: Scale X / Y; 5: Inclination / Shear; 6: Lens / Bulge and Pinch](assets/lilies-43-distorsione-0.png)
+
+![7: Wave Warp; 8: Pixel stretch; 9: Displacement map; 10: Fresnel · refraction; 11: Liquid / melting; 12: Ribbed glass](assets/lilies-43-distorsione-1.png)
+
+![13: Refraction of waves; 14: Vortex; 15: Mosaic](assets/lilies-43-distorsione-2.png)
 
 ## 1. Edge Warp · outline deformation
 

@@ -2,7 +2,11 @@
 
 [← Effect catalog](effetti.md) · [Guide](README.md)
 
-![1: Thermal printing / fax; 2: Tracing paper · haze; 3: Paper · surface and deformation; 4: Faded toner; 5: Scan · drag; 6: Risograph · three inks; 7: Paper and fibers; 8: Ink expansion; 9: Toner / Xerox; 10: Risograph · misregistration; 11: Offset print; 12: Engraving on wood; 13: Cyanotype; 14: Lithographic grain](assets/stampa.png)
+![1: Thermal printing / fax; 2: Tracing paper · haze; 3: Paper · surface and deformation; 4: Faded toner; 5: Scan · drag; 6: Risograph · three inks](assets/lilies-43-stampa-0.png)
+
+![7: Paper and fibers; 8: Ink expansion; 9: Toner / Xerox; 10: Risograph · misregistration; 11: Offset print; 12: Engraving on wood](assets/lilies-43-stampa-1.png)
+
+![13: Cyanotype; 14: Lithographic grain](assets/lilies-43-stampa-2.png)
 
 ## 1. Thermal printing / fax
 

@@ -2,7 +2,7 @@
 
 [← Effect catalog](effetti.md) · [Guide](README.md)
 
-![1: Embroidery / cross-stitch; 2: Edge detection / extraction; 3: Sobel contours; 4: Relief](assets/segno.png)
+![1: Embroidery / cross-stitch; 2: Edge detection / extraction; 3: Sobel contours; 4: Relief](assets/lilies-43-segno.png)
 
 ## 1. Embroidery / cross-stitch
 

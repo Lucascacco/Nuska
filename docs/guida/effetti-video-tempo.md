@@ -2,7 +2,7 @@
 
 [← Effect catalog](effetti.md) · [Guide](README.md)
 
-![1: Time Slit-scan; 2: Time echo / trails; 3: Feedback / tunnel; 4: Motion extraction; 5: Optical-flow melting · blocks](assets/video-tempo.png)
+![1: Time Slit-scan; 2: Time echo / trails; 3: Feedback / tunnel; 4: Motion extraction; 5: Optical-flow melting · blocks](assets/lilies-43-video-tempo.png)
 
 ## 1. Time Slit-scan
 

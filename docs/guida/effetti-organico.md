@@ -2,7 +2,7 @@
 
 [← Effect catalog](effetti.md) · [Guide](README.md)
 
-![1: Reaction diffusion; 2: Cellular automata](assets/organico.png)
+![1: Reaction diffusion; 2: Cellular automata](assets/lilies-43-organico.png)
 
 ## 1. Reaction diffusion
 
