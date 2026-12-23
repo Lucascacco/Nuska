@@ -4,7 +4,7 @@
 
 Turn a photograph into a two-color print, draw a scene with ASCII characters or make a video look like worn VHS tape. NUSKA runs in your browser and processes files on your computer.
 
-**4.3.0** &nbsp; · &nbsp; [Website & guide](https://www.nuska.it/) &nbsp; · &nbsp; [Download ZIP](https://github.com/Lucascacco/Nuska/archive/refs/heads/main.zip) &nbsp; · &nbsp; [Quick start](#quick-start) &nbsp; · &nbsp; [User guide](docs/guida/README.md)
+**4.3.0** &nbsp; · &nbsp; [Website & guide](https://www.nuska.it/) &nbsp; · &nbsp; [Download for Windows](https://github.com/Lucascacco/Nuska/releases/latest) &nbsp; · &nbsp; [Quick start](#quick-start) &nbsp; · &nbsp; [User guide](docs/guida/README.md)
 
 ## Examples
 
