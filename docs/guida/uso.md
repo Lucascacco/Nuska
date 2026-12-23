@@ -2,9 +2,21 @@
 
 [Guide](README.md) · [Sources and masks →](composizione.md)
 
+## Find a command
+
+**Open** and the undo and redo arrows remain visible when the menu is closed. Open the menu beside NUSKA for **Project** (projects, presets and local recovery), **Media** (still sources and palette extraction), **Video & Animation** (clips and animated stills) or **Batch** (multiple PNGs).
+
+![Menu expanded above the stack](ui/menu.jpg)
+
 ## Add and organize blocks
 
-Press **Space** outside an input or choose **Add effect**. Search by name or browse Sources, Composition, Patterns, Adjustments and Effects. Use Favorites to keep frequently used blocks close. Thumbnails use a sample image. Judge the final result on your canvas.
+Press **Space** outside an input or choose **+ Effect**. Search by name or browse Sources, Composition, Patterns, Adjustments and Effects. Use Favorites to keep frequently used blocks close. Judge the final result on your canvas.
+
+**Names** opens without generating thumbnails. Choose **Previews** to render samples. NUSKA remembers this choice in your browser. All, individual categories and Favorites sort by displayed name. Recent shows the latest additions first. Search ranks matches across categories.
+
+![Names view with search and categories](ui/names.jpg)
+
+![Previews of the same catalog](ui/previews.jpg)
 
 The stack runs from top to bottom. Select a block to edit it in the inspector. Disable it to keep its parameters while comparing the result. Duplicate it to try different settings. Move it to change which pixels it receives.
 
@@ -18,7 +30,7 @@ Keep the stack within 32 blocks per container, 128 overall, six nested group lev
 
 ## Quick controls
 
-Drag a slider for a live preview or type an exact number in its field and press Tab. Open **Advanced parameters** for extra controls. Use the reset action to return to the opening value. Hold the bypass control in the inspector to compare the result without the selected block.
+Drag a slider for a live preview or type an exact number in its field and press Tab. Open **Advanced** for extra controls. Use the reset action to return to the opening value. Hold the eye in the Inspector header (or focus it and hold Space or Enter) to compare the result without the selected block.
 
 <a id="intensita-opacita-e-fusione"></a>
 ## Intensity, opacity and blending
@@ -35,6 +47,10 @@ Some controls only appear for particular blocks. Try a [shared mask](composizion
 ## Adjustments and color
 
 Use exposure to shift brightness, contrast to separate light and dark areas, curves to shape a tonal range, and saturation or color balance to adjust color. Place adjustments before a pattern to change the distribution of marks. Put them after it to change ink colors.
+
+Choose **Menu → Media → Extract palette**. Preview 4 or 8 colors from the source before effects. Check **Apply to**, select the intended pattern and confirm. If there is no pattern, add one first or cancel. Undo restores the previous palette.
+
+![Four extracted colors targeted at Atkinson](ui/palette.jpg)
 
 In the pattern inspector choose black and white, two colors, a custom palette or RGB when available. Edit a swatch with a six-digit HEX value. Custom palettes support up to 32 colors. Extract colors from the source or import JSON or GPL swatches. Export a copy before replacing a palette. A 3D LUT uses a separate **LUT .cube** block.
 

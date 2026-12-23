@@ -1,3 +1,4 @@
+import {layouts,drawLayout,cellsFor} from './layouts.js';
 import {localKey} from './local-fonts.js';
 import {googleFamilies,canvasFamily} from './google-fonts.js';
 import {receiptFields,drawReceipt} from './receipt-layout.js';
@@ -9,6 +10,7 @@ export const sourceExtras={
  shape:{...placement,aspect:['Relative width %',100,5,400]}
 };
 export const specs={
+ ...layouts,
  image:{name:'Image',fields:{asset:['File','']}},
  text:{name:'Text',fields:{text:['Text','NUSKA'],color,size,...sourceExtras.text}},
  shape:{name:'Shape',fields:{shape:['Shape','Circle',['Circle','Rectangle','Triangle','Diamond']],color,size,...sourceExtras.shape}},
@@ -40,7 +42,8 @@ export function checkParams(n){
   if(typeof initial==='number')valid=Number.isFinite(v)&&v>=lo&&v<=hi;
   else if(Array.isArray(lo))valid=lo.includes(v);
   else if(key==='asset')valid=v===''||(typeof v==='string'&&v.length<32000000&&/^data:image\/(png|jpeg|webp);base64,[A-Za-z0-9+/=]+$/.test(v));
-  else if(['text','headerText','footerText'].includes(key))valid=valid&&v.length<=2000;
+  else if(key==='cells'){if(valid)cellsFor(v);}
+  else if(key==='text'||key.endsWith('Text'))valid=valid&&v.length<=2000;
   else valid=/^#[0-9a-f]{6}$/i.test(v);
   if(!valid)throw Error('Not valid parameter: '+key);
  }
@@ -97,6 +100,7 @@ async function sourceFrame(n,a,b,w,h,ratio){
   }return frame.data;
  }
  if(n.type==='image'&&p.asset){const blob=await (await fetch(p.asset)).blob(),im=await createImageBitmap(blob);try{const scale=Math.min(w/im.width,h/im.height);ctx.drawImage(im,(w-im.width*scale)/2,(h-im.height*scale)/2,im.width*scale,im.height*scale);}finally{im.close();}}
+ if(Object.hasOwn(layouts,n.type)){await drawLayout(ctx,layer(a),n.type,p,ratio);return ctx.getImageData(0,0,w,h).data;}
  if(n.type==='receiptLayout'){drawReceipt(ctx,layer(a),w,h,p);return ctx.getImageData(0,0,w,h).data;}
  if(n.type==='over'){ctx.drawImage(layer(a),0,0);ctx.drawImage(layer(b),0,0);}
  if(n.type==='transform'){const ax=w*p.anchorX/100,ay=h*p.anchorY/100;ctx.translate(ax+w*p.x/100,ay+h*p.y/100);ctx.rotate(p.angle*Math.PI/180);ctx.scale(p.scale/100,p.scale/100);ctx.drawImage(layer(a),-ax,-ay);}

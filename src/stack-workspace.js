@@ -53,7 +53,7 @@ export function initStackWorkspace(){
  // Independent side panels: stack on the left, parameters on the right.
  const resize=document.createElement('input');resize.type='range';resize.min=280;resize.max=320;resize.value=300;resize.ariaLabel='Width panel';resize.oninput=()=>document.documentElement.style.setProperty('--inspector-width',resize.value+'px');
  const hide=button('Hide Inspector',()=>{right.hidden=true;document.body.classList.remove('compact-inspector');});hide.className='text-button';right.prepend(hide,resize);
- $('.brand small').textContent='2.7.1 BETA / STACK STUDIO';$('h1').textContent='Your creative space.';
+ $('.brand small').textContent='4.3.0';$('h1').textContent='Your creative space.';
  $('.pipeline-note').textContent='PRE → Pattern and color → POST · select a block to change it';
  function parkControls(){for(const key of ['pattern','color']){parking.append(panels[key]);panels[key].hidden=true;}content.replaceChildren();}
  function selectCore(key){stopFieldEditor();selected=key;selectedIndex=-1;parkControls();panels[key].hidden=false;content.append(panels[key]);title.textContent=key==='pattern'?'Dithering / ASCII':'Color and tone';markSelected();}

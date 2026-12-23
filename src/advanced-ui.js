@@ -1,5 +1,5 @@
 import {studioSpecs} from './experimental.js?v=4.1.1';
-import {studioControls} from './experimental-ui.js?v=4.1.1';
+import {studioControls} from './experimental-ui.js?v=4.3.0';
 import {graphicCatalog} from './graphic-filters.js?v=4.1.1';
 import {graphicControls} from './graphic-ui.js?v=4.1.1';
 import {editFieldPoints} from './field-editor.js?v=4.1.1';

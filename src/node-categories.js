@@ -1,4 +1,4 @@
-import {specs} from './composition.js?v=4.1.1';
+import {specs} from './composition.js?v=4.3.0';
 import {studioSpecs} from './experimental.js?v=4.1.1';
 export const nodeCategories={source:{name:'Sources',color:'#8ab28b'},composition:{name:'Composition',color:'#7ca9e8'},pattern:{name:'Patterns',color:'#b59be5'},adjustment:{name:'Adjustments',color:'#d5b16f'},effect:{name:'Effects',color:'#78bdb2'}};
 export const isTemporal=n=>n?.kind==='effect'&&!!studioSpecs[n.effect.type]?.temporal;

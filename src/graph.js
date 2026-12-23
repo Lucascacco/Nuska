@@ -1,4 +1,4 @@
-import {specs} from './composition.js?v=4.1.1';
+import {specs} from './composition.js?v=4.3.0';
 /** Connections are independent from the stack's display order and canvas layout. */
 export const SOURCE='source', OUTPUT='output';
 export const maskId=id=>'mask:'+id;

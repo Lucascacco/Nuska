@@ -3,7 +3,7 @@ const create=(tag,cls='',text='')=>Object.assign(document.createElement(tag),{cl
 const makeButton=(text,label,handler,cls='')=>{
  const b=create('button',cls,text);b.type='button';b.setAttribute('aria-label',label);b.title=label;b.onclick=handler;return b;
 };
-export function initCanvasEdge({api,modes,switches,openPanel,stackToggle,inspectorToggle}){
+export function initCanvasEdge({api,projectPanel,modes,switches,openPanel,stackToggle,inspectorToggle}){
  const body=document.body,workspace=$('.workspace'),left=$('.left'),toolbar=$('.toolbar'),lower=$('.canvas-bottom'),header=$('header');
  const main=$('main'),nav=left.querySelector('.workflow-nav'),headerActions=$('.header-actions'),state=$('#status');
  const project=create('div','edge-project'),name=create('h1','edge-name','NUSKA demo');name.tabIndex=-1;
@@ -20,14 +20,16 @@ export function initCanvasEdge({api,modes,switches,openPanel,stackToggle,inspect
  };
  updateImport({demo:true});api.onSource(updateImport);
  nav.prepend(importer,projects,media);left.insertBefore(modes,$('#studioStack'));
- const recovery=create('details','edge-recovery'),recoveryLabel=create('summary','','Recovery'),recoveryActions=create('div','edge-local-pop');
- recoveryLabel.title='Take or discard a local session';recovery.append(recoveryLabel,recoveryActions);
- recovery.hidden=true;meta.append(recovery);
+ const recoveryActions=create('div','project-session');
+ projectPanel.prepend(recoveryActions);
  const recoveryState=$('#saveState'),syncRecovery=()=>{
-  for(const b of meta.querySelectorAll(':scope > button'))recoveryActions.append(b);
-  recovery.hidden=!recoveryActions.childElementCount;if(recovery.hidden)recovery.open=false;
+  for(const b of meta.querySelectorAll(':scope > button')){
+   b.textContent=b.textContent==='Resume session'?'Resume session saved in this browser':'Discard local recovery copy';
+   recoveryActions.append(b);
+  }
   recoveryState.title=recoveryState.textContent;
  };
+ document.addEventListener('studio-project-opened',()=>recoveryActions.replaceChildren());
  new MutationObserver(syncRecovery).observe(meta,{childList:true,subtree:true,characterData:true});syncRecovery();
  const exportButton=[...headerActions.children].find(e=>e.tagName==='BUTTON'&&e.textContent.trim()==='Export');
  exportButton?.classList.add('edge-export');

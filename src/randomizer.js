@@ -69,7 +69,7 @@ export function initRandomizer({state,source,anchor,commit,renderSettings=s=>s})
   });
   grid.replaceChildren();locks.replaceChildren();get('[data-apply]').disabled=get('[data-vary]').disabled=true;
   status.textContent='Calculation of the four previews...';
-  worker=new Worker(new URL('./worker.js?v=4.1.1',import.meta.url),{type:'module'});
+  worker=new Worker(new URL('./worker.js?v=4.3.0',import.meta.url),{type:'module'});
   const active=worker;
   try{
    for(const [index,recipe] of recipes.entries()){

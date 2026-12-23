@@ -4,7 +4,7 @@
 
 ## Sources
 
-Open **Assets** to import another image or add text, a shape, a gradient, solid color or procedural noise. Choose a transparent background for marks that should sit above another image. Use the position and size controls to place the element. X increases from the left and Y from the top.
+Open **Menu → Media** to import another image or add text, a shape, a gradient, solid color or procedural noise. Choose a transparent background for marks that should sit above another image. Use the position and size controls to place the element. X increases from the left and Y from the top.
 
 For text, adjust the font, weight, alignment and line spacing before resizing. For shapes, choose fill and border colors and set the border thickness relative to the shorter side. For noise, use a seed to make the texture repeatable.
 
@@ -30,3 +30,15 @@ A project can contain up to 16 shared masks with up to six components each. Edit
 ## Blur only the edges
 
 Add Gaussian blur. Create a radial mask, invert it so the corners are white, then feather the transition. Assign it to the blur block and toggle the block to check that the center stays sharp.
+
+## Import an SVG or set type offline
+
+Choose **Open** and select an SVG. The browser renders the artwork to pixels. Keep the original for editing paths. SVG export describes the processed pixels.
+
+1. Add **Text** from **+ Effect**, choose **Edit content** and select the text block.
+2. Search for **Archivo** under **Font**, then select it in the list. Bundled Google Fonts load from the extracted [fonts folder](../../fonts/README.md) without internet access. Keep that folder beside the app.
+3. For an installed face, choose **Local fonts** in a supported browser and grant access. Projects reference the face by name. On another computer install the same face and grant access again, or choose a bundled family.
+
+![Text Inspector with Archivo selected](ui/font.jpg)
+
+[Try the five page layouts](layouts.md)

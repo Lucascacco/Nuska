@@ -1,8 +1,12 @@
 # NUSKA user guide
 
-**4.2 Stack · Beta** · [Download and installation](../../README.md#quick-start) · [What's changed](stack-4.md)
+**4.3.0** · [Download and installation](../../README.md#quick-start) · [What's changed](../../CHANGELOG.md)
 
-Start with the lily demo. Drag the divider to compare the original with Atkinson dithering, or choose **Open file** to load your own image or video. Change the dot size, add a paper texture, then drag it above the pattern to see how order changes the print. Everything runs locally in your browser.
+Start with the lily demo. Drag the divider to compare the original with Atkinson dithering, or choose **Open** to load your own image or video. Change the dot size, add a paper texture, then drag it above the pattern to see how order changes the print. Everything runs locally in your browser.
+
+![NUSKA 4.3 showing the lily demo, Atkinson and its Inspector](ui/workspace.jpg)
+
+[Build a page with five editable layouts](layouts.md) · [Stack migration notes](stack-4.md)
 
 ## Learn the editor
 

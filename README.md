@@ -4,7 +4,7 @@
 
 Turn a photograph into a two-color print, draw a scene with ASCII characters or make a video look like worn VHS tape. NUSKA runs in your browser and processes files on your computer.
 
-**4.2 Stack · Beta** &nbsp; · &nbsp; [Website & guide](https://www.nuska.it/) &nbsp; · &nbsp; [Download ZIP](https://github.com/Lucascacco/Nuska/archive/refs/heads/main.zip) &nbsp; · &nbsp; [Quick start](#quick-start) &nbsp; · &nbsp; [User guide](docs/guida/README.md)
+**4.3.0** &nbsp; · &nbsp; [Website & guide](https://www.nuska.it/) &nbsp; · &nbsp; [Download ZIP](https://github.com/Lucascacco/Nuska/archive/refs/heads/main.zip) &nbsp; · &nbsp; [Quick start](#quick-start) &nbsp; · &nbsp; [User guide](docs/guida/README.md)
 
 ## Examples
 
@@ -15,6 +15,8 @@ All nine examples were processed with NUSKA. The top row shows halftone dots, Ba
 [Explore 27 modes](docs/guida/retini-tavole.md) · [Browse the effects catalog](docs/guida/effetti.md)
 
 ## Features
+
+[Release notes](CHANGELOG.md) · [Five page layouts](docs/guida/layouts.md) · [Fonts and SVG](docs/guida/composizione.md)
 
 - **Dithering and halftones.** Choose from 27 modes, including ordered dithering, error diffusion, ASCII and simulated CMYK screens.
 - **82 effects.** Combine three-ink Risograph, film grain, reeded glass, CRT distortion and motion trails. [Browse the illustrated catalog](docs/guida/effetti.md).
@@ -52,11 +54,11 @@ Open [localhost:8080](http://localhost:8080). If you already have Node.js and Py
 
 ## Make your first print
 
-The editor opens in Fit view with a 900 px preview limit. Drag the divider to compare the original lilies on the left with Atkinson dithering on the right. Choose **Processed** to see the full print. Use **Open file** or drop an image or video onto the canvas to replace the demo.
+The editor opens in Fit view with a 900 px preview limit. Drag the divider to compare the original lilies on the left with Atkinson dithering on the right. Use **Compare** to see the full print. Use **Open** or drop an image or video onto the canvas to replace the demo.
 
 1. Start with the built-in demo. Select **Atkinson** in the stack and set **Dot size** to **3**.
 2. Choose **Two colors** and pick a dark ink and a light paper color.
-3. Click **Add effect**. Place **Paper and fibers** below Atkinson and set its intensity to **20**.
+3. Click **+ Effect**. Place **Paper and fibers** below Atkinson and set its intensity to **20**.
 4. Toggle the paper effect off and on. Then move it above Atkinson to see how the texture changes the placement of the dots.
 5. Choose **Export → Preview PNG** to keep the pattern you see. For a larger print, check the final pixel dimensions and inspect the pattern at 100% before exporting.
 

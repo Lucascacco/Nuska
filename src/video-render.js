@@ -10,7 +10,7 @@ export async function renderVideo({video,image,file,plan,settings,bitrate=500000
  const onAbort=()=>{task?.cancel();try{encoder?.close();}catch{}};signal.addEventListener('abort',onAbort);
  try{
  checkAbort(signal);encoder=new VideoEncoder({output:chunk=>{try{const bytes=new Uint8Array(chunk.byteLength);chunk.copyTo(bytes);mux.add(bytes,chunk.timestamp,chunk.type==='key');}catch(e){encoderError=e;}},error:e=>{encoderError=e;}});encoder.configure(config);
- task=new WorkerTask(()=>new Worker(new URL('./worker.js?v=4.1.1',import.meta.url),{type:'module'}),60000,true);
+ task=new WorkerTask(()=>new Worker(new URL('./worker.js?v=4.3.0',import.meta.url),{type:'module'}),60000,true);
  for(let i=0;i<plan.frames;i++){checkAbort(signal);if(encoderError)throw encoderError;const timing=frameTime(plan,i);if(!image)await seekFrame(video,timing.source,signal);ctx.drawImage(image||video,0,0,plan.width,plan.height);let bitmap=await createImageBitmap(canvas);if(signal.aborted){bitmap.close();checkAbort(signal);}
  let rendered;try{rendered=await task.run({id:i,kind:'preview',bitmap,size:[plan.width,plan.height],ratio:plan.ratio,settings,video:true,time:timing.source},[bitmap]);bitmap=null;}finally{bitmap?.close();}
  try{checkAbort(signal);if(!rendered.bitmap)throw Error('Unreturned frame from the engine');ctx.fillStyle='#000';ctx.fillRect(0,0,plan.width,plan.height);ctx.drawImage(rendered.bitmap,0,0);for(const w of rendered.warnings||[])warnings.add(w);}finally{rendered.bitmap?.close();}

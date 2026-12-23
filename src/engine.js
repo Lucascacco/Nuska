@@ -1,5 +1,5 @@
 import {validateFilm,filmFrame} from './film-grain.js?v=4.1.1';
-import {noiseFrame,specs,checkParams,sourceExtras} from './composition.js?v=4.1.1';
+import {noiseFrame,specs,checkParams,sourceExtras} from './composition.js?v=4.3.0';
 import {adjustmentSpecs} from './flow.js?v=4.1.1';
 import {validateGraph} from './graph.js?v=4.1.1';
 import {studioCatalog,validateStudio,studioSpecs,temporalFrame} from './experimental.js?v=4.1.1';

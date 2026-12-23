@@ -13,6 +13,10 @@
 
 Use **Preview PNG** for the exact pixel dimensions of the current preview. For a full render, choose the output resolution and inspect the final pixels. At 1× the output matches the source dimensions. At 2× and 4× both sides increase, changing the number of samples in the pattern. The limit is 24 MP and 16,384 pixels per side.
 
+For a page layout, check the output dimensions because the paper can change the aspect ratio. Choose **Canvas → Check final pixels** after setting the output scale. Wait for **Final pixels** before judging color. JPEG glitch changes bytes in a compressed image. A different resolution changes those bytes and can shift the color of large areas. To keep the draft exactly, use **Preview PNG** while the draft is displayed. For the full render, choose PNG and **Export image**.
+
+![Export dialog with original dimensions and separate Preview PNG action](ui/export.jpg)
+
 | Format | Best use |
 | --- | --- |
 | PNG | Lossless marks, flat colors and transparency |
@@ -39,4 +43,4 @@ Leave text and number fields before using project shortcuts. Double-click a grou
 
 ## Local recovery
 
-Use **Resume session** to review a recovered project after a reload. Save a full project before discarding recovery data. Browser storage depends on the origin, available space and privacy settings. A local recovery record is not a permanent backup.
+Use **Menu → Project → Resume session saved in this browser** to review a recovered project after a reload. Save a full project before discarding recovery data. Browser storage depends on the origin, available space and privacy settings. A local recovery record is not a permanent backup.

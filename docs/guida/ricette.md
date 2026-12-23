@@ -13,7 +13,7 @@
 1. Choose **Modulation X** with dot size 1–2 and cell pitch 6. Pick a dark palette with a bright accent.
 2. Add **Selective Glow** after the pattern. Try intensity 50, threshold 55, radius 3% and energy 2.
 3. Add **RGB separation** at 10–20. Set vertical scrolling to 2 cells per second.
-4. Choose **Assets → Animate image · 6 s** and preview three seconds before exporting WebM.
+4. Choose **Menu → Video & Animation → Animate image · 6 s** and preview three seconds before exporting WebM.
 
 ## Two treatments on one image
 

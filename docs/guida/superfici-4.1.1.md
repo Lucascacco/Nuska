@@ -6,7 +6,7 @@ Version 4.1.1 introduced five effects and four editable looks. Version 4.2 adds 
 
 ## Try a look
 
-Open **Add effect** and choose the ready-made looks. Open the resulting group to edit its blocks.
+Open **+ Effect** and choose the ready-made looks. Open the resulting group to edit its blocks.
 
 - **Scanner drag** combines uneven displacement with a paper surface. Move the band center across a face or a line of type.
 - **Faded copy** combines blur, two-color Bayer and paper. Adjust the palette inside the group.

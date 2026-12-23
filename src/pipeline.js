@@ -1,5 +1,5 @@
 import {applyEffectsAsync} from './async-effects.js?v=4.1.1';
-import {compositionFrame} from './composition.js?v=4.1.1';
+import {compositionFrame} from './composition.js?v=4.3.0';
 import {adjustmentFrame} from './flow.js?v=4.1.1';
 import {imageMask} from './graph.js?v=4.1.1';
 import {buildMask,mapSample} from './masks.js?v=4.1.1';
